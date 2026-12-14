@@ -1,0 +1,21 @@
+name: Package complete youth platform
+on:
+  push:
+    branches:
+      - main
+      - "platform/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create complete ZIP
+        run: zip -r youth-platform-complete.zip . -x ".git/*" "youth-platform-complete.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youth-platform-complete
+          path: youth-platform-complete.zip
+          retention-days: 30
