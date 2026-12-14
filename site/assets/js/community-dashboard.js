@@ -32,7 +32,7 @@
   };
   period?.addEventListener("change", paint);
   area?.addEventListener("change", paint);
-  fetch("../../data/community-metrics.json", {cache:"no-store"})
+  fetch("../data/community-metrics.json", {cache:"no-store"})
     .then(response => { if (!response.ok) throw new Error("No published community report"); return response.json(); })
     .then(data => {
       if (!data || data.schema_version !== 1 || !data.periods) throw new Error("Report format not recognised");
