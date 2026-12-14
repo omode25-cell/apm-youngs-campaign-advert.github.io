@@ -2,25 +2,25 @@
   "schema_version": 1,
   "demo": true,
   "generated_at": "Illustrative preview data",
-  "notice": "Demonstration values only. Replace by publishing a validated aggregate report from the Colab workbench.",
+  "notice": "Demonstration values only. Replace with validated aggregate reporting from the Colab workbench.",
   "periods": {
     "month": {
-      "people": 0,
-      "sessions": 0,
-      "opportunities": 0,
-      "projects": 0
+      "people": 420,
+      "sessions": 12,
+      "opportunities": 28,
+      "projects": 6
     },
     "quarter": {
-      "people": 0,
-      "sessions": 0,
-      "opportunities": 0,
-      "projects": 0
+      "people": 1240,
+      "sessions": 36,
+      "opportunities": 84,
+      "projects": 19
     },
     "year": {
-      "people": 0,
-      "sessions": 0,
-      "opportunities": 0,
-      "projects": 0
+      "people": 4860,
+      "sessions": 142,
+      "opportunities": 310,
+      "projects": 73
     }
   },
   "focus_areas": [
