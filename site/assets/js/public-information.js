@@ -1,0 +1,1 @@
+(() => { "use strict"; const section=document.querySelector("#public-information"); if(!section)return; section.querySelectorAll(".office-grid article").forEach(card=>{card.setAttribute("tabindex","0");card.setAttribute("aria-label",card.querySelector("h3")?.textContent||"Public office information");}); })();
