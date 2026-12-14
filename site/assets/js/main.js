@@ -3,10 +3,11 @@
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#primary-navigation");
   if (menuButton && navigation) {
-    const closeMenu = () => {
+    const closeMenu = (restoreFocus = false) => {
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Open navigation");
       navigation.classList.remove("is-open");
+      if (restoreFocus) menuButton.focus();
     };
     menuButton.addEventListener("click", () => {
       const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -14,16 +15,30 @@
       menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
       navigation.classList.toggle("is-open", !isOpen);
     });
-    navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => closeMenu()));
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") { closeMenu(); menuButton.focus(); }
+      if (event.key === "Escape" && navigation.classList.contains("is-open")) closeMenu(true);
+    });
+    document.addEventListener("click", event => {
+      if (navigation.classList.contains("is-open") &&
+          !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
     });
     window.addEventListener("resize", () => {
       if (window.matchMedia("(min-width: 681px)").matches) closeMenu();
     });
   }
+
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  const safeReadArray = key => {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  };
 
   const interestForm = document.querySelector("#interestForm");
   const interestStatus = document.querySelector("#formStatus");
@@ -34,10 +49,9 @@
       const entry = Object.fromEntries(new FormData(interestForm).entries());
       try {
         const key = "ibadanAnthemInterest";
-        const saved = JSON.parse(localStorage.getItem(key) || "[]");
-        const entries = Array.isArray(saved) ? saved : [];
+        const entries = safeReadArray(key);
         entries.push({ ...entry, submittedAt: new Date().toISOString() });
-        localStorage.setItem(key, JSON.stringify(entries));
+        localStorage.setItem(key, JSON.stringify(entries.slice(-50)));
         interestStatus.textContent = "Saved on this device only. Your details have not been sent to the project team.";
         interestForm.reset();
       } catch {
@@ -55,34 +69,32 @@
 
   const renderDiscussions = () => {
     if (!discussionList) return;
-    try {
-      const entries = JSON.parse(localStorage.getItem(discussionKey) || "[]");
-      discussionList.replaceChildren();
-      if (!Array.isArray(entries) || entries.length === 0) return;
-      const heading = document.createElement("p");
-      heading.className = "local-discussions-heading";
-      heading.textContent = "YOUR SAVED DRAFTS · THIS DEVICE ONLY";
-      discussionList.append(heading);
-      entries.slice(-3).reverse().forEach(entry => {
-        const card = document.createElement("article");
-        card.className = "local-post";
-        const copy = document.createElement("p");
-        copy.textContent = entry.text;
-        const date = document.createElement("small");
-        date.textContent = new Date(entry.savedAt).toLocaleString();
-        card.append(copy, date);
-        discussionList.append(card);
-      });
-    } catch {
-      discussionList.textContent = "Saved drafts could not be displayed in this browser.";
-    }
+    const entries = safeReadArray(discussionKey);
+    discussionList.replaceChildren();
+    if (entries.length === 0) return;
+    const heading = document.createElement("p");
+    heading.className = "local-discussions-heading";
+    heading.textContent = "YOUR SAVED DRAFTS · THIS DEVICE ONLY";
+    discussionList.append(heading);
+    entries.slice(-3).reverse().forEach(entry => {
+      const card = document.createElement("article");
+      card.className = "local-post";
+      const copy = document.createElement("p");
+      copy.textContent = typeof entry.text === "string" ? entry.text : "";
+      const date = document.createElement("small");
+      const timestamp = Date.parse(entry.savedAt);
+      date.textContent = Number.isNaN(timestamp) ? "Saved locally" : new Date(timestamp).toLocaleString();
+      card.append(copy, date);
+      discussionList.append(card);
+    });
   };
 
   if (discussionText && charCount) {
-    discussionText.addEventListener("input", () => {
-      charCount.textContent = String(discussionText.value.length);
-    });
+    const updateCount = () => { charCount.textContent = String(discussionText.value.length); };
+    discussionText.addEventListener("input", updateCount);
+    updateCount();
   }
+
   document.querySelectorAll("[data-prompt]").forEach(button => {
     button.addEventListener("click", () => {
       if (!discussionText) return;
@@ -92,14 +104,14 @@
       discussionText.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
+
   if (discussionForm && discussionText && discussionStatus) {
     discussionForm.addEventListener("submit", event => {
       event.preventDefault();
       const value = discussionText.value.trim();
       if (!value) { discussionText.focus(); return; }
       try {
-        const stored = JSON.parse(localStorage.getItem(discussionKey) || "[]");
-        const entries = Array.isArray(stored) ? stored : [];
+        const entries = safeReadArray(discussionKey);
         entries.push({ text: value, savedAt: new Date().toISOString() });
         localStorage.setItem(discussionKey, JSON.stringify(entries.slice(-20)));
         discussionStatus.textContent = "Your draft has been saved on this device only. It has not been published or shared.";
