@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "demo": true,
+  "generated_at": "Illustrative preview data",
+  "notice": "Demonstration values only. Replace by publishing a validated aggregate report from the Colab workbench.",
+  "periods": {
+    "month": {
+      "people": 0,
+      "sessions": 0,
+      "opportunities": 0,
+      "projects": 0
+    },
+    "quarter": {
+      "people": 0,
+      "sessions": 0,
+      "opportunities": 0,
+      "projects": 0
+    },
+    "year": {
+      "people": 0,
+      "sessions": 0,
+      "opportunities": 0,
+      "projects": 0
+    }
+  },
+  "focus_areas": [
+    {
+      "key": "creative",
+      "label": "Creative work",
+      "activity_score": 76
+    },
+    {
+      "key": "skills",
+      "label": "Skills & learning",
+      "activity_score": 64
+    },
+    {
+      "key": "opportunity",
+      "label": "Opportunity access",
+      "activity_score": 52
+    },
+    {
+      "key": "community",
+      "label": "Community action",
+      "activity_score": 43
+    }
+  ]
+}
