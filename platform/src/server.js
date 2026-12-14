@@ -1,7 +1,7 @@
 const express=require("express");
 const helmet=require("helmet"),cors=require("cors"),rateLimit=require("express-rate-limit"),admin=require("firebase-admin");
 const {z}=require("zod");
-if(!admin.apps.length)admin.initializeApp({projectId:process.env.GOOGLE_CLOUD_PROJECT});
+if(!admin.apps.length)admin.initializeApp(process.env.GOOGLE_CLOUD_PROJECT?{projectId:process.env.GOOGLE_CLOUD_PROJECT}:{});
 const db=admin.firestore(),app=express();
 app.disable("x-powered-by");app.set("trust proxy",1);app.use(helmet());
 const origins=(process.env.ALLOWED_ORIGINS||"").split(",").map(x=>x.trim()).filter(Boolean);
@@ -9,7 +9,7 @@ app.use(cors({origin(o,cb){if(!o||origins.includes(o))return cb(null,true);cb(ne
 app.use(express.json({limit:"32kb"}));app.use(rateLimit({windowMs:60000,limit:90,standardHeaders:"draft-7",legacyHeaders:false}));
 const fail=(r,c,m)=>r.status(c).json({error:m});
 const registration=z.object({givenName:z.string().trim().min(1).max(80),familyName:z.string().trim().min(1).max(80),email:z.string().trim().email().max(254),phone:z.string().trim().min(7).max(24),ageBand:z.enum(["18-20","21-24","25-29","30-35","36+"]),state:z.string().trim().min(2).max(80),lga:z.string().trim().min(2).max(100),ward:z.string().trim().min(1).max(100),consent:z.literal(true),privacyNoticeVersion:z.string().min(1).max(32)});
-const assessment=z.object({answers:z.array(z.object({questionId:z.string().min(1).max(40),optionId:z.string().min(1).max(40)})).min(1).max(20),consent:z.literal(true)});
+const allowedAnswers={"government-levels":["federal","state","local","unsure"],"legislature":["laws","courts","police","unsure"],"accountability":["records","rumours","identity","unsure"]};\nconst assessment=z.object({answers:z.array(z.object({questionId:z.string().min(1).max(40),optionId:z.string().min(1).max(40)})).min(1).max(20),consent:z.literal(true)}).refine(v=>new Set(v.answers.map(a=>a.questionId)).size===v.answers.length&&v.answers.every(a=>allowedAnswers[a.questionId]?.includes(a.optionId)),{message:"Unknown or duplicate learning question."});
 async function requireAdmin(req,res,next){try{const h=req.headers.authorization||"";if(!h.startsWith("Bearer "))return fail(res,401,"Administrator sign-in required.");const d=await admin.auth().verifyIdToken(h.slice(7));const allow=(process.env.ADMIN_EMAIL_ALLOWLIST||"").split(",").map(x=>x.trim().toLowerCase());if(d.admin!==true&&(!d.email||!allow.includes(d.email.toLowerCase())))return fail(res,403,"Administrator access required.");req.admin=d;next();}catch{return fail(res,401,"Invalid or expired administrator session.");}}
 app.get("/healthz",(_q,r)=>r.json({status:"ok",service:"youth-civic-api",version:"1.0.0"}));
 app.get("/api/config",(_q,r)=>r.json({consentVersion:process.env.CONSENT_VERSION||"2026-12-01",registrationEnabled:process.env.REGISTRATION_ENABLED==="true",civicLearningEnabled:process.env.CIVIC_LEARNING_ENABLED==="true"}));
