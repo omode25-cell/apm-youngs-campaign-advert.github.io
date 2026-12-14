@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d30">
+  <meta name="description" content="IBADAN ANTHEM – Oyo Youth Creative Hub connects culture, creativity, skills, community and nonpartisan civic information across Oyo State, Nigeria.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IBADAN ANTHEM | Oyo Youth Creative Hub">
+  <meta property="og:description" content="Our city. Our sound. Our shared future. A home for Oyo creativity, skills and informed civic participation.">
+  <meta property="og:url" content="https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/">
+  <title>IBADAN ANTHEM | Oyo Youth Creative Hub</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ibadan Anthem home">IBADAN <span>ANTHEM</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#programmes">Programmes</a><a href="#civic">Civic hub</a><a href="#participate">Participate</a>
+      </nav>
+      <a class="button button-small header-cta" href="#participate">Get involved <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Oyo Youth Creative Hub <span aria-hidden="true">·</span> Culture meets possibility</p>
+        <h1 id="hero-title">Our city.<br>Our sound.<br><span>Our shared future.</span></h1>
+        <p class="hero-intro">A home for Oyo State creativity, skills, culture and informed civic participation. Make something meaningful, find your people and help shape the conversations that matter.</p>
+        <div class="hero-actions"><a class="button button-lime" href="#programmes">Explore the hub <span aria-hidden="true">↗</span></a><a class="button button-outline" href="#participate">Share your idea</a></div>
+      </div>
+      <div class="hero-stamp" aria-hidden="true"><span>ÌBÀDÀN</span><small>OYO · NIGERIA</small></div>
+      <div class="hero-bottom"><span>Creativity</span><span>Community</span><span>Opportunity</span></div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow-dark">The idea</p><h2 id="about-title">Creative energy,<br>connected to opportunity.</h2></div>
+        <p class="section-lead">IBADAN ANTHEM – OYO YOUTH CREATIVE HUB connects artists, makers, learners, community groups and public-interest information in one accessible digital space.</p>
+      </div>
+      <div class="card-grid three">
+        <article class="feature-card"><span class="card-index">01 / CULTURE</span><div class="card-icon" aria-hidden="true">✳</div><h3>Music &amp; storytelling</h3><p>Showcase original music, spoken word, film, dance, photography and stories rooted in Oyo's identity.</p></article>
+        <article class="feature-card"><span class="card-index">02 / SKILLS</span><div class="card-icon" aria-hidden="true">⌘</div><h3>Digital creativity</h3><p>Discover practical learning, creative technology, digital entrepreneurship and peer-led workshops.</p></article>
+        <article class="feature-card"><span class="card-index">03 / PARTICIPATION</span><div class="card-icon" aria-hidden="true">◎</div><h3>Civic knowledge</h3><p>Understand public institutions, policy proposals, electoral structures and ways to take part in public life.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="programmes" aria-labelledby="programmes-title">
+      <div class="section-heading">
+        <div><p class="eyebrow eyebrow-dark">What happens here</p><h2 id="programmes-title">Make. Learn. Connect.</h2></div>
+        <p class="section-lead">A growing network of spaces and opportunities for people who want to create, learn and contribute.</p>
+      </div>
+      <div class="card-grid three">
+        <article class="programme-card"><span class="card-index">STUDIO</span><h3>Ibadan Anthem Studio</h3><p>Artist profiles, creative submissions, music and video showcases, and collaborative production opportunities.</p><div class="tag-list"><span>Music</span><span>Film</span><span>Visual arts</span></div></article>
+        <article class="programme-card"><span class="card-index">INNOVATION</span><h3>Youth Innovation Lab</h3><p>Project showcases, technology learning, maker sessions and pathways into digital work.</p><div class="tag-list"><span>Technology</span><span>Skills</span></div></article>
+        <article class="programme-card"><span class="card-index">COMMUNITY</span><h3>Creative Enterprise Network</h3><p>A directory for independent creatives, community organisations, venues and local businesses.</p><div class="tag-list"><span>Enterprise</span><span>Partnerships</span></div></article>
+        <article class="programme-card"><span class="card-index">EVENTS</span><h3>Oyo Creative Calendar</h3><p>A community calendar for showcases, workshops, open calls, festivals and public events.</p><div class="tag-list"><span>Events</span><span>Festivals</span></div></article>
+        <article class="programme-card"><span class="card-index">PUBLIC KNOWLEDGE</span><h3>Civic Information Centre</h3><p>Plain-language guides to government responsibilities, public services, elections and verified public documents.</p><div class="tag-list"><span>Civic literacy</span><span>Open information</span></div></article>
+        <article class="programme-card programme-card-dark"><span class="card-index">ACCOUNTABILITY</span><h3>Public commitments tracker</h3><p>Compare published policy commitments with evidence, timelines, sources and independent progress updates.</p><div class="tag-list"><span>Evidence</span><span>Transparency</span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="civic" aria-labelledby="civic-title">
+      <div class="civic-panel">
+        <div class="civic-copy"><p class="eyebrow">Civic information <span aria-hidden="true">·</span> Nonpartisan</p><h2 id="civic-title">Understand how decisions are made.</h2><p>Explore public offices and responsibilities at local, state and federal levels. Read published policy documents and compare proposals using the same transparent criteria.</p><p class="integrity-note">This hub is an independent civic and creative participation concept. It does not endorse a political party or candidate. Political claims and manifesto materials should be attributed, dated and linked to their original sources.</p></div>
+        <div class="civic-list"><h3>Information areas</h3><ul><li>Local government and community services</li><li>State executive and legislature</li><li>Federal constituencies and representation</li><li>Presidential institutions and responsibilities</li><li>Public policy, budgets and service delivery</li><li>Voter education and official INEC resources</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section participate-section" id="participate" aria-labelledby="participate-title">
+      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">Join the creative community</p><h2 id="participate-title">Bring your talent<br>to the table.</h2></div><p class="section-lead">Register interest in creative opportunities, workshops, community events or partnerships.</p></div>
+      <div class="participate-panel">
+        <div><p class="eyebrow eyebrow-dark">Open invitation</p><h3>Your next idea<br>can start here.</h3><p>Artists, young innovators, educators, women-led enterprises, community groups, venues and volunteers are welcome to express interest.</p><p class="prototype-note">Prototype notice: submissions are saved only in this browser on this device. They are not sent to the project team. Do not enter sensitive or confidential information.</p></div>
+        <form class="interest-form" id="interestForm">
+          <label for="name">Your name</label><input id="name" required name="name" autocomplete="name" placeholder="Enter your name">
+          <label for="email">Email address</label><input id="email" required type="email" name="email" autocomplete="email" placeholder="you@example.com">
+          <label for="interest">What are you interested in?</label><select id="interest" name="interest"><option>Music and performance</option><option>Film and visual arts</option><option>Technology and skills</option><option>Women-led enterprise</option><option>Community organisation</option><option>Events and partnerships</option></select>
+          <label for="message">Your idea <span>(optional)</span></label><textarea id="message" name="message" rows="4" placeholder="Tell us what you would like to contribute"></textarea>
+          <button class="button button-dark" type="submit">Save interest on this device <span aria-hidden="true">↗</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="brand brand-footer" href="#top">IBADAN <span>ANTHEM</span></a><p>Culture · Creativity · Technology · Civic participation</p></div><div class="footer-meta"><span>Oyo State, Nigeria</span><span>© <span id="year">2026</span> IBADAN ANTHEM</span></div></div></footer>
+</body>
+</html>
