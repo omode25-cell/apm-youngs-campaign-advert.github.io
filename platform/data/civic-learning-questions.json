@@ -1,0 +1,5 @@
+[
+ {"id":"government-levels","topic":"How government works","prompt":"Which level of government has important responsibilities for local primary health and community services?","options":[{"id":"federal","label":"Federal government"},{"id":"state","label":"State government"},{"id":"local","label":"Local government"},{"id":"unsure","label":"Not sure"}]},
+ {"id":"legislature","topic":"Responsibilities of elected offices","prompt":"What is a core responsibility of a legislator?","options":[{"id":"laws","label":"Debate and make laws"},{"id":"courts","label":"Decide court cases"},{"id":"police","label":"Direct daily police operations"},{"id":"unsure","label":"Not sure"}]},
+ {"id":"accountability","topic":"Public accountability","prompt":"Which is a constructive way to assess public office performance?","options":[{"id":"records","label":"Review public records, budgets and service outcomes"},{"id":"rumours","label":"Rely only on rumours"},{"id":"identity","label":"Judge only by personal identity"},{"id":"unsure","label":"Not sure"}]}
+]
