@@ -26,6 +26,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Build complete project ZIP
+        run: |
+          zip -r ibadan-anthem-app.zip . \
+            -x ".git/*" \
+            -x ".github/*" \
+            -x "ibadan-anthem-app.zip"
+      - name: Upload complete project ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibadan-anthem-app
+          path: ibadan-anthem-app.zip
+          retention-days: 30
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
