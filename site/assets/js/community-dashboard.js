@@ -18,7 +18,7 @@
     const focus = area?.value || "all";
     document.querySelectorAll(".bar-row").forEach(row => {
       const match = report?.focus_areas?.find(x => x.key === row.dataset.area);
-      row.hidden = focus !== "all" && row.dataset.area !== focus;
+      row.hidden = (focus !== "all" && row.dataset.area !== focus) || (!!report && report.demo === false && !match);
       if (match && report?.demo === false) {
         const bar = row.querySelector(".bar-track i");
         const value = Number(match.activity_score || 0);
