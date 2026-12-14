@@ -1,0 +1,3 @@
+# Background worker design
+
+Use Cloud Tasks for bounded retryable jobs and Pub/Sub only for fan-out with a real consumer. Workers need dedicated service accounts, authenticated push, idempotency keys, bounded retries and dead-letter handling. Task payloads must contain opaque IDs only, never identity documents or civic answers. No worker is active in this foundation; notification/export workers require client approval and provider configuration.
