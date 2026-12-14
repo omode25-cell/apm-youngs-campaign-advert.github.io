@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b25">
+<meta name="description" content="A privacy-first community impact dashboard preview for youth creativity, skills, opportunities and local action across Ibadan and Oyo State.">
+<title>Community Impact Dashboard | IBADAN ANTHEM</title>
+<link rel="stylesheet" href="../../assets/css/global.css">
+<link rel="stylesheet" href="../../assets/css/community-dashboard.css">
+<script src="../../assets/js/community-dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="../../index.html">IBADAN <span>ANTHEM</span></a>
+<nav class="nav-links dashboard-nav" aria-label="Main navigation">
+<a href="../../index.html">Home</a><a href="../../index.html#community">Communities</a><a href="../../index.html#programmes">Programmes</a><a href="#improve">Improvement plan</a>
+</nav>
+<a class="button button-small header-cta" href="../../index.html#join">Join the hub ↗</a>
+</div></header>
+<main id="main" class="container dashboard-shell">
+<section class="dashboard-hero">
+<div><p class="eyebrow eyebrow-dark">COMMUNITY PULSE · IBADAN & OYO</p>
+<h1>See how our<br><em>community grows.</em></h1>
+<p class="dashboard-intro">A shared picture of participation, skills, creative work, opportunity access and community priorities—so we can celebrate progress and decide what to improve next.</p></div>
+<div class="dashboard-hero-aside"><span class="pulse-icon">◎</span><b>Better insight.<br>Better action.</b><small>People first. Privacy always.</small></div>
+</section>
+<div class="demo-banner" role="note"><strong>PREVIEW DASHBOARD</strong><span>All figures and trends on this page are illustrative sample data, not live community measurements. Live reporting will begin only when people voluntarily contribute data through a secure, approved system.</span></div>
+<section class="dashboard-toolbar" aria-label="Dashboard filters">
+<div><span class="toolbar-label">REPORTING VIEW</span><strong>Community overview</strong></div>
+<label for="periodFilter">Period
+<select id="periodFilter"><option value="quarter">Last 3 months</option><option value="month">Last 30 days</option><option value="year">Last 12 months</option></select></label>
+<label for="areaFilter">Focus area
+<select id="areaFilter"><option value="all">All focus areas</option><option value="creative">Creative economy</option><option value="skills">Skills & learning</option><option value="opportunity">Opportunities</option><option value="community">Community action</option></select></label>
+</section>
+<section class="metric-grid" aria-label="Community indicators">
+<article class="metric-card"><span class="metric-label">PEOPLE ENGAGED</span><strong data-metric="people">1,240</strong><small><span class="metric-trend">↗ 18%</span> vs previous period</small><div class="metric-foot">Illustrative reach indicator</div></article>
+<article class="metric-card"><span class="metric-label">SKILLS SESSIONS</span><strong data-metric="sessions">36</strong><small><span class="metric-trend">↗ 9%</span> vs previous period</small><div class="metric-foot">Learning and peer practice</div></article>
+<article class="metric-card"><span class="metric-label">OPPORTUNITIES SHARED</span><strong data-metric="opportunities">84</strong><small><span class="metric-trend">↗ 12%</span> vs previous period</small><div class="metric-foot">Verified listings only in live mode</div></article>
+<article class="metric-card"><span class="metric-label">PROJECTS COMPLETED</span><strong data-metric="projects">19</strong><small><span class="metric-trend">↗ 4%</span> vs previous period</small><div class="metric-foot">Community-led activity</div></article>
+</section>
+<section class="dashboard-grid">
+<article class="dashboard-panel engagement-panel">
+<div class="panel-heading"><div><p class="eyebrow eyebrow-dark">PARTICIPATION</p><h2>Where activity is happening</h2></div><span class="panel-tag">SAMPLE TREND</span></div>
+<p class="panel-copy">Illustrative participation by focus area. A live dashboard would use opt-in event and programme records, reported in aggregate.</p>
+<div class="bar-chart" id="activityChart" role="img" aria-label="Illustrative bar chart: creative 76 percent, skills 64 percent, opportunities 52 percent, community action 43 percent">
+<div class="bar-row" data-area="creative"><span>Creative work</span><div class="bar-track"><i style="width:76%"></i></div><b>76%</b></div>
+<div class="bar-row" data-area="skills"><span>Skills & learning</span><div class="bar-track"><i style="width:64%"></i></div><b>64%</b></div>
+<div class="bar-row" data-area="opportunity"><span>Opportunity access</span><div class="bar-track"><i style="width:52%"></i></div><b>52%</b></div>
+<div class="bar-row" data-area="community"><span>Community action</span><div class="bar-track"><i style="width:43%"></i></div><b>43%</b></div>
+</div>
+<div class="chart-note">Percentages are fictional demonstration values—not survey results or claims about residents.</div>
+</article>
+<article class="dashboard-panel priorities-panel">
+<div class="panel-heading"><div><p class="eyebrow eyebrow-dark">COMMUNITY NEEDS</p><h2>What needs attention</h2></div><span class="panel-tag">SAMPLE SIGNALS</span></div>
+<div class="priority-item"><span class="priority-number">01</span><div><b>Access to practical digital skills</b><p>More beginner-friendly, hands-on sessions and peer mentors.</p></div><span class="priority-level level-high">Priority</span></div>
+<div class="priority-item"><span class="priority-number">02</span><div><b>Clear pathways to opportunities</b><p>Make eligibility, deadlines and application steps easier to find.</p></div><span class="priority-level">Improve</span></div>
+<div class="priority-item"><span class="priority-number">03</span><div><b>Support for local creative teams</b><p>Connect emerging creators with equipment, collaborators and showcases.</p></div><span class="priority-level">Improve</span></div>
+<div class="chart-note">These sample priorities demonstrate the format. Actual priorities must come from voluntary feedback and verified programme evidence.</div>
+</article>
+</section>
+<section class="dashboard-panel improve-panel" id="improve">
+<div class="panel-heading"><div><p class="eyebrow eyebrow-dark">TURN INSIGHT INTO ACTION</p><h2>How we can do better</h2></div><span class="panel-tag">ACTION FRAMEWORK</span></div>
+<div class="action-grid">
+<article><span>01 / LISTEN</span><h3>Ask the community</h3><p>Run short, accessible check-ins and invite ideas from different neighbourhoods, age groups and abilities.</p><b>Measure: feedback received and themes heard.</b></article>
+<article><span>02 / CONNECT</span><h3>Close opportunity gaps</h3><p>Publish clear opportunities, practical guidance, mentor contacts and accessible ways to participate.</p><b>Measure: applications, referrals and successful connections.</b></article>
+<article><span>03 / SUPPORT</span><h3>Build useful skills</h3><p>Offer repeat workshops, peer learning and follow-up support—not one-off events alone.</p><b>Measure: completion, confidence and skills applied.</b></article>
+<article><span>04 / REPORT</span><h3>Show what changed</h3><p>Publish progress updates, explain delays and let the community challenge or correct the record.</p><b>Measure: actions completed and issues resolved.</b></article>
+</div>
+</section>
+<section class="dashboard-bottom">
+<div class="dashboard-panel data-panel"><p class="eyebrow eyebrow-dark">TRUST & PRIVACY</p><h2>People are not data points.</h2><p>The dashboard should show shared patterns, not expose individuals. Public views will use aggregated information, remove names and contact details, and suppress small groups where someone could be identified.</p><ul><li>Participation is voluntary and purpose-specific.</li><li>No private social-media scraping or hidden tracking.</li><li>No public individual rankings, profiles or personal scores.</li><li>Clear correction, deletion and data-retention processes.</li></ul></div>
+<div class="dashboard-panel live-panel"><p class="eyebrow eyebrow-dark">WHAT IS NEEDED FOR LIVE DATA?</p><h2>From preview to real community insight.</h2><ol><li>Approve what should be measured and why.</li><li>Set up secure accounts and role-based access.</li><li>Connect consent-based programme and feedback forms.</li><li>Validate, moderate and aggregate records before display.</li><li>Publish a transparent reporting schedule.</li></ol><a class="button button-dark" href="../../index.html#join">Get involved ↗</a></div>
+</section>
+<p class="dashboard-disclaimer">This preview runs without a backend and contains no live member records. No personal data is collected by this dashboard page.</p>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><div><a class="brand brand-footer" href="../../index.html">IBADAN <span>ANTHEM</span></a><p>Culture · Creativity · Technology · Civic participation</p></div><div class="footer-meta"><span>Oyo State, Nigeria</span><span>Independent · Nonpartisan · Community-led</span><span>© <span id="year">2026</span> IBADAN ANTHEM</span></div></div></footer>
+</body></html>
