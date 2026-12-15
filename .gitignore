@@ -1,0 +1,7 @@
+# Local-only configuration and runtime files
+.env
+backend/.env
+backend/.venv/
+__pycache__/
+.pytest_cache/
+reports/

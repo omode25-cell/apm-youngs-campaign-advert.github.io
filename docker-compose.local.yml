@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: oyo_youth
+      POSTGRES_USER: oyo_local
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:-local-only-change-me}
+    volumes:
+      - oyo_local_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oyo_local -d oyo_youth"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://oyo_local:${LOCAL_DB_PASSWORD:-local-only-change-me}@db:5432/oyo_youth
+      ADMIN_TOKEN: ${LOCAL_ADMIN_TOKEN:-local-development-only-change-this-token}
+      APP_ALLOWED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      PORT: "8080"
+    ports:
+      - "8001:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  oyo_local_postgres:
