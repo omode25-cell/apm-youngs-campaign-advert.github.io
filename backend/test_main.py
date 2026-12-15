@@ -24,6 +24,8 @@ class FakeConnection:
         return False
 
     def execute(self, query, params=None):
+        if "SELECT 1" in query:
+            return FakeCursor((1,))
         if "INSERT INTO participants" in query:
             return FakeCursor((101, datetime.now(timezone.utc)))
         if "INSERT INTO feedback" in query:
