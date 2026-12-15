@@ -1,0 +1,27 @@
+name: Quality gates
+on:
+  push:
+    branches: [main, "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site-checks:
+    name: Static site validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate published site
+        run: python scripts/quality_gate.py
+      - name: Check Python scripts compile
+        run: python -m compileall -q scripts
+      - name: Check whitespace errors
+        run: git diff --check
