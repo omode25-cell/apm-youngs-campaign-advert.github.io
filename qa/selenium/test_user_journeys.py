@@ -60,16 +60,17 @@ def test_four_languages_switch_and_persist(driver):
 def test_responsive_widths_and_mobile_menu(driver):
     driver.get(BASE_URL)
     for width in (320, 360, 375, 390, 425, 768, 1024, 1280, 1440):
-        driver.set_window_size(width, 900)
-        WebDriverWait(driver, 3).until(
-            lambda d: d.execute_script("return window.innerWidth") == width
-        )
+        driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+            "width": width, "height": 900, "deviceScaleFactor": 1, "mobile": False
+        })
         sizes = driver.execute_script(
             "return {viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}"
         )
         assert sizes["document"] <= sizes["viewport"] + 1, f"Horizontal overflow at {width}px: {sizes}"
         assert sizes["body"] <= sizes["viewport"] + 1, f"Body overflow at {width}px: {sizes}"
-    driver.set_window_size(390, 844)
+    driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+        "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": False
+    })
     menu = driver.find_element(By.CSS_SELECTOR, ".menu-toggle")
     assert menu.is_displayed()
     menu.click()
