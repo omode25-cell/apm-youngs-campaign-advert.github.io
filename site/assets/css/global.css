@@ -742,3 +742,25 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
     background-position:center,right 24%!important;
   }
 }
+
+
+/* Extend the same photo-gradient treatment to the remaining feature panels. */
+.join-panel,.reward-panel{
+  background-image:linear-gradient(110deg,rgba(16,43,37,.94),rgba(16,43,37,.78)),var(--governor-makinde-photo)!important;
+  background-size:cover,cover!important;background-position:center,right 28%!important;
+  color:#fff;
+}
+.join-copy>p:not(.eyebrow),.join-promise{color:#f0f5ef}
+.reward-panel p,.reward-panel .eyebrow{color:#f0f5ef}
+.game-card{
+  background-image:linear-gradient(135deg,rgba(255,255,255,.93),rgba(255,255,255,.82)),var(--governor-makinde-photo)!important;
+  background-size:cover,cover!important;background-position:center,right 30%!important;
+  color:var(--ink);
+}
+.game-featured{
+  background-image:linear-gradient(135deg,rgba(16,59,45,.94),rgba(8,118,189,.82)),var(--governor-makinde-photo)!important;
+  color:#fff;
+}
+@media(max-width:760px){
+  .join-panel,.reward-panel,.game-card{background-position:center,right 24%!important}
+}
