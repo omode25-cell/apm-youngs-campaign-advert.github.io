@@ -55,7 +55,8 @@
         consent: formData.get("consent") === "yes",
         privacy_notice_version: "2026-12-15"
       };
-      const apiBase = String(window.APP_CONFIG?.apiBaseUrl || "").replace(/\\/$/, "");
+      const apiBaseRaw = String(window.APP_CONFIG?.apiBaseUrl || "");
+      const apiBase = apiBaseRaw.endsWith("/") ? apiBaseRaw.slice(0, -1) : apiBaseRaw;
       if (apiBase) {
         interestStatus.textContent = "Submitting securely…";
         try {
@@ -131,13 +132,14 @@
   });
 
   if (discussionForm && discussionText && discussionStatus) {
-    discussionForm.addEventListener("submit", event => {
+    discussionForm.addEventListener("submit", async event => {
       event.preventDefault();
       const value = discussionText.value.trim();
       if (!value) { discussionText.focus(); return; }
       const consent = document.querySelector("#discussionConsent");
       if (consent && !consent.checked) { consent.focus(); return; }
-      const apiBase = String(window.APP_CONFIG?.apiBaseUrl || "").replace(/\\/$/, "");
+      const apiBaseRaw = String(window.APP_CONFIG?.apiBaseUrl || "");
+      const apiBase = apiBaseRaw.endsWith("/") ? apiBaseRaw.slice(0, -1) : apiBaseRaw;
       if (apiBase) {
         discussionStatus.textContent = "Submitting feedback securely…";
         try {
