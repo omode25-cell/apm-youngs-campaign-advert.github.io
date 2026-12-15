@@ -1,0 +1,147 @@
+name: Comprehensive go-live gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: "Deploy the public GitHub Pages site after the production API passes smoke tests"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oyo-youth-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality-gate:
+    name: Application completeness and quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt pytest httpx bandit pip-audit
+      - name: Compile backend
+        run: python -m compileall -q backend scripts
+      - name: Backend automated tests
+        working-directory: backend
+        run: pytest -q
+      - name: Frontend JavaScript syntax
+        run: |
+          node --check site/assets/js/main.js
+          node --check site/assets/js/i18n.js
+          node --check site/assets/js/config.js
+      - name: Landing page, design, language, form and asset audit
+        run: python scripts/release_readiness.py
+      - name: Backend security lint
+        run: bandit -q -r backend -x backend/test_main.py
+      - name: Dependency vulnerability audit
+        run: pip-audit -r backend/requirements.txt
+      - name: Build distributable ZIP
+        run: |
+          mkdir -p dist
+          zip -r dist/oyo-youth-appreciation-release.zip . \
+            -x ".git/*" "dist/*" ".venv/*" "venv/*" "__pycache__/*" \
+               "*.pyc" ".env" ".env.*" "backend/.env" "backend/.env.*"
+      - name: Verify ZIP integrity and required package content
+        run: |
+          unzip -t dist/oyo-youth-appreciation-release.zip
+          python - <<'PY'
+          from zipfile import ZipFile
+          required = {
+              "site/index.html", "site/assets/css/global.css",
+              "site/assets/js/main.js", "site/assets/js/i18n.js",
+              "site/assets/js/config.js", "backend/main.py",
+              "backend/test_main.py", "render.yaml",
+              "docs/DEPLOYMENT_RUNBOOK.md",
+          }
+          with ZipFile("dist/oyo-youth-appreciation-release.zip") as archive:
+              names = set(archive.namelist())
+              missing = sorted(required - names)
+              if missing:
+                  raise SystemExit("ZIP missing required files: " + ", ".join(missing))
+              forbidden = [name for name in names if name.endswith(".env") or "/.env." in name]
+              if forbidden:
+                  raise SystemExit("ZIP contains environment files: " + ", ".join(forbidden))
+          print("ZIP integrity, required content and secret-file exclusion passed.")
+          PY
+      - name: Upload verified release package
+        uses: actions/upload-artifact@v4
+        with:
+          name: oyo-youth-appreciation-release
+          path: dist/oyo-youth-appreciation-release.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  deploy-api-and-smoke-test:
+    name: Production API deployment and live smoke test
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+      LIVE_API_BASE_URL: ${{ secrets.LIVE_API_BASE_URL }}
+      LIVE_SITE_URL: ${{ secrets.LIVE_SITE_URL }}
+    steps:
+      - name: Validate production release configuration
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK_URL" || (echo "Missing production secret: RENDER_DEPLOY_HOOK_URL" && exit 1)
+          test -n "$LIVE_API_BASE_URL" || (echo "Missing production secret: LIVE_API_BASE_URL" && exit 1)
+          test -n "$LIVE_SITE_URL" || (echo "Missing production secret: LIVE_SITE_URL" && exit 1)
+      - name: Trigger Render API deployment
+        run: |
+          curl --fail --silent --show-error --max-time 20 -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
+          echo "Render deployment hook accepted the release."
+      - name: Checkout smoke-test script
+        uses: actions/checkout@v4
+      - name: Verify live site, database readiness and organiser protection
+        run: python scripts/live_smoke.py
+
+  deploy-github-pages:
+    name: Publish website after all release gates pass
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages
+    needs: [quality-gate, deploy-api-and-smoke-test]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout validated source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload validated static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
