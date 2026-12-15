@@ -44,3 +44,21 @@
   .community-audio h2{font-size:15px}
   .community-audio p{font-size:10px;margin-bottom:6px}
 }
+
+
+/* Compact floating audio dock with accessible custom transport controls. */
+.community-audio{position:fixed;right:18px;bottom:18px;z-index:100;width:min(330px,calc(100vw - 28px));margin:0;padding:12px 14px;border:1px solid rgba(20,37,31,.18);border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 14px 42px rgba(15,43,35,.24);backdrop-filter:blur(16px)}
+.community-audio.is-minimized{width:auto;min-width:205px;padding:9px 11px}
+.community-audio .audio-dock-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.community-audio .audio-dock-head h2{font-size:14px;margin:0;line-height:1.25}
+.community-audio .audio-dock-head .eyebrow{font-size:8px;margin:0 0 3px}
+.community-audio .audio-dock-body p{font-size:10px;line-height:1.35;margin:6px 0}
+.community-audio audio{display:none}
+.audio-dock-actions,.audio-transport{display:flex;align-items:center;gap:6px}
+.audio-transport{margin-top:9px}
+.audio-dock-btn{width:32px;height:32px;display:inline-grid;place-items:center;border:1px solid #dce4d9;border-radius:50%;background:#f4f7ef;color:#173d30;font-size:13px;font-weight:900;cursor:pointer}
+.audio-dock-btn:hover{background:#d8f17e}
+.audio-dock-btn.primary{background:#164f3d;color:white;border-color:#164f3d}
+.audio-dock-btn:focus-visible{outline:3px solid #f29a61;outline-offset:2px}
+.community-audio.is-minimized .audio-dock-body{display:none}
+.community-audio.is-minimized .audio-dock-head h2{font-size:12px}
