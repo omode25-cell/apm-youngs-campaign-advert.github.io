@@ -447,3 +447,44 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .community-card p,.community-card .card-index,.community-card a{color:#fff;position:relative;z-index:1}
 @media(max-width:900px){.makinde-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-heading{display:block}}
 @media(max-width:560px){.makinde-gallery-grid{grid-template-columns:1fr}.makinde-photo,.makinde-photo img{min-height:280px}.makinde-gallery{padding:60px 18px}}
+
+
+/* APC-inspired palette: deep green, white, blue with restrained red accent. */
+:root{--party-green:#00843d;--party-blue:#0876bd;--party-red:#d62828;--party-ink:#103b2d}
+.button,.topic-chip,.audio-dock-btn.primary{
+ background-image:linear-gradient(115deg,var(--party-green) 0%,#087d73 38%,var(--party-blue) 78%,#07558d 100%);
+ border-color:transparent;color:#fff;
+}
+.button:hover{filter:brightness(1.08) saturate(1.08);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,104,83,.22)}
+.button-outline{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(115deg,var(--party-green),var(--party-blue),var(--party-red)) border-box;border:2px solid transparent;color:var(--party-ink)}
+.button-dark{background-image:linear-gradient(115deg,#006b36,#0876bd);color:#fff}
+.button-lime{background-image:linear-gradient(115deg,#00843d,#0876bd);color:#fff}
+.header-cta{background-image:linear-gradient(115deg,#00843d,#0876bd,#d62828)}
+.games-rewards{padding:76px clamp(20px,4vw,48px);border-radius:28px;background:linear-gradient(135deg,#f2f6ef,#e9f1f6);margin-block:22px}
+.games-rewards-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:28px}
+.games-rewards-heading h2{font-size:clamp(34px,4.8vw,58px);line-height:1.03;letter-spacing:-.06em;margin:0}
+.games-rewards-heading>p{max-width:440px;color:#53655d}
+.games-rewards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.game-card{padding:24px;border-radius:20px;background:#fff;box-shadow:0 12px 32px rgba(16,43,37,.08);display:flex;flex-direction:column;align-items:flex-start;min-height:285px}
+.game-featured{background:linear-gradient(145deg,#103b2d,#0876bd);color:#fff}
+.game-tag{font-size:10px;letter-spacing:.14em;font-weight:850;color:#08764a}
+.game-featured .game-tag{color:#d8f17e}
+.game-symbol{font-size:36px;margin:16px 0 6px;color:#07804d}
+.game-featured .game-symbol{color:#d8f17e}
+.game-card h3,.reward-panel h3,.mini-challenge h3{font-size:23px;margin:0 0 8px}
+.game-card p{font-size:14px;line-height:1.65;flex:1}
+.game-featured p{color:#e6f0eb}
+.reward-panel{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:16px;padding:28px;border-radius:20px;background:#103b2d;color:#fff}
+.reward-panel .eyebrow{color:#d8f17e}.reward-panel p{font-size:14px;color:#e1eee7}
+.reward-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.reward-steps span{padding:12px;border:1px solid rgba(255,255,255,.2);border-radius:12px;font-size:12px}
+.reward-steps b{display:block;color:#d8f17e;font-size:18px}
+.mini-challenge{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-top:16px;padding:26px;border-radius:20px;background:#fff}
+.mini-challenge p{font-size:13px;color:#5c6c63}
+.challenge-options{display:grid;gap:8px}
+.challenge-options button{padding:12px 14px;border:1px solid #d7e2da;border-radius:12px;background:#f7faf7;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+.challenge-options button:hover{border-color:#0876bd;background:#eef6fb}
+.challenge-feedback{grid-column:1/-1;margin:0!important;font-weight:700}
+.reward-disclaimer{font-size:11px;line-height:1.6;color:#68766f;margin:14px 0 0}
+@media(max-width:800px){.games-rewards-heading{display:block}.games-rewards-grid{grid-template-columns:1fr 1fr}.reward-panel,.mini-challenge{grid-template-columns:1fr}}
+@media(max-width:520px){.games-rewards-grid{grid-template-columns:1fr}.reward-steps{grid-template-columns:1fr 1fr}.games-rewards{padding:54px 18px}}
