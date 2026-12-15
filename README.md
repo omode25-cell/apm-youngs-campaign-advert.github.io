@@ -1,36 +1,82 @@
-# IBADAN ANTHEM — Oyo Youth Creative Hub
+# Oyo Youth Appreciation & Civic Participation Platform
 
-A neutral, nonpartisan civic and creative participation platform for Oyo State, Nigeria.
+A community-led digital platform for youth appreciation, creativity, civic learning, feedback and local participation in Oyo State.
 
-## Live website
+## Website
 
 https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/
 
-## Repository structure
+## What is included
 
-- `site/` — published static website source
-- `colab/ibadan_anthem_full_workbench.ipynb` — Google Colab development, audit, preview and publishing workbench
-- `docs/PRODUCT_AND_ENGINEERING_ROADMAP.md` — product direction, delivery phases and release criteria
-- `.github/workflows/deploy-github-pages.yml` — deploys `site/` to GitHub Pages
+- `site/` — responsive website and global design system.
+- `site/assets/js/i18n.js` — language selector with English, Yorùbá, Saki Yorùbá and deep Yorùbá starter translations. Dialect translations still require fluent local review.
+- `site/assets/js/main.js` — navigation, registration and feedback flows.
+- `backend/` — FastAPI service for participant interest and feedback submissions, PostgreSQL storage and protected organiser summary endpoints.
+- `render.yaml` — Render Blueprint for the API and static site.
+- `colab/` — Google Colab workbenches for repository development and publishing.
+- `.github/workflows/` — GitHub Pages deployment, release validation and ZIP packaging.
+- `docs/` — client delivery, backend integration, localization and deployment guidance.
 
-## Develop with Google Colab
+## Run the frontend locally
 
-Open the [full IBADAN ANTHEM Colab workbench](https://colab.research.google.com/github/omode25-cell/apm-youngs-campaign-advert.github.io/blob/main/colab/ibadan_anthem_full_workbench.ipynb).
+From the repository root:
 
-The workbench clones this repository, inventories files, safely extracts project ZIPs, audits the site, previews it, creates reports and can publish selected approved changes to GitHub. A GitHub token is requested privately at runtime; never commit a token to the notebook or repository.
+```bash
+python -m http.server 8000 --directory site
+```
 
-## Deploy to GitHub Pages
+Open http://localhost:8000.
 
-GitHub Actions publishes the contents of `site/` when files in that directory or the deployment workflow change. Check the repository's Actions tab for the latest deployment result.
+The frontend API URL is configured in `site/assets/js/config.js`. It is intentionally blank in the repository. With no API URL, the forms clearly operate in local-demo mode and store drafts only in the current browser. They do not send submissions to the project team.
 
-## Render
+## Run the backend locally
 
-If using Render as a second hosting target, create a Static Site connected to this repository and set the publish directory to `site`. Configure and verify Render separately; the GitHub Pages workflow does not change Render settings.
+1. Create a PostgreSQL database.
+2. Copy `backend/.env.example` to `backend/.env` and fill in real values locally (never commit the file).
+3. Install dependencies and run the API:
 
-## Production readiness
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8001
+```
 
-The current participation form is a prototype that stores data in the visitor's browser. It is not a production registration service. Before collecting real participant data, implement a secure backend, informed consent, a privacy notice, retention/deletion controls, moderation and spam protection.
+4. Check http://127.0.0.1:8001/api/v1/status.
+5. Set `window.APP_CONFIG.apiBaseUrl` in `site/assets/js/config.js` to `http://127.0.0.1:8001` for local integration testing.
 
-## Civic integrity
+API endpoints:
+- `GET /api/v1/status`
+- `POST /api/v1/participants`
+- `POST /api/v1/feedback`
+- `GET /api/v1/admin/overview` (Bearer token)
+- `GET /api/v1/admin/feedback` (Bearer token)
 
-Keep civic information nonpartisan and source-attributed. Date and link public claims to original documents, distinguish facts from analysis, and provide a corrections process. Do not profile people for political persuasion or target political messages by demographic group.
+Run backend tests:
+
+```bash
+cd backend
+pytest -q
+```
+
+## Deploy
+
+Read [the deployment runbook](docs/DEPLOYMENT_RUNBOOK.md) before deploying. GitHub Pages serves the static frontend only. The API requires a separately provisioned PostgreSQL database and Render environment variables. A blank frontend API URL is deliberate until the API is live and verified.
+
+The GitHub Actions release workflow packages the complete repository as a downloadable ZIP artifact. The validation workflow checks Python compilation, backend tests, JavaScript syntax and required website files.
+
+## Important production limitations
+
+The merged code is a tested application foundation, not a fully commissioned production service. Before accepting real registrations:
+- Provision PostgreSQL and configure Render secrets.
+- Configure the frontend API URL and test real submissions end-to-end.
+- Replace the bootstrap single-token admin access with named administrator accounts, roles and secure session management.
+- Add production rate limiting, abuse monitoring, audit logs, database migrations, backups, retention/deletion workflows and security review.
+- Obtain appropriate consent and publish a reviewed privacy notice.
+- Supply only music and creative assets the project is authorised to use. The Wale Waves audio file has not been supplied.
+- Obtain fluent Saki and deep Yorùbá review.
+- Obtain written permission before claiming government/agency endorsement or using official marks.
+
+The initiative is independent and community-led. It can recognise public service and invite civic participation, but does not claim to represent every young person or promote a candidate or party. Do not collect political affiliation or use participant data for political persuasion.
