@@ -408,3 +408,5 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
     background-position:center,60% center;
   }
 }
+
+.appreciation-photo-credit{position:relative;z-index:2;max-width:680px;margin:10px 0 0;color:rgba(255,255,255,.58);font-size:10px;line-height:1.5}
