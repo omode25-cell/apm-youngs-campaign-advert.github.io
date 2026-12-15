@@ -369,7 +369,7 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
   background-color:#102b25;
   background-image:
     linear-gradient(112deg,#102b25 0%,rgba(16,43,37,.97) 28%,rgba(16,43,37,.72) 53%,rgba(16,43,37,.38) 100%),
-    url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");
+    url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg");
   background-size:cover,cover;
   background-position:center,68% 38%;
 }
@@ -419,15 +419,15 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .appreciation-opening::before,.gratitude-walk-section::before,.hero-new::before,.section::before,.public-square::before,.join-panel::before,.programme-list::before,.creative-feature::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.13;background-size:cover;background-position:center;
 }
-.appreciation-opening::before{background-image:url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg")}
+.appreciation-opening::before{background-image:url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg")}
 .gratitude-walk-section::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/1D83A147-A446-4C14-B437-55F9668D3857.jpeg?resize=850%2C560&ssl=1")}
 .hero-new::before{background-image:url("https://www.thestar.ng/oalsejee/2025/11/Makinde-and-daughter-in-Belgium-681x411.jpg");opacity:.17}
 #why-mobile::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1")}
 #community::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/1D83A147-A446-4C14-B437-55F9668D3857.jpeg?resize=850%2C560&ssl=1")}
-#conversations::before{background-image:url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");opacity:.10}
+#conversations::before{background-image:url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg");opacity:.10}
 #creative-hub::before{background-image:url("https://www.thestar.ng/oalsejee/2025/11/Makinde-and-daughter-in-Belgium-681x411.jpg")}
 #programmes::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1")}
-#join::before{background-image:url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg")}
+#join::before{background-image:url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg")}
 .makinde-gallery{padding:88px clamp(20px,4vw,50px);margin-block:16px;border-radius:28px;background:#edf0e7}
 .gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
 .gallery-heading h2{font-size:clamp(34px,4.8vw,58px);line-height:1.02;letter-spacing:-.07em;margin:0}
@@ -441,7 +441,7 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .gallery-note{font-size:10px;color:#68766f;margin:16px 0 0}
 .community-card{background-size:cover;background-position:center}
 .community-art{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/1D83A147-A446-4C14-B437-55F9668D3857.jpeg?resize=850%2C560&ssl=1");color:#fff}
-.community-tech{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");color:#fff}
+.community-tech{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg");color:#fff}
 .community-action{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://www.thestar.ng/oalsejee/2025/11/Makinde-and-daughter-in-Belgium-681x411.jpg");color:#fff}
 .community-talk{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1");color:#fff}
 .community-card p,.community-card .card-index,.community-card a{color:#fff;position:relative;z-index:1}
@@ -520,10 +520,10 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
   background-color:#102b25;
   background-image:
     linear-gradient(90deg,rgba(10,35,28,.98) 0%,rgba(10,35,28,.88) 36%,rgba(10,35,28,.38) 62%,rgba(10,35,28,.08) 100%),
-    url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");
+    url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg");
   background-repeat:no-repeat;
-  background-size:cover,cover;
-  background-position:center,72% 28%;
+  background-size:cover,auto 100%;
+  background-position:center,right center;
 }
 .appreciation-opening::before,.appreciation-opening::after{
   content:none!important;
@@ -544,14 +544,14 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
  .appreciation-opening{
    background-image:
      linear-gradient(180deg,rgba(10,35,28,.91) 0%,rgba(10,35,28,.66) 42%,rgba(10,35,28,.22) 100%),
-     url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");
-   background-position:center,66% 24%;
-   background-size:cover,cover;
+     url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg");
+   background-position:center,right top;
+   background-size:cover,auto 58%;
  }
  .appreciation-copy{max-width:100%}
  .makinde-photo img{object-position:50% 20%}
  .makinde-photo.photo-run img{object-position:64% 20%}
 }
 @media(prefers-reduced-transparency:reduce){
- .appreciation-opening{background-image:linear-gradient(90deg,rgba(10,35,28,.94),rgba(10,35,28,.5)),url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg")}
+ .appreciation-opening{background-image:linear-gradient(90deg,rgba(10,35,28,.94),rgba(10,35,28,.5)),url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg")}
 }
