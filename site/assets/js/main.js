@@ -135,6 +135,26 @@
       event.preventDefault();
       const value = discussionText.value.trim();
       if (!value) { discussionText.focus(); return; }
+      const consent = document.querySelector("#discussionConsent");
+      if (consent && !consent.checked) { consent.focus(); return; }
+      const apiBase = String(window.APP_CONFIG?.apiBaseUrl || "").replace(/\\/$/, "");
+      if (apiBase) {
+        discussionStatus.textContent = "Submitting feedback securely…";
+        try {
+          const response = await fetch(apiBase + "/api/v1/feedback", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: value, category: "community-discussion", consent: true })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.detail || "Feedback service is unavailable.");
+          discussionStatus.textContent = "Thank you. Your feedback has been received for review.";
+          discussionForm.reset();
+          if (charCount) charCount.textContent = "0";
+        } catch (error) {
+          discussionStatus.textContent = error.message || "Feedback submission failed. Please try again.";
+        }
+        return;
+      }
       try {
         const entries = safeReadArray(discussionKey);
         entries.push({ text: value, savedAt: new Date().toISOString() });
