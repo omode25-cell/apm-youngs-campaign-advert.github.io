@@ -80,3 +80,12 @@ The merged code is a tested application foundation, not a fully commissioned pro
 - Obtain written permission before claiming government/agency endorsement or using official marks.
 
 The initiative is independent and community-led. It can recognise public service and invite civic participation, but does not claim to represent every young person or promote a candidate or party. Do not collect political affiliation or use participant data for political persuasion.
+
+
+## 20,000-user cloud readiness (staging only)
+
+The repository includes a Google Cloud Run deployment helper and a Locust API load profile for a nonpartisan community-information service. See docs/20K_CLOUD_CAPACITY_PLAN.md. The load test writes test registrations and must run only against a dedicated disposable staging database. It is not evidence of 20,000-user capacity until the test is executed and cloud metrics are reviewed.
+
+- Deploy helper: infra/gcp/deploy-cloud-run.sh
+- Load profile: qa/load/locustfile_20k.py
+- Guarded load-test runner: scripts/run_20k_staging_load_test.sh
