@@ -591,3 +591,26 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .makinde-photo.photo-run img{object-position:64% 24%}
 .makinde-photo.photo-brussels img{object-position:center 22%}
 @media(max-width:760px){.community-card{min-height:270px}.gratitude-walk-section{background-position:60% center}.programme-list article{background-position:center}}
+
+
+/* 2026 photo refresh: real Governor and Oyo public-event photography across key blocks.
+   Existing approved march wording and section content remain untouched. */
+.appreciation-opening{
+ background-image:linear-gradient(90deg,rgba(10,35,28,.98) 0%,rgba(10,35,28,.88) 35%,rgba(10,35,28,.42) 62%,rgba(10,35,28,.12) 100%),url("https://i0.wp.com/roundoyo.com/wp-content/uploads/2023/05/labour-day-oyo-workers-demand-new-wage-structure.jpg?fit=1200%2C900&ssl=1");
+ background-size:cover,auto 100%;background-position:center,right center;
+}
+.makinde-photo{min-height:320px}
+.makinde-photo img{object-fit:cover;object-position:center 28%;min-height:320px}
+.makinde-photo.photo-youth-one img{object-position:center 32%}
+.makinde-photo.photo-youth-two img{object-position:center 34%}
+.makinde-photo.photo-run img{object-position:center 28%}
+.makinde-photo.photo-brussels img{object-position:center 30%}
+.makinde-photo.photo-market img{object-position:center 25%}
+.makinde-photo.photo-industry img{object-position:center 30%}
+#gratitude-walk{background-image:linear-gradient(100deg,rgba(246,249,244,.96),rgba(246,249,244,.84)),url("https://sp-ao.shortpixel.ai/client/to_webp%2Cq_glossy%2Cret_img%2Cw_1024%2Ch_819/https%3A/seyimakinde.com/wp-content/uploads/2021/12/Oyo-Iseyin-Road-Flag-Off-Jesse-19-1024x819.jpg");background-size:cover;background-position:center}
+#why-mobile{background-image:linear-gradient(110deg,rgba(247,249,245,.95),rgba(247,249,245,.83)),url("https://seyimakinde.com/wp-content/uploads/2022/04/LAUTECH-Convocation-Jesse-19-1024x683.jpg");background-size:cover;background-position:center}
+.games-rewards{background-image:linear-gradient(110deg,rgba(242,246,239,.94),rgba(233,241,246,.86)),url("https://societynow.ng/wp-content/uploads/2022/10/Makinde.jpg");background-size:cover;background-position:center}
+#community{background-image:linear-gradient(110deg,rgba(247,249,245,.94),rgba(247,249,245,.82)),url("https://seyimakinde.com/wp-content/uploads/2021/06/Akesan-Market-Jesse-42-819x1024.jpg");background-size:cover;background-position:center}
+#conversations{background-image:linear-gradient(110deg,rgba(16,43,37,.96),rgba(16,43,37,.84)),url("https://seyimakinde.com/wp-content/uploads/2022/08/9.jpg");background-size:cover;background-position:center}
+#creative-hub{background-image:linear-gradient(110deg,rgba(247,249,245,.93),rgba(247,249,245,.78)),url("https://seyimakinde.com/wp-content/uploads/2022/04/LAUTECH-Convocation-Jesse-19-1024x683.jpg");background-size:cover;background-position:center}
+@media(max-width:760px){.appreciation-opening{background-size:cover,auto 58%;background-position:center,right top}.makinde-photo,.makinde-photo img{min-height:280px}}
