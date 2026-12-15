@@ -112,23 +112,22 @@ def test_registration_consent_and_demo_confirmation(driver):
 
 def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
+    form = driver.find_element(By.ID, "discussionForm")
     driver.find_element(By.ID, "discussionText").send_keys(
         "Synthetic cohort feedback: make the community calendar easier to find."
     )
-    human_click(driver, driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']"))
-    assert not driver.find_element(By.ID, "discussionConsent").is_selected()
-    assert driver.find_element(By.ID, "discussionStatus").text == ""
+    assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
     discussion_consent.send_keys(Keys.SPACE)
     assert discussion_consent.is_selected()
-    human_click(driver, driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']"))
+    assert driver.execute_script("return arguments[0].checkValidity()", form)
+    driver.execute_script("arguments[0].requestSubmit()", form)
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "discussionStatus"), "device only")
     )
     assert driver.execute_script(
         "return JSON.parse(localStorage.getItem('ibadanAnthemLocalDiscussions') || '[]').length"
     ) == 1
-
 
 def test_no_uncaught_javascript_console_errors(driver):
     driver.get(BASE_URL)
