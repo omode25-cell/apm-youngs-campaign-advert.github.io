@@ -277,3 +277,85 @@ a{transition:color .18s ease}
   .hero::before{left:24%;opacity:.14;background-position:60% center;background-size:auto 100%}
   .hero::after{left:48%;opacity:.09;background-position:center;background-size:auto 88%}
 }
+
+
+/* Landing-page clarity and Governor Makinde imagery.
+   The visible first section is .appreciation-opening (not the later .hero). */
+.appreciation-opening{
+  isolation:isolate;
+  background-color:#102b25;
+}
+.appreciation-opening::before,
+.appreciation-opening::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-size:auto 115%;
+  background-position:right center;
+}
+.appreciation-opening::before{
+  background-image:
+    linear-gradient(90deg,#102b25 0%,rgba(16,43,37,.94) 27%,rgba(16,43,37,.52) 57%,rgba(16,43,37,.18) 100%),
+    url("https://oyostate.gov.ng/wp-content/uploads/2020/08/seyimakinde.jpg");
+  background-position:center,right 34%;
+  opacity:.72;
+}
+.appreciation-opening::after{
+  left:48%;
+  background-image:
+    linear-gradient(90deg,rgba(16,43,37,.15),rgba(16,43,37,.52)),
+    url("https://pbs.twimg.com/media/G-FC_oPXEAE9al1.jpg");
+  background-position:center,right 38%;
+  background-size:cover;
+  opacity:.22;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 35%,#000 100%);
+}
+.appreciation-copy,.appreciation-art{z-index:1}
+.appreciation-copy{max-width:740px}
+.appreciation-opening h1{font-size:clamp(64px,8.2vw,112px);line-height:.96;letter-spacing:-.065em}
+.appreciation-kicker{font-size:clamp(17px,2vw,23px)}
+.appreciation-lead{font-size:clamp(18px,1.65vw,21px);line-height:1.75;color:#fff;max-width:680px}
+.appreciation-disclaimer{font-size:14px;line-height:1.65;color:rgba(255,255,255,.88)}
+.appreciation-opening .eyebrow,.gratitude-quote span{font-size:12px;line-height:1.6}
+.gratitude-heading>p{font-size:17px;line-height:1.8;color:#46564c}
+.gratitude-steps p{font-size:15px;line-height:1.75;color:#46564c}
+.gratitude-steps h3{font-size:24px}
+.gratitude-quote p{font-size:clamp(22px,3vw,36px);line-height:1.4}
+body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.nav-links a{font-size:14px}
+.button{font-size:15px;min-height:54px;padding:14px 24px}
+.section-lead,.square-heading>p,.creative-top>p{font-size:17px;line-height:1.8}
+.pillar-card p,.community-card p,.creative-copy>p,.programme-list p{font-size:15px;line-height:1.75}
+.pillar-card a,.community-card a,.text-link{font-size:14px}
+.pillar-no,.card-index,.community-card .card-index,.eyebrow,.discussion-label,.board-top,.form-heading,.prompt-tag{font-size:12px;letter-spacing:.11em}
+.section-footnote,.creative-copy .creative-caveat,.prototype-note,.local-notice{font-size:13px;line-height:1.7}
+.discussion-intro>p{font-size:16px;line-height:1.75}
+.topic-chip{font-size:13px;min-height:44px}
+.discussion-form label,.interest-form label{font-size:14px}
+.discussion-form textarea,.interest-form input,.interest-form select,.interest-form textarea{font-size:15px;min-height:48px}
+.discussion-form-bottom small,.form-status{font-size:13px}
+.board-prompt p{font-size:14px;line-height:1.65}
+.democracy-principles b{font-size:14px}
+.democracy-principles small{font-size:13px;line-height:1.6}
+.programme-list article>b{font-size:11px}
+.footer-inner p,.footer-meta{font-size:13px;line-height:1.6}
+@media(max-width:760px){
+  .appreciation-opening{padding:34px 22px 26px}
+  .appreciation-opening::before{background-size:auto 100%;background-position:65% center;opacity:.6}
+  .appreciation-opening::after{left:28%;background-size:auto 100%;background-position:68% center;opacity:.16}
+  .appreciation-opening h1{font-size:clamp(60px,15vw,88px);line-height:.98}
+  .appreciation-lead{font-size:17px;line-height:1.7}
+  .appreciation-disclaimer{font-size:13px}
+  .gratitude-heading>p{font-size:16px}
+  .gratitude-steps p{font-size:15px}
+  .section-lead,.square-heading>p,.creative-top>p{font-size:16px}
+  .pillar-card p,.community-card p,.creative-copy>p,.programme-list p{font-size:14px}
+  .nav-links a{font-size:15px}
+}
+@media(prefers-reduced-transparency:reduce){
+  .appreciation-opening::before,.appreciation-opening::after{opacity:.12}
+}
