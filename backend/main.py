@@ -155,3 +155,20 @@ def admin_feedback(limit: int = 50, authorization: Optional[str] = Header(defaul
         raise
     except Exception:
         raise HTTPException(status_code=503, detail="Database is unavailable.")
+
+
+@app.get("/api/v1/health/ready")
+def readiness():
+    """Readiness probe: require both protected-admin configuration and a working database."""
+    if not DATABASE_URL:
+        raise HTTPException(status_code=503, detail="Database is not configured.")
+    if not ADMIN_TOKEN:
+        raise HTTPException(status_code=503, detail="Organiser access is not configured.")
+    try:
+        with db() as conn:
+            conn.execute("SELECT 1").fetchone()
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database readiness check failed.")
+    return {"status": "ready", "database": "connected", "organiser_access": "configured"}
