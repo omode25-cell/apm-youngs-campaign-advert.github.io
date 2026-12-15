@@ -1,0 +1,28 @@
+name: Build comprehensive application ZIP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout complete repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create comprehensive ZIP
+        run: |
+          mkdir -p dist
+          zip -r dist/ibadan-anthem-comprehensive.zip . \
+            -x ".git/*" "dist/*" "node_modules/*" ".venv/*" "__pycache__/*"
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibadan-anthem-comprehensive
+          path: dist/ibadan-anthem-comprehensive.zip
+          if-no-files-found: error
+          retention-days: 30
