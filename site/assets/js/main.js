@@ -171,4 +171,29 @@
     });
   }
   renderDiscussions();
+  // Accessible floating audio dock: real HTMLAudioElement transport controls.
+  const audioDock=document.querySelector(".community-audio");
+  if(audioDock){
+    const player=audioDock.querySelector("audio");
+    const body=audioDock.querySelector("div");
+    if(player&&body){
+      const head=document.createElement("div");head.className="audio-dock-head";
+      const title=body.querySelector("h2");const eyebrow=body.querySelector(".eyebrow");
+      const titleWrap=document.createElement("div");if(eyebrow)titleWrap.append(eyebrow);if(title)titleWrap.append(title);
+      const actions=document.createElement("div");actions.className="audio-dock-actions";
+      const minimize=document.createElement("button");minimize.className="audio-dock-btn";minimize.type="button";minimize.textContent="−";minimize.setAttribute("aria-label","Minimize audio player");
+      const maximize=document.createElement("button");maximize.className="audio-dock-btn";maximize.type="button";maximize.textContent="□";maximize.setAttribute("aria-label","Maximize audio player");maximize.hidden=true;
+      actions.append(minimize,maximize);head.append(titleWrap,actions);body.insertBefore(head,body.firstChild);
+      const transport=document.createElement("div");transport.className="audio-transport";
+      const make=(label,glyph,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className="audio-dock-btn "+(cls||"");b.textContent=glyph;b.setAttribute("aria-label",label);b.title=label;b.addEventListener("click",fn);return b;};
+      const play=make("Play","▶","primary",()=>player.play().catch(()=>{}));
+      const pause=make("Pause","Ⅱ","",()=>player.pause());
+      const stop=make("Stop","■","",()=>{player.pause();player.currentTime=0;});
+      transport.append(play,pause,stop);body.append(transport);
+      minimize.addEventListener("click",()=>{audioDock.classList.add("is-minimized");minimize.hidden=true;maximize.hidden=false;});
+      maximize.addEventListener("click",()=>{audioDock.classList.remove("is-minimized");maximize.hidden=true;minimize.hidden=false;});
+      player.addEventListener("ended",()=>{player.currentTime=0;});
+    }
+  }
+
 })();
