@@ -1,0 +1,79 @@
+name: Staged UX and 1000-leader cohort QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_1000_cohort:
+        description: "Run 1,000 synthetic youth-leader journeys against disposable staging"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  selenium-chromium:
+    name: Chromium and Selenium user-experience tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Selenium test dependencies
+        run: python -m pip install selenium==4.27.1 pytest==8.3.4
+      - name: Start local static application
+        run: |
+          nohup python -m http.server 8765 --directory site >/tmp/oyo-site.log 2>&1 &
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8765/ >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/oyo-site.log
+          exit 1
+      - name: Run Chromium Selenium journey suite
+        run: pytest -q qa/selenium/test_user_journeys.py
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oyo-chromium-selenium-evidence
+          path: qa-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
+
+  synthetic-1000-leader-cohort:
+    name: 1,000 synthetic youth-leader API load test
+    if: github.event_name == 'workflow_dispatch' && inputs.run_1000_cohort
+    needs: selenium-chromium
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: staging-load-test
+    env:
+      STAGING_API_BASE_URL: ${{ secrets.STAGING_API_BASE_URL }}
+      CONFIRM_DISPOSABLE_STAGING_DATABASE: ${{ secrets.CONFIRM_DISPOSABLE_STAGING_DATABASE }}
+      COHORT_SIZE: "1000"
+      COHORT_CONCURRENCY: "100"
+      COHORT_BATCH_ID: qa-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate staging-only test configuration
+        run: |
+          test -n "$STAGING_API_BASE_URL" || (echo "Missing STAGING_API_BASE_URL" && exit 1)
+          test "$CONFIRM_DISPOSABLE_STAGING_DATABASE" = "YES" || (echo "Disposable staging DB confirmation missing" && exit 1)
+      - name: Execute 1,000 synthetic participant journeys
+        run: python qa/load/simulate_1000_youth_leaders.py
+      - name: Upload cohort report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oyo-1000-leader-cohort-report
+          path: qa-artifacts/1000-leader-cohort.json
+          if-no-files-found: warn
+          retention-days: 30

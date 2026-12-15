@@ -1,0 +1,135 @@
+import os
+from pathlib import Path
+
+import pytest
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.action_chains import ActionChains
+from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+BASE_URL = os.getenv("APP_TEST_BASE_URL", "http://127.0.0.1:8765/")
+ARTIFACTS = Path("qa-artifacts")
+
+
+def human_click(driver, element):
+    driver.execute_script("arguments[0].scrollIntoView({block:'center',inline:'nearest'});", element)
+    WebDriverWait(driver, 5).until(lambda d: element.is_displayed() and element.is_enabled())
+    ActionChains(driver).move_to_element(element).pause(0.1).click().perform()
+
+
+@pytest.fixture
+def driver():
+    options = webdriver.ChromeOptions()
+    options.add_argument("--headless=new")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--window-size=1366,900")
+    browser = webdriver.Chrome(options=options)
+    browser.set_page_load_timeout(30)
+    yield browser
+    browser.quit()
+
+
+def test_landing_navigation_and_gratitude(driver):
+    driver.get(BASE_URL)
+    assert "Oyo Youth Appreciation" in driver.title
+    assert driver.find_element(By.CSS_SELECTOR, ".hero h1").is_displayed()
+    assert driver.find_element(By.ID, "gratitude-walk")
+    assert driver.find_element(By.ID, "appreciation")
+    for link in driver.find_elements(By.CSS_SELECTOR, ".nav-links a[href^='#']"):
+        target = link.get_attribute("href").split("#", 1)[-1]
+        assert driver.find_elements(By.ID, target), f"Missing navigation target: {target}"
+    ARTIFACTS.mkdir(exist_ok=True)
+    driver.save_screenshot(str(ARTIFACTS / "desktop-home.png"))
+
+
+def test_four_languages_switch_and_persist(driver):
+    driver.get(BASE_URL)
+    selector = Select(driver.find_element(By.ID, "site-language"))
+    expected = {
+        "en": "Your phone. Your voice. Our future.",
+        "yo": "Fóònù rẹ. Ohùn rẹ. Ọjọ́ iwájú wa.",
+        "saki": "Fóònù tìrẹ. Ohùn tìrẹ. Ọjọ́ ọ̀la tiwa.",
+        "deep": "Ẹ̀rọ ìbánisọ̀rọ̀ rẹ; ohùn rẹ; ọjọ́ ọ̀la àwa gbogbo.",
+    }
+    for code, hero in expected.items():
+        selector.select_by_value(code)
+        WebDriverWait(driver, 5).until(
+            lambda d: d.find_element(By.CSS_SELECTOR, ".hero h1").text == hero
+        )
+        assert driver.execute_script(
+            "return localStorage.getItem('ibadan-anthem-language')"
+        ) == code
+
+
+def test_responsive_widths_and_mobile_menu(driver):
+    driver.get(BASE_URL)
+    for width in (320, 360, 375, 390, 425, 768, 1024, 1280, 1440):
+        driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+            "width": width, "height": 900, "deviceScaleFactor": 1, "mobile": False
+        })
+        sizes = driver.execute_script(
+            "return {viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}"
+        )
+        assert sizes["document"] <= sizes["viewport"] + 1, f"Horizontal overflow at {width}px: {sizes}"
+        assert sizes["body"] <= sizes["viewport"] + 1, f"Body overflow at {width}px: {sizes}"
+    driver.execute_cdp_cmd("Emulation.setDeviceMetricsOverride", {
+        "width": 390, "height": 844, "deviceScaleFactor": 1, "mobile": False
+    })
+    menu = driver.find_element(By.CSS_SELECTOR, ".menu-toggle")
+    assert menu.is_displayed()
+    menu.click()
+    assert menu.get_attribute("aria-expanded") == "true"
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.ESCAPE)
+    assert menu.get_attribute("aria-expanded") == "false"
+    assert driver.switch_to.active_element == menu
+    ARTIFACTS.mkdir(exist_ok=True)
+    driver.save_screenshot(str(ARTIFACTS / "mobile-home.png"))
+
+
+def test_registration_consent_and_demo_confirmation(driver):
+    driver.get(BASE_URL)
+    form = driver.find_element(By.ID, "interestForm")
+    name = form.find_element(By.NAME, "name")
+    email = form.find_element(By.NAME, "email")
+    consent = form.find_element(By.NAME, "consent")
+    assert name.get_attribute("required") is not None
+    assert email.get_attribute("type") == "email"
+    assert consent.get_attribute("required") is not None
+    name.send_keys("Synthetic Youth Leader 0001")
+    email.send_keys("leader0001@example.com")
+    human_click(driver, consent)
+    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.ID, "formStatus"), "device only")
+    )
+    assert driver.execute_script(
+        "return JSON.parse(localStorage.getItem('ibadanAnthemInterest') || '[]').length"
+    ) == 1
+
+
+def test_feedback_consent_and_demo_confirmation(driver):
+    driver.get(BASE_URL)
+    form = driver.find_element(By.ID, "discussionForm")
+    driver.find_element(By.ID, "discussionText").send_keys(
+        "Synthetic cohort feedback: make the community calendar easier to find."
+    )
+    assert not driver.execute_script("return arguments[0].checkValidity()", form)
+    discussion_consent = driver.find_element(By.ID, "discussionConsent")
+    discussion_consent.send_keys(Keys.SPACE)
+    assert discussion_consent.is_selected()
+    assert driver.execute_script("return arguments[0].checkValidity()", form)
+    driver.execute_script("arguments[0].requestSubmit()", form)
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.ID, "discussionStatus"), "device only")
+    )
+    assert driver.execute_script(
+        "return JSON.parse(localStorage.getItem('ibadanAnthemLocalDiscussions') || '[]').length"
+    ) == 1
+
+def test_no_uncaught_javascript_console_errors(driver):
+    driver.get(BASE_URL)
+    errors = [entry for entry in driver.get_log("browser") if entry.get("level") == "SEVERE"]
+    assert not errors, errors
