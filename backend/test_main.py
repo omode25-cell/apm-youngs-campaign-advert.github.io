@@ -39,6 +39,9 @@ class FakeConnection:
 
 
 class FakePool:
+    def __init__(self, *args, **kwargs):
+        pass
+
     @contextmanager
     def connection(self, timeout=None):
         yield FakeConnection()
