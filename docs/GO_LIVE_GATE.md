@@ -21,10 +21,12 @@ A successful CI run means the repository passed automated checks. It does **not*
 5. Add these secrets to the GitHub `production` environment:
    - `RENDER_DEPLOY_HOOK_URL`: the Render API service deploy hook.
    - `LIVE_API_BASE_URL`: deployed API base URL, without a trailing slash.
-   - `LIVE_SITE_URL`: currently published site URL.
+   - `LIVE_SITE_URL`: GitHub Pages URL.
+   - `RENDER_STATIC_DEPLOY_HOOK_URL`: Render static-site deploy hook URL.
+   - `LIVE_RENDER_SITE_URL`: Render static-site URL.
 6. In Render, turn off automatic deploys for the API service if the deploy hook is to be the only production release path. Otherwise a push to the tracked branch may deploy before this gate.
 7. Run **Actions → Comprehensive go-live gate → Run workflow**, select `publish_pages = true`, and submit. The production environment reviewer must approve the job.
-8. The workflow triggers the Render API deploy, waits for `/api/v1/health/ready`, checks the public site, and verifies that unauthenticated organiser access returns HTTP 401. Only then does it publish the GitHub Pages site.
+8. The workflow triggers both Render API and Render static-site deploy hooks, waits for `/api/v1/health/ready`, checks both public sites, and verifies that unauthenticated organiser access returns HTTP 401. Only then does it publish the GitHub Pages site.
 9. Confirm the deployment in GitHub Actions and Render. Run a supervised end-to-end registration and feedback test with consent using an agreed test record, then delete the test record according to the retention policy.
 
 ## Important technical distinction
