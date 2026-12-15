@@ -6,7 +6,7 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /api/v1/status
+    healthCheckPath: /api/v1/health/live
     envVars:
       - key: DATABASE_URL
         sync: false
@@ -14,6 +14,14 @@ services:
         sync: false
       - key: APP_ALLOWED_ORIGINS
         value: https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000
+      - key: DB_POOL_MIN_SIZE
+        value: "1"
+      - key: DB_POOL_MAX_SIZE
+        value: "5"
+      - key: DB_POOL_TIMEOUT
+        value: "5"
+      - key: DB_CONNECT_TIMEOUT
+        value: "5"
   - type: static
     autoDeploy: false
     name: ibadan-anthem-youth-hub
