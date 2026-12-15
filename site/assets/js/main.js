@@ -200,4 +200,17 @@
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initAudioDock,{once:true});
   else initAudioDock();
 
+  // Sample challenge feedback. Preview answers do not create points or prizes.
+  document.querySelectorAll(".challenge-options button").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const feedback=document.querySelector(".challenge-feedback");
+      if(!feedback)return;
+      const correct=button.dataset.answer==="right";
+      feedback.textContent=correct
+        ?"Correct. Checking reliable sources and context helps assess a public claim. This is a preview; no points or rewards are issued."
+        :"Not quite. Look for reliable sources and context before sharing a public claim. Try again.";
+      feedback.setAttribute("data-result",correct?"correct":"try-again");
+    });
+  });
+
 })();
