@@ -820,3 +820,83 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
  .game-card,.gratitude-steps article{background-position:center,right 22%!important}
  .game-featured{background-position:center,right 22%!important}
 }
+
+
+/* LOCKED PHOTO DIVERSITY UPDATE — imagery only.
+   Preserve all approved copy, layout, colours, navigation and behaviour.
+   Each major section/card gets a distinct Governor Seyi Makinde photograph. */
+:root{
+ --mcn-gov-road:url("https://seyimakinde.com/wp-content/uploads/2021/12/Oyo-Iseyin-Road-Flag-Off-Jesse-19-1024x819.jpg");
+ --mcn-gov-market:url("https://seyimakinde.com/wp-content/uploads/2021/06/Akesan-Market-Jesse-42-819x1024.jpg");
+ --mcn-gov-industry:url("https://seyimakinde.com/wp-content/uploads/2022/08/9.jpg");
+ --mcn-gov-gala:url("https://seyimakinde.com/wp-content/uploads/2023/05/Gala-Night-Jesse-26-1024x682.jpg.webp");
+ --mcn-gov-maulud:url("https://seyimakinde.com/wp-content/uploads/2022/10/Maulud-Nabiyu-Jesse-9-1024x683.jpg");
+ --mcn-gov-birthday-one:url("https://seyimakinde.com/wp-content/uploads/2025/12/1.jpg.webp");
+ --mcn-gov-birthday-five:url("https://seyimakinde.com/wp-content/uploads/2025/12/5.jpg.webp");
+ --mcn-gov-golf:url("https://seyimakinde.com/wp-content/uploads/2023/05/Womens-Golf-Open-Jesse-photos.jpg");
+ --mcn-gov-portrait:url("https://pbs.twimg.com/media/G-FC_oPXEAE9al1.jpg");
+}
+.hero-new{
+ background-image:linear-gradient(100deg,rgba(10,35,28,.96),rgba(10,35,28,.70)),var(--mcn-gov-road)!important;
+ background-size:cover,cover!important;background-position:center, right 28%!important;
+}
+.gratitude-walk-section{
+ background-image:linear-gradient(100deg,rgba(246,249,244,.91),rgba(246,249,244,.60)),var(--mcn-gov-gala)!important;
+ background-size:cover,cover!important;background-position:center,center 35%!important;
+}
+#why-mobile{
+ background-image:linear-gradient(110deg,rgba(247,249,245,.92),rgba(247,249,245,.62)),var(--mcn-gov-market)!important;
+ background-size:cover,cover!important;background-position:center,center 32%!important;
+}
+#community{
+ background-image:linear-gradient(110deg,rgba(247,249,245,.91),rgba(247,249,245,.60)),var(--mcn-gov-birthday-one)!important;
+ background-size:cover,cover!important;background-position:center,center 28%!important;
+}
+#conversations,.public-square{
+ background-image:linear-gradient(110deg,rgba(16,43,37,.94),rgba(16,43,37,.66)),var(--mcn-gov-maulud)!important;
+ background-size:cover,cover!important;background-position:center,center 32%!important;
+}
+#creative-hub{
+ background-image:linear-gradient(110deg,rgba(247,249,245,.92),rgba(247,249,245,.62)),var(--mcn-gov-golf)!important;
+ background-size:cover,cover!important;background-position:center,center 30%!important;
+}
+#programmes{
+ background-image:linear-gradient(110deg,rgba(247,249,245,.92),rgba(247,249,245,.62)),var(--mcn-gov-industry)!important;
+ background-size:cover,cover!important;background-position:center,center 30%!important;
+}
+#join,.join-panel{
+ background-image:linear-gradient(110deg,rgba(16,43,37,.91),rgba(16,43,37,.62)),var(--mcn-gov-birthday-five)!important;
+ background-size:cover,cover!important;background-position:center,center 28%!important;color:#fff;
+}
+.games-rewards{
+ background-image:linear-gradient(110deg,rgba(242,246,239,.91),rgba(233,241,246,.60)),var(--mcn-gov-portrait)!important;
+ background-size:cover,cover!important;background-position:center,right 25%!important;
+}
+.creative-feature{
+ background-image:linear-gradient(110deg,rgba(233,238,227,.92),rgba(233,238,227,.60)),var(--mcn-gov-road)!important;
+ background-size:cover,cover!important;background-position:center,center 32%!important;
+}
+/* Individual cards use different event photographs rather than one repeated portrait. */
+.pillar-card:nth-child(1){background-image:linear-gradient(135deg,rgba(10,35,28,.78),rgba(10,35,28,.62)),var(--mcn-gov-market)!important}
+.pillar-card:nth-child(2){background-image:linear-gradient(135deg,rgba(10,35,28,.78),rgba(10,35,28,.62)),var(--mcn-gov-industry)!important}
+.pillar-card:nth-child(3){background-image:linear-gradient(135deg,rgba(10,35,28,.78),rgba(10,35,28,.62)),var(--mcn-gov-gala)!important}
+.community-card:nth-child(1){background-image:linear-gradient(135deg,rgba(10,35,28,.76),rgba(10,35,28,.58)),var(--mcn-gov-birthday-one)!important}
+.community-card:nth-child(2){background-image:linear-gradient(135deg,rgba(10,35,28,.76),rgba(10,35,28,.58)),var(--mcn-gov-golf)!important}
+.community-card:nth-child(3){background-image:linear-gradient(135deg,rgba(10,35,28,.76),rgba(10,35,28,.58)),var(--mcn-gov-maulud)!important}
+.community-card:nth-child(4){background-image:linear-gradient(135deg,rgba(10,35,28,.76),rgba(10,35,28,.58)),var(--mcn-gov-birthday-five)!important}
+.programme-list article:nth-child(1){background-image:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.65)),var(--mcn-gov-road)!important}
+.programme-list article:nth-child(2){background-image:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.65)),var(--mcn-gov-industry)!important}
+.programme-list article:nth-child(3){background-image:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.65)),var(--mcn-gov-market)!important}
+.programme-list article:nth-child(4){background-image:linear-gradient(90deg,rgba(255,255,255,.88),rgba(255,255,255,.65)),var(--mcn-gov-gala)!important}
+.game-card:nth-child(1){background-image:linear-gradient(135deg,rgba(16,59,45,.82),rgba(8,118,189,.56)),var(--mcn-gov-portrait)!important}
+.game-card:nth-child(2){background-image:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62)),var(--mcn-gov-golf)!important}
+.game-card:nth-child(3){background-image:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.62)),var(--mcn-gov-birthday-five)!important}
+.reward-panel{background-image:linear-gradient(110deg,rgba(16,43,37,.91),rgba(16,43,37,.62)),var(--mcn-gov-maulud)!important}
+.creative-art{background-image:linear-gradient(135deg,rgba(10,35,28,.54),rgba(10,35,28,.72)),var(--mcn-gov-industry)!important}
+@media(max-width:760px){
+ .hero-new{background-position:center,right 25%!important}
+ .gratitude-walk-section,#why-mobile,#community,#conversations,#creative-hub,#programmes,#join,.games-rewards,.creative-feature,.join-panel,.reward-panel{background-size:cover,cover!important}
+ .gratitude-walk-section{background-position:center,center 30%!important}
+ #why-mobile,#community,#conversations,#creative-hub,#programmes,#join{background-position:center,center 28%!important}
+ .pillar-card,.community-card,.programme-list article,.game-card{background-size:cover,cover!important;background-position:center,center 30%!important}
+}
