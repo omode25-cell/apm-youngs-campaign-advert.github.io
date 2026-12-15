@@ -2,6 +2,7 @@ import os
 import re
 import secrets
 from datetime import datetime, timezone
+from contextlib import asynccontextmanager
 from typing import Optional
 
 import psycopg
@@ -14,7 +15,12 @@ DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "").strip()
 origins = [x.strip() for x in os.getenv("APP_ALLOWED_ORIGINS", "https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000").split(",") if x.strip()]
 
-app = FastAPI(title="Oyo Youth Appreciation API", version=APP_VERSION)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    ensure_schema()
+    yield
+
+app = FastAPI(title="Oyo Youth Appreciation API", version=APP_VERSION, lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -68,9 +74,6 @@ def ensure_schema():
         conn.execute("CREATE INDEX IF NOT EXISTS participants_created_at_idx ON participants(created_at DESC)")
         conn.execute("CREATE INDEX IF NOT EXISTS feedback_created_at_idx ON feedback(created_at DESC)")
 
-@app.on_event("startup")
-def startup():
-    ensure_schema()
 
 def check_admin(authorization: Optional[str]):
     if not ADMIN_TOKEN:
