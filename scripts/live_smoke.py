@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Verify public site and live API readiness without writing production records."""
+import os
+import sys
+import time
+from urllib.error import URLError, HTTPError
+from urllib.request import Request, urlopen
+
+site = os.environ.get("LIVE_SITE_URL", "").strip()
+api = os.environ.get("LIVE_API_BASE_URL", "").strip().rstrip("/")
+if not site or not api:
+    raise SystemExit("LIVE_SITE_URL and LIVE_API_BASE_URL must both be configured as GitHub environment secrets.")
+
+def get(url):
+    request = Request(url, headers={"User-Agent": "oyo-youth-release-gate/1.0"})
+    with urlopen(request, timeout=15) as response:
+        return response.status, response.read(300_000).decode("utf-8", "replace")
+
+last_error = None
+for attempt in range(1, 25):
+    try:
+        site_status, site_body = get(site)
+        api_status, api_body = get(api + "/api/v1/health/ready")
+        if site_status == 200 and api_status == 200 and '"status":"ready"' in api_body.replace(" ", ""):
+            print("Public website returned HTTP 200.")
+            print("API database and organiser configuration readiness returned HTTP 200.")
+            break
+        last_error = f"Unexpected HTTP status: site={site_status}, API={api_status}; readiness response was not ready."
+    except (URLError, HTTPError, TimeoutError) as exc:
+        last_error = str(exc)
+    if attempt < 24:
+        time.sleep(10)
+else:
+    raise SystemExit("Live smoke test failed: " + str(last_error))
+
+# Verify unauthenticated organiser access is rejected; do not read or expose organiser data.
+try:
+    get(api + "/api/v1/admin/overview")
+except HTTPError as exc:
+    if exc.code != 401:
+        raise SystemExit(f"Organiser endpoint returned {exc.code} without credentials; expected 401.")
+else:
+    raise SystemExit("Organiser endpoint did not reject an unauthenticated request.")
+print("Organiser endpoint correctly rejects unauthenticated access.")
