@@ -107,16 +107,21 @@ jobs:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
       LIVE_API_BASE_URL: ${{ secrets.LIVE_API_BASE_URL }}
       LIVE_SITE_URL: ${{ secrets.LIVE_SITE_URL }}
+      RENDER_STATIC_DEPLOY_HOOK_URL: ${{ secrets.RENDER_STATIC_DEPLOY_HOOK_URL }}
+      LIVE_RENDER_SITE_URL: ${{ secrets.LIVE_RENDER_SITE_URL }}
     steps:
       - name: Validate production release configuration
         run: |
           test -n "$RENDER_DEPLOY_HOOK_URL" || (echo "Missing production secret: RENDER_DEPLOY_HOOK_URL" && exit 1)
           test -n "$LIVE_API_BASE_URL" || (echo "Missing production secret: LIVE_API_BASE_URL" && exit 1)
           test -n "$LIVE_SITE_URL" || (echo "Missing production secret: LIVE_SITE_URL" && exit 1)
+          test -n "$RENDER_STATIC_DEPLOY_HOOK_URL" || (echo "Missing production secret: RENDER_STATIC_DEPLOY_HOOK_URL" && exit 1)
+          test -n "$LIVE_RENDER_SITE_URL" || (echo "Missing production secret: LIVE_RENDER_SITE_URL" && exit 1)
       - name: Trigger Render API deployment
         run: |
           curl --fail --silent --show-error --max-time 20 -X POST "$RENDER_DEPLOY_HOOK_URL" -o /dev/null
-          echo "Render deployment hook accepted the release."
+          curl --fail --silent --show-error --max-time 20 -X POST "$RENDER_STATIC_DEPLOY_HOOK_URL" -o /dev/null
+          echo "Render API and static-site deployment hooks accepted the release."
       - name: Checkout smoke-test script
         uses: actions/checkout@v4
       - name: Verify live site, database readiness and organiser protection
