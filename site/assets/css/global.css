@@ -900,3 +900,11 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
  #why-mobile,#community,#conversations,#creative-hub,#programmes,#join{background-position:center,center 28%!important}
  .pillar-card,.community-card,.programme-list article,.game-card{background-size:cover,cover!important;background-position:center,center 30%!important}
 }
+
+
+/* Final cleanup: keep the phone illustration clean; vary each gratitude step photo. */
+.phone-stage{background-image:none!important;background-color:transparent!important}
+.gratitude-steps article:nth-child(1){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-market)!important;background-size:cover,cover!important}
+.gratitude-steps article:nth-child(2){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-industry)!important;background-size:cover,cover!important}
+.gratitude-steps article:nth-child(3){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-maulud)!important;background-size:cover,cover!important}
+.gratitude-steps article:nth-child(4){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-birthday-five)!important;background-size:cover,cover!important}
