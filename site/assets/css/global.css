@@ -555,3 +555,39 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-transparency:reduce){
  .appreciation-opening{background-image:linear-gradient(90deg,rgba(10,35,28,.94),rgba(10,35,28,.5)),url("https://cdn.prod.website-files.com/6165c54b4f3fea68b5349278/64d100d714e785bafb921a8a_unnamed.jpg")}
 }
+
+
+/* PHOTOGRAPHY EXPANSION — preserve existing layout and copy; add visual storytelling across page blocks. */
+.appreciation-opening{
+ background-image:linear-gradient(90deg,rgba(10,35,28,.98) 0%,rgba(10,35,28,.88) 36%,rgba(10,35,28,.38) 62%,rgba(10,35,28,.08) 100%),url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");
+ background-size:cover,cover;background-position:center,70% 28%;
+}
+@media(max-width:760px){.appreciation-opening{background-image:linear-gradient(180deg,rgba(10,35,28,.94),rgba(10,35,28,.62) 48%,rgba(10,35,28,.18)),url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");background-position:center,66% 24%;}}
+/* Let each major content block carry a relevant image without obscuring its text. */
+.phone-stage{background-image:linear-gradient(135deg,rgba(16,43,37,.12),rgba(16,43,37,.4)),url("https://naijaproperty-r7.s3.us-west-2.amazonaws.com/imgs/1-cities-ibadan.png");background-size:cover;background-position:center;border-radius:28px;}
+.pillar-card{background-size:cover;background-position:center;}
+.pillar-card:nth-child(1){background-image:linear-gradient(180deg,rgba(8,28,22,.12),rgba(8,28,22,.92)),url("https://pbs.twimg.com/media/HHekksJWIAABwi8.jpg");color:#fff}
+.pillar-card:nth-child(2){background-image:linear-gradient(180deg,rgba(8,28,22,.1),rgba(8,28,22,.92)),url("https://www.nigerianngo.com/uploads/3/9/3/2/39327053/kikit_orig.jpg");color:#fff}
+.pillar-card:nth-child(3){background-image:linear-gradient(180deg,rgba(8,28,22,.12),rgba(8,28,22,.92)),url("https://media.licdn.com/dms/image/v2/D4D22AQG1MjgLQ49ceQ/feedshare-shrink_800/B4DZdgMEcMH4Ag-/0/1749665478188?e=2147483647&t=osYmPGz3F4wB8fNxCpewE7dNK2UfENvfXyLp4f1Z6yE&v=beta");color:#fff}
+.pillar-card p,.pillar-card a,.pillar-card .pillar-no{color:inherit}
+.community-card{background-size:cover;background-position:center;color:#fff;min-height:320px;position:relative;isolation:isolate}
+.community-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,25,19,.12),rgba(6,25,19,.9))}
+.community-art{background-image:url("https://pbs.twimg.com/media/HHekksJWIAABwi8.jpg")}
+.community-tech{background-image:url("https://www.nigerianngo.com/uploads/3/9/3/2/39327053/kikit_orig.jpg")}
+.community-action{background-image:url("https://media.licdn.com/dms/image/v2/D4D22AQG1MjgLQ49ceQ/feedshare-shrink_800/B4DZdgMEcMH4Ag-/0/1749665478188?e=2147483647&t=osYmPGz3F4wB8fNxCpewE7dNK2UfENvfXyLp4f1Z6yE&v=beta")}
+.community-talk{background-image:url("https://seyimakinde.com/wp-content/uploads/2025/12/1.jpg.webp")}
+.community-card p,.community-card a,.community-card .card-index{color:#fff}
+.creative-art{background-image:linear-gradient(135deg,rgba(10,35,28,.2),rgba(10,35,28,.7)),url("https://atqnews.com/wp-content/uploads/2021/08/sango-festival.jpg");background-size:cover;background-position:center}
+.gratitude-walk-section{background-image:linear-gradient(90deg,rgba(246,249,244,.96),rgba(246,249,244,.86)),url("https://upload.wikimedia.org/wikipedia/commons/5/5e/Lekan_Salami_Stadium_%2C_Governor_Seyi_Makinde_and_Officials.jpg");background-size:cover;background-position:center}
+.programme-list article{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.programme-list article:nth-child(1){background-image:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76)),url("https://pbs.twimg.com/media/HHekksJWIAABwi8.jpg")}
+.programme-list article:nth-child(2){background-image:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76)),url("https://www.nigerianngo.com/uploads/3/9/3/2/39327053/kikit_orig.jpg")}
+.programme-list article:nth-child(3){background-image:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76)),url("https://media.licdn.com/dms/image/v2/D4D22AQG1MjgLQ49ceQ/feedshare-shrink_800/B4DZdgMEcMH4Ag-/0/1749665478188?e=2147483647&t=osYmPGz3F4wB8fNxCpewE7dNK2UfENvfXyLp4f1Z6yE&v=beta")}
+.programme-list article:nth-child(4){background-image:linear-gradient(90deg,rgba(255,255,255,.96),rgba(255,255,255,.76)),url("https://naijaproperty-r7.s3.us-west-2.amazonaws.com/imgs/1-cities-ibadan.png")}
+.games-rewards{background-image:linear-gradient(135deg,rgba(242,246,239,.94),rgba(233,241,246,.88)),url("https://upload.wikimedia.org/wikipedia/commons/5/5e/Lekan_Salami_Stadium_%2C_Governor_Seyi_Makinde_and_Officials.jpg");background-size:cover;background-position:center}
+.makinde-photo img{object-fit:cover;object-position:center 25%;filter:none}
+.makinde-photo.photo-youth-one img{object-position:center 34%}
+.makinde-photo.photo-youth-two img{object-position:center 40%}
+.makinde-photo.photo-run img{object-position:64% 24%}
+.makinde-photo.photo-brussels img{object-position:center 22%}
+@media(max-width:760px){.community-card{min-height:270px}.gratitude-walk-section{background-position:60% center}.programme-list article{background-position:center}}
