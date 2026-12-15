@@ -118,8 +118,9 @@ def test_feedback_consent_and_demo_confirmation(driver):
     human_click(driver, driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']"))
     assert not driver.find_element(By.ID, "discussionConsent").is_selected()
     assert driver.find_element(By.ID, "discussionStatus").text == ""
-    human_click(driver, driver.find_element(By.ID, "discussionConsent"))
-    assert driver.find_element(By.ID, "discussionConsent").is_selected()
+    discussion_consent = driver.find_element(By.ID, "discussionConsent")
+    discussion_consent.send_keys(Keys.SPACE)
+    assert discussion_consent.is_selected()
     human_click(driver, driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']"))
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "discussionStatus"), "device only")
