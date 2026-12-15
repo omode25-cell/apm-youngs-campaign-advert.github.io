@@ -24,6 +24,8 @@ class FakeConnection:
         return False
 
     def execute(self, query, params=None):
+        if "SELECT 1" in query:
+            return FakeCursor((1,))
         if "INSERT INTO participants" in query:
             return FakeCursor((101, datetime.now(timezone.utc)))
         if "INSERT INTO feedback" in query:
@@ -117,3 +119,24 @@ def test_admin_overview_with_token(monkeypatch):
         response = client.get("/api/v1/admin/overview", headers={"Authorization": "Bearer test-secret"})
     assert response.status_code == 200
     assert response.json() == {"participants": 1, "feedback": 2, "pending_feedback": 1}
+
+
+
+def test_readiness_requires_database_and_admin(monkeypatch):
+    monkeypatch.setattr(main, "ensure_schema", lambda: None)
+    monkeypatch.setattr(main, "DATABASE_URL", "postgresql://configured")
+    monkeypatch.setattr(main, "ADMIN_TOKEN", "test-secret")
+    monkeypatch.setattr(main, "db", fake_db)
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/health/ready")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ready"
+
+
+def test_readiness_fails_without_database(monkeypatch):
+    monkeypatch.setattr(main, "ensure_schema", lambda: None)
+    monkeypatch.setattr(main, "DATABASE_URL", "")
+    monkeypatch.setattr(main, "ADMIN_TOKEN", "test-secret")
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/health/ready")
+    assert response.status_code == 503
