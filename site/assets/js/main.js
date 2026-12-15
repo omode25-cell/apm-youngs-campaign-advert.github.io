@@ -43,14 +43,40 @@
   const interestForm = document.querySelector("#interestForm");
   const interestStatus = document.querySelector("#formStatus");
   if (interestForm && interestStatus) {
-    interestForm.addEventListener("submit", event => {
+    interestForm.addEventListener("submit", async event => {
       event.preventDefault();
       if (!interestForm.reportValidity()) return;
-      const entry = Object.fromEntries(new FormData(interestForm).entries());
+      const formData = new FormData(interestForm);
+      const entry = {
+        name: String(formData.get("name") || "").trim(),
+        email: String(formData.get("email") || "").trim(),
+        interest: String(formData.get("interest") || "").trim(),
+        message: String(formData.get("message") || "").trim(),
+        consent: formData.get("consent") === "yes",
+        privacy_notice_version: "2026-12-15"
+      };
+      const apiBaseRaw = String(window.APP_CONFIG?.apiBaseUrl || "");
+      const apiBase = apiBaseRaw.endsWith("/") ? apiBaseRaw.slice(0, -1) : apiBaseRaw;
+      if (apiBase) {
+        interestStatus.textContent = "Submitting securely…";
+        try {
+          const response = await fetch(apiBase + "/api/v1/participants", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.detail || "The registration service is unavailable.");
+          interestStatus.textContent = "Thank you. Your interest has been received.";
+          interestForm.reset();
+        } catch (error) {
+          interestStatus.textContent = error.message || "Submission failed. Please try again later.";
+        }
+        return;
+      }
       try {
         const key = "ibadanAnthemInterest";
         const entries = safeReadArray(key);
-        entries.push({ ...entry, submittedAt: new Date().toISOString() });
+        entries.push({ ...entry, savedAt: new Date().toISOString() });
         localStorage.setItem(key, JSON.stringify(entries.slice(-50)));
         interestStatus.textContent = "Saved on this device only. Your details have not been sent to the project team.";
         interestForm.reset();
@@ -106,10 +132,31 @@
   });
 
   if (discussionForm && discussionText && discussionStatus) {
-    discussionForm.addEventListener("submit", event => {
+    discussionForm.addEventListener("submit", async event => {
       event.preventDefault();
       const value = discussionText.value.trim();
       if (!value) { discussionText.focus(); return; }
+      const consent = document.querySelector("#discussionConsent");
+      if (consent && !consent.checked) { consent.focus(); return; }
+      const apiBaseRaw = String(window.APP_CONFIG?.apiBaseUrl || "");
+      const apiBase = apiBaseRaw.endsWith("/") ? apiBaseRaw.slice(0, -1) : apiBaseRaw;
+      if (apiBase) {
+        discussionStatus.textContent = "Submitting feedback securely…";
+        try {
+          const response = await fetch(apiBase + "/api/v1/feedback", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: value, category: "community-discussion", consent: true })
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.detail || "Feedback service is unavailable.");
+          discussionStatus.textContent = "Thank you. Your feedback has been received for review.";
+          discussionForm.reset();
+          if (charCount) charCount.textContent = "0";
+        } catch (error) {
+          discussionStatus.textContent = error.message || "Feedback submission failed. Please try again.";
+        }
+        return;
+      }
       try {
         const entries = safeReadArray(discussionKey);
         entries.push({ text: value, savedAt: new Date().toISOString() });

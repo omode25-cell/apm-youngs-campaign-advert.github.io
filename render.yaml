@@ -1,6 +1,19 @@
 services:
   - type: web
+    name: oyo-youth-appreciation-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/status
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: APP_ALLOWED_ORIGINS
+        value: https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000
+  - type: static
     name: ibadan-anthem-youth-hub
-    runtime: static
     buildCommand: echo "Static site ready"
     staticPublishPath: ./site
