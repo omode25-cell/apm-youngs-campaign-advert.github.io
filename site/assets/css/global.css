@@ -614,3 +614,43 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 #conversations{background-image:linear-gradient(110deg,rgba(16,43,37,.96),rgba(16,43,37,.84)),url("https://seyimakinde.com/wp-content/uploads/2022/08/9.jpg");background-size:cover;background-position:center}
 #creative-hub{background-image:linear-gradient(110deg,rgba(247,249,245,.93),rgba(247,249,245,.78)),url("https://seyimakinde.com/wp-content/uploads/2022/04/LAUTECH-Convocation-Jesse-19-1024x683.jpg");background-size:cover;background-position:center}
 @media(max-width:760px){.appreciation-opening{background-size:cover,auto 58%;background-position:center,right top}.makinde-photo,.makinde-photo img{min-height:280px}}
+
+
+/* Hamburger icon correction: stack the three bars vertically and keep each bar visible. */
+.menu-toggle{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  width:48px;
+  height:48px;
+  min-width:48px;
+  padding:0!important;
+  color:#103b2d;
+  -webkit-appearance:none;
+  appearance:none;
+  line-height:0;
+  overflow:visible;
+  position:relative;
+  z-index:102;
+}
+.menu-toggle span{
+  display:block!important;
+  flex:0 0 2.5px!important;
+  width:23px!important;
+  height:2.5px!important;
+  min-height:2.5px;
+  margin:0!important;
+  padding:0!important;
+  border:0;
+  border-radius:999px;
+  background-color:#103b2d!important;
+  opacity:1;
+  transform-origin:center;
+}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7.5px) rotate(-45deg)}
+.menu-toggle:focus-visible{outline:3px solid #0876bd;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none!important}}
