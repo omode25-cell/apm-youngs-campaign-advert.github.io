@@ -10,7 +10,7 @@ site = os.environ.get("LIVE_SITE_URL", "").strip()
 api = os.environ.get("LIVE_API_BASE_URL", "").strip().rstrip("/")
 render_site = os.environ.get("LIVE_RENDER_SITE_URL", "").strip()
 if not site or not api or not render_site:
-    raise SystemExit("LIVE_SITE_URL and LIVE_API_BASE_URL must both be configured as GitHub environment secrets.")
+    raise SystemExit("LIVE_SITE_URL, LIVE_RENDER_SITE_URL and LIVE_API_BASE_URL must be configured as GitHub production environment secrets.")
 
 def get(url):
     request = Request(url, headers={"User-Agent": "oyo-youth-release-gate/1.0"})
