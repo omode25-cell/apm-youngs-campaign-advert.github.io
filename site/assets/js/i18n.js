@@ -47,7 +47,7 @@
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
-  audio.innerHTML='<div><p class="eyebrow">COMMUNITY AUDIO</p><h2 id="community-audio-title">Wale Waves community announcement</h2><p id="community-audio-note">Shared community audio. Add an authorised recording at assets/audio/wale-waves-community-announcement.mp3. Press play when you are ready.</p><audio controls preload="none"><source src="assets/audio/wale-waves-community-announcement.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio></div>';
+  audio.innerHTML='<div class="audio-dock-body"><p class="eyebrow">COMMUNITY AUDIO</p><h2 id="community-audio-title">Wale Waves community announcement</h2><p id="community-audio-note">Shared community audio. Add an authorised recording at assets/audio/wale-waves-community-announcement.mp3. Press play when you are ready.</p><audio preload="none"><source src="assets/audio/wale-waves-community-announcement.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio></div>';
   const main=document.querySelector("main");
   if(main) main.insertBefore(audio,main.firstChild);
   const select=wrap.querySelector("select");
