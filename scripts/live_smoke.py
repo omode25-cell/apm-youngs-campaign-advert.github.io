@@ -8,7 +8,8 @@ from urllib.request import Request, urlopen
 
 site = os.environ.get("LIVE_SITE_URL", "").strip()
 api = os.environ.get("LIVE_API_BASE_URL", "").strip().rstrip("/")
-if not site or not api:
+render_site = os.environ.get("LIVE_RENDER_SITE_URL", "").strip()
+if not site or not api or not render_site:
     raise SystemExit("LIVE_SITE_URL and LIVE_API_BASE_URL must both be configured as GitHub environment secrets.")
 
 def get(url):
@@ -20,12 +21,13 @@ last_error = None
 for attempt in range(1, 25):
     try:
         site_status, site_body = get(site)
+        render_site_status, render_site_body = get(render_site)
         api_status, api_body = get(api + "/api/v1/health/ready")
-        if site_status == 200 and api_status == 200 and '"status":"ready"' in api_body.replace(" ", ""):
-            print("Public website returned HTTP 200.")
+        if site_status == 200 and render_site_status == 200 and api_status == 200 and '"status":"ready"' in api_body.replace(" ", ""):
+            print("GitHub Pages and Render static site both returned HTTP 200.")
             print("API database and organiser configuration readiness returned HTTP 200.")
             break
-        last_error = f"Unexpected HTTP status: site={site_status}, API={api_status}; readiness response was not ready."
+        last_error = f"Unexpected HTTP status: GitHub Pages={site_status}, Render static site={render_site_status}, API={api_status}; readiness response was not ready."
     except (URLError, HTTPError, TimeoutError) as exc:
         last_error = str(exc)
     if attempt < 24:
