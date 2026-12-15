@@ -49,7 +49,7 @@ else:
             if not target.is_relative_to(SITE.resolve()) or not target.exists():
                 fail(f"Missing or unsafe media path: {src}")
     if len(html) < 1000: fail("Published homepage looks unexpectedly small.")
-    if re.search(r"(api[_-]?key|secret|password)\\s*[:=]\\s*['\"][A-Za-z0-9_\\-/+=]{16,}", html, re.I):
+    if re.search(r"(api[_-]?key|secret|password)\s*[:=]\s*['"][A-Za-z0-9_./+=-]{16,}", html, re.I):
         fail("Possible hard-coded credential found in homepage.")
 
 if ERRORS:
