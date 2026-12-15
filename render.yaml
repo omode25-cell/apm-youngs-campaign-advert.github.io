@@ -1,5 +1,6 @@
 services:
   - type: web
+    autoDeploy: false
     name: oyo-youth-appreciation-api
     runtime: python
     rootDir: backend
@@ -14,6 +15,7 @@ services:
       - key: APP_ALLOWED_ORIGINS
         value: https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000
   - type: static
+    autoDeploy: false
     name: ibadan-anthem-youth-hub
     buildCommand: echo "Static site ready"
     staticPublishPath: ./site
