@@ -5,11 +5,18 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
 BASE_URL = os.getenv("APP_TEST_BASE_URL", "http://127.0.0.1:8765/")
 ARTIFACTS = Path("qa-artifacts")
+
+
+def human_click(driver, element):
+    driver.execute_script("arguments[0].scrollIntoView({block:'center',inline:'nearest'});", element)
+    WebDriverWait(driver, 5).until(lambda d: element.is_displayed() and element.is_enabled())
+    ActionChains(driver).move_to_element(element).pause(0.1).click().perform()
 
 
 @pytest.fixture
@@ -92,9 +99,9 @@ def test_registration_consent_and_demo_confirmation(driver):
     assert email.get_attribute("type") == "email"
     assert consent.get_attribute("required") is not None
     name.send_keys("Synthetic Youth Leader 0001")
-    email.send_keys("leader0001@example.test")
-    consent.click()
-    form.find_element(By.CSS_SELECTOR, "button[type='submit']").click()
+    email.send_keys("leader0001@example.com")
+    human_click(driver, consent)
+    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "formStatus"), "device only")
     )
@@ -108,10 +115,10 @@ def test_feedback_consent_and_demo_confirmation(driver):
     driver.find_element(By.ID, "discussionText").send_keys(
         "Synthetic cohort feedback: make the community calendar easier to find."
     )
-    driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']").click()
+    human_click(driver, driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']"))
     assert not driver.find_element(By.ID, "discussionConsent").is_selected()
     assert driver.find_element(By.ID, "discussionStatus").text == ""
-    driver.find_element(By.ID, "discussionConsent").click()
+    human_click(driver, driver.find_element(By.ID, "discussionConsent"))
     driver.find_element(By.CSS_SELECTOR, "#discussionForm button[type='submit']").click()
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "discussionStatus"), "device only")
