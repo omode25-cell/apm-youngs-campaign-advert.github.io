@@ -19,7 +19,7 @@ config_path = Path("site/assets/js/config.js")
 if not config_path.is_file():
     raise SystemExit("Public frontend config file is missing.")
 config_text = config_path.read_text(encoding="utf-8")
-match = re.search(r"""apiBaseUrl\\s*:\\s*["']([^"']*)["']""", config_text)
+match = re.search(r"""apiBaseUrl\s*:\s*["']([^"']*)["']""", config_text)
 if not match or match.group(1).rstrip("/") != api:
     raise SystemExit("site/assets/js/config.js apiBaseUrl must exactly match LIVE_API_BASE_URL before production release.")
 
