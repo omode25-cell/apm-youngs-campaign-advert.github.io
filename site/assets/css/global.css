@@ -488,3 +488,27 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .reward-disclaimer{font-size:11px;line-height:1.6;color:#68766f;margin:14px 0 0}
 @media(max-width:800px){.games-rewards-heading{display:block}.games-rewards-grid{grid-template-columns:1fr 1fr}.reward-panel,.mini-challenge{grid-template-columns:1fr}}
 @media(max-width:520px){.games-rewards-grid{grid-template-columns:1fr}.reward-steps{grid-template-columns:1fr 1fr}.games-rewards{padding:54px 18px}}
+
+
+/* Unified hamburger navigation: every header link lives inside the menu at all widths. */
+.site-header{z-index:100}
+.header-inner{position:relative;justify-content:space-between}
+.menu-toggle{display:flex;flex:none;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid rgba(16,59,45,.14);border-radius:13px;background:#fff;cursor:pointer}
+.menu-toggle span{width:22px;height:2px;border-radius:2px;background:var(--party-ink,#103b2d);transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.nav-links{position:absolute;top:calc(100% + 1px);right:0;left:auto;display:none;min-width:min(360px,calc(100vw - 32px));margin:0;padding:12px;background:rgba(255,255,255,.98);border:1px solid rgba(16,59,45,.12);border-radius:0 0 18px 18px;box-shadow:0 20px 45px rgba(16,43,37,.16);align-items:stretch;gap:0;flex-direction:column}
+.nav-links.is-open{display:flex}
+.nav-links a{display:flex;align-items:center;min-height:46px;padding:12px 14px;border-bottom:1px solid rgba(16,59,45,.08);font-size:14px;color:#334b40}
+.nav-links a:hover{background:#f1f7f2;color:var(--party-green,#00843d)}
+.nav-links .header-cta{display:flex;justify-content:center;margin:10px 0 0;border:0;color:#fff;border-radius:999px}
+@media(max-width:680px){
+ .header-inner{height:68px;min-height:68px}
+ .nav-links{left:0;right:0;min-width:0;width:100%;border-radius:0 0 16px 16px}
+ .nav-links a{font-size:14px}
+}
+@media(min-width:681px){
+ .header-inner{height:78px}
+ .nav-links{right:0;left:auto;width:340px}
+}
