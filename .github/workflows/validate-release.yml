@@ -1,0 +1,52 @@
+name: Validate application release
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install backend and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Compile Python backend
+        run: python -m compileall -q backend
+      - name: Run backend tests
+        working-directory: backend
+        run: pytest -q
+      - name: Check frontend JavaScript syntax
+        run: |
+          node --check site/assets/js/main.js
+          node --check site/assets/js/i18n.js
+          node --check site/assets/js/config.js
+      - name: Validate HTML and required release files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root = Path("site")
+          required = ["index.html", "assets/css/global.css", "assets/js/main.js", "assets/js/i18n.js", "assets/js/config.js"]
+          missing = [name for name in required if not (root / name).is_file()]
+          if missing:
+              raise SystemExit("Missing required site files: " + ", ".join(missing))
+          class Check(HTMLParser):
+              def error(self, message):
+                  raise RuntimeError(message)
+          parser = Check()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+          parser.close()
+          print("Required site files and HTML parser check passed.")
+          PY
