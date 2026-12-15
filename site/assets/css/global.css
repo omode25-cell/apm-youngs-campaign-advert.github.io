@@ -359,3 +359,52 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-transparency:reduce){
   .appreciation-opening::before,.appreciation-opening::after{opacity:.12}
 }
+
+
+/* Multi-photo Governor Seyi Makinde treatment.
+   Keep the existing appreciation-opening layout and text unchanged.
+   Photo sources: TheCable (Houston Half Marathon, Jan 2025);
+   SocietyNow (Seyi Makinde Football Volunteer Movement, Oct 2022). */
+.appreciation-opening{
+  background-color:#102b25;
+  background-image:
+    linear-gradient(112deg,#102b25 0%,rgba(16,43,37,.97) 28%,rgba(16,43,37,.72) 53%,rgba(16,43,37,.38) 100%),
+    url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr4309XIAAlK1X.jpeg");
+  background-size:cover,cover;
+  background-position:center,68% 38%;
+}
+.appreciation-opening::before{
+  background-image:
+    linear-gradient(90deg,rgba(16,43,37,.15),rgba(16,43,37,.42)),
+    url("https://societynow.ng/wp-content/uploads/2022/10/Makinde.jpg");
+  background-size:cover,cover;
+  background-position:center,74% 42%;
+  opacity:.25;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 18%,#000 68%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.15) 18%,#000 68%,#000 100%);
+}
+.appreciation-opening::after{
+  left:52%;
+  background-image:
+    linear-gradient(90deg,rgba(16,43,37,.05),rgba(16,43,37,.35)),
+    url("https://www.thecable.ng/wp-content/uploads/2025/01/Ghr430-WoAAfbZK.jpeg");
+  background-size:cover,cover;
+  background-position:center,58% 48%;
+  opacity:.18;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);
+}
+@media(max-width:760px){
+  .appreciation-opening{
+    background-position:center,68% center;
+  }
+  .appreciation-opening::before{
+    opacity:.17;
+    background-position:center,70% center;
+  }
+  .appreciation-opening::after{
+    left:24%;
+    opacity:.12;
+    background-position:center,60% center;
+  }
+}
