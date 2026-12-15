@@ -42,3 +42,8 @@ Configure the frontend with a deployment-time API base URL (for example, `window
 ```
 
 The example is illustrative. Production API schemas, validation rules, database migrations, authentication and deployment health checks must be implemented and tested before the UI is switched from prototype mode.
+
+## Connect the static frontend
+Edit `site/assets/js/config.js` and set `apiBaseUrl` to the deployed API origin, for example `https://your-api-service.onrender.com`. This value is public configuration, not a secret. Never place `DATABASE_URL` or `ADMIN_TOKEN` in this file.
+
+With an empty API URL, the interest form and feedback form clearly remain local prototypes. With a configured API URL, they submit to the API endpoints described above.
