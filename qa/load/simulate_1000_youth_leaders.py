@@ -52,7 +52,7 @@ def leader_journey(index):
     marker = f"QA_LOAD_TEST:{BATCH}:{index:04d}"
     registration = request_json("/api/v1/participants", {
         "name": f"Synthetic Youth Leader {index:04d}",
-        "email": f"qa-loadtest+{BATCH}-{index:04d}@example.test",
+        "email": f"qa-loadtest+{BATCH}-{index:04d}@example.com",
         "lga": LGAS[(index - 1) % len(LGAS)],
         "interest": INTERESTS[(index - 1) % len(INTERESTS)],
         "message": marker + " — synthetic QA profile, not a real person.",
@@ -108,7 +108,7 @@ def main():
     Path("qa-artifacts/1000-leader-cohort.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     print("\nCLEANUP SQL (review and run only on the disposable staging DB):")
-    print(f"DELETE FROM participants WHERE email LIKE 'qa-loadtest+{BATCH}-%@example.test';")
+    print(f"DELETE FROM participants WHERE email LIKE 'qa-loadtest+{BATCH}-%@example.com';")
     print(f"DELETE FROM feedback WHERE message LIKE 'QA_LOAD_TEST:{BATCH}:%';")
     if failures or p95 > 2.5:
         raise SystemExit("COHORT GATE FAILED: resolve errors or p95 latency above 2.5 seconds.")
