@@ -805,3 +805,18 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 @media(max-width:420px){
  .appreciation-opening{padding-left:18px!important;padding-right:18px!important;padding-bottom:220px!important;background-size:cover,auto 54%!important;background-position:center,right bottom!important}
 }
+
+/* Keep the Governor's face discernible in smaller photo-gradient cards as well. */
+.game-card,.gratitude-steps article{
+ background-image:linear-gradient(125deg,rgba(255,255,255,.84),rgba(255,255,255,.58)),var(--governor-makinde-photo)!important;
+ background-size:cover,cover!important;
+ background-position:center,right 24%!important;
+}
+.game-featured{
+ background-image:linear-gradient(125deg,rgba(16,59,45,.76),rgba(16,59,45,.48)),var(--governor-makinde-photo)!important;
+ color:#fff!important;
+}
+@media(max-width:760px){
+ .game-card,.gratitude-steps article{background-position:center,right 22%!important}
+ .game-featured{background-position:center,right 22%!important}
+}
