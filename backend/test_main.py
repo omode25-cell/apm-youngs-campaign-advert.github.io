@@ -43,6 +43,9 @@ class FakePool:
     def connection(self, timeout=None):
         yield FakeConnection()
 
+    def open(self, wait=True, timeout=None):
+        pass
+
     def close(self):
         pass
 
@@ -140,7 +143,7 @@ def test_admin_overview_with_token(monkeypatch):
 def test_readiness_requires_database_and_admin(monkeypatch):
     monkeypatch.setattr(main, "DATABASE_URL", "postgresql://configured")
     monkeypatch.setattr(main, "ADMIN_TOKEN", "test-secret")
-    setup_pool(monkeypatch)
+    monkeypatch.setattr(main, "ConnectionPool", FakePool)
     with TestClient(main.app) as client:
         response = client.get("/api/v1/health/ready")
     assert response.status_code == 200
