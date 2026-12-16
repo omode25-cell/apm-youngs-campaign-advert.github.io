@@ -53,7 +53,7 @@
 .community-audio .audio-dock-head h2{font-size:14px;margin:0;line-height:1.25}
 .community-audio .audio-dock-head .eyebrow{font-size:8px;margin:0 0 3px}
 .community-audio .audio-dock-body p{font-size:10px;line-height:1.35;margin:6px 0}
-.community-audio audio{display:none}
+.community-audio audio{display:block;width:100%;height:42px;margin-top:10px;accent-color:var(--green)}
 .audio-dock-actions,.audio-transport{display:flex;align-items:center;gap:6px}
 .audio-transport{margin-top:9px}
 .audio-dock-btn{width:32px;height:32px;display:inline-grid;place-items:center;border:1px solid #dce4d9;border-radius:50%;background:#f4f7ef;color:#173d30;font-size:13px;font-weight:900;cursor:pointer}
@@ -62,3 +62,7 @@
 .audio-dock-btn:focus-visible{outline:3px solid #f29a61;outline-offset:2px}
 .community-audio.is-minimized .audio-dock-body{display:none}
 .community-audio.is-minimized .audio-dock-head h2{font-size:12px}
+
+/* Native player controls inherit the shared global design tokens. */
+.community-audio .audio-player-status{font-size:10px;line-height:1.4;color:var(--muted);margin:7px 0 0}
+.community-audio audio:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
