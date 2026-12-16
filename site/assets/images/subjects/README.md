@@ -1,21 +1,15 @@
 # Subject image library
 
-Place your approved photographs in this folder using these exact filenames:
+The landing page currently uses the 21 photographs already stored in the repository root. They do not need to be copied into this folder.
 
-- subject-01.webp
-- subject-02.webp
-- subject-03.webp
-- ...
-- subject-24.webp
+The photo loader uses an explicit file list in `site/assets/js/main.js`, shuffles the available photographs on each page load, and assigns them across the supported image sections/cards without repeating a photo until all 21 have been used.
 
-The landing page checks these 24 slots, skips files that have not been uploaded, shuffles the available photographs on each page load, and assigns them without repeating a photo until the available set has been used.
+For future additions, place approved photographs in this folder and update the `subjectPhotoFiles` list in `site/assets/js/main.js` with each exact relative path. Supported formats include JPEG, PNG and WebP.
 
-Use landscape or portrait photos with the main person's face/subject positioned toward the RIGHT side of the frame. The site places text on the LEFT and uses a dark-to-transparent gradient so the text remains readable.
+## Image composition
 
-Recommended:
-- WebP format, ideally 1200–2000 px on the long edge.
-- Keep the original, authorised image and its credit/source record.
-- Avoid uploading duplicate photographs under multiple filenames.
-- Do not upload sensitive personal photographs without permission.
-
-If you have JPEG or PNG originals, convert them to WebP before uploading, or ask for the loader to be extended to those formats.
+- Prefer a clear subject with the face toward the RIGHT side of the frame.
+- Keep text on the LEFT; the site applies a dark-to-transparent gradient for readability.
+- Use landscape or portrait photos with a 1200–2000 px long edge where practical.
+- Keep the original image credit/source record.
+- Avoid duplicate photographs and do not upload sensitive personal photographs without permission.
