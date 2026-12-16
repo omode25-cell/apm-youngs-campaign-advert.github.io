@@ -5,3 +5,13 @@ psycopg_pool==3.2.6
 pydantic[email]==2.14.3
 pytest==9.0.3
 httpx==0.28.1
+# Data analysis and privacy-preserving PDF reporting
+pandas>=2.2,<4
+numpy>=1.26,<3
+reportlab>=4.2,<5
+
+# Google Cloud analytics and object-storage integrations (activate with project IAM/config)
+google-cloud-bigquery>=3.25,<4
+google-cloud-storage>=2.18,<4
+google-analytics-data>=0.18,<1
+google-auth>=2.35,<3
