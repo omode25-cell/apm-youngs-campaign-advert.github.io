@@ -1042,3 +1042,13 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .coming-soon-stamp{flex:0 0 120px;width:120px;height:120px;display:grid;place-items:center;border:2px dashed #8ca35d;border-radius:50%;text-align:center;color:#56743b;font-size:12px;font-weight:950;letter-spacing:.08em;transform:rotate(9deg)}
 @media(max-width:900px){.hashtag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.civic-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.platform-section,.civic-learning-section,.stories-section,.statewide-section,.portal-section{padding-top:58px;padding-bottom:58px}.hashtag-grid,.civic-level-grid,.portal-grid{grid-template-columns:1fr}.hashtag-card p,.civic-level-grid p,.portal-grid p{min-height:0}.participation-coming{align-items:flex-start;margin-bottom:55px}.coming-soon-stamp{flex-basis:88px;width:88px;height:88px;font-size:9px}}
+
+/* Uploaded project photo gallery — actual image elements, not hidden backgrounds. */
+.uploaded-gallery{padding-top:78px;padding-bottom:82px}
+.uploaded-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.uploaded-photo-card{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 8px 24px rgba(16,43,37,.06)}
+.uploaded-photo-card img{display:block;width:100%;height:230px;object-fit:cover;object-position:center;transition:transform .35s ease}
+.uploaded-photo-card:hover img{transform:scale(1.035)}
+.uploaded-photo-card figcaption{padding:12px 14px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+@media(max-width:900px){.uploaded-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.uploaded-photo-card img{height:205px}}
+@media(max-width:620px){.uploaded-gallery{padding-top:55px;padding-bottom:58px}.uploaded-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.uploaded-photo-card img{height:155px}.uploaded-photo-card figcaption{padding:9px;font-size:9px}}
