@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const COMMUNITY_AUDIO_SOURCE = ""; // Set by scripts/install_community_audio.py after an authorised MP3 is supplied.
   const translations = {
     en: {
       label:"Language", skip:"Skip to main content", nav:["The mobile moment","Find your people","Public square","Creative Hub","Community dashboard"],
@@ -47,7 +48,9 @@
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
-  audio.innerHTML='<div class="audio-dock-body"><p class="eyebrow">COMMUNITY AUDIO</p><h2 id="community-audio-title">Wale Waves community announcement</h2><p id="community-audio-note">Shared community audio. Add an authorised recording at assets/audio/wale-waves-community-announcement.mp3. Press play when you are ready.</p><audio id="community-audio-player" controls preload="none" aria-label="Wale Waves community announcement"><source src="assets/audio/wale-waves-community-announcement.mp3" type="audio/mpeg">Your browser does not support audio playback.</audio><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">The player is ready. The authorised Wale Waves recording will play here once its audio file is added.</p></div>';
+  audio.innerHTML='<div class="audio-dock-body"><p class="eyebrow">COMMUNITY AUDIO</p><h2 id="community-audio-title">Wale Waves community announcement</h2><p id="community-audio-note">The authorised recording has not been added yet. The player will activate when the project audio file is installed.</p><audio id="community-audio-player" controls preload="none" aria-label="Wale Waves community announcement"></audio><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">Audio not installed. Add the authorised MP3 with scripts/install_community_audio.py.</p></div>';
+  const player=audio.querySelector("#community-audio-player");
+  if(COMMUNITY_AUDIO_SOURCE){ player.src=COMMUNITY_AUDIO_SOURCE; } else { player.controls=false; player.setAttribute("aria-disabled","true"); }
   const main=document.querySelector("main");
   if(main) main.insertBefore(audio,main.firstChild);
   const select=wrap.querySelector("select");
