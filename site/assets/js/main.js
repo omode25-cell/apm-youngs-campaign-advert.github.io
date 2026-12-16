@@ -51,6 +51,7 @@
         name: String(formData.get("name") || "").trim(),
         email: String(formData.get("email") || "").trim(),
         interest: String(formData.get("interest") || "").trim(),
+        lga: String(formData.get("lga") || "").trim() || null,
         message: String(formData.get("message") || "").trim(),
         consent: formData.get("consent") === "yes",
         privacy_notice_version: "2026-12-15"
