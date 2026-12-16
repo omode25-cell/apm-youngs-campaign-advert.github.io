@@ -1,0 +1,46 @@
+name: Configure GitHub Pages custom domain and HTTPS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/configure-pages-https.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check administrative token
+        env:
+          PAGES_ADMIN_TOKEN: ${{ secrets.PAGES_ADMIN_TOKEN }}
+        run: |
+          if [ -z "$PAGES_ADMIN_TOKEN" ]; then
+            echo "::error::Add a repository Actions secret named PAGES_ADMIN_TOKEN with Pages and Administration write permissions, then run this workflow again."
+            exit 1
+          fi
+
+      - name: Set custom domain and request HTTPS enforcement
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.PAGES_ADMIN_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const domain = "oyogovandheryouths.com.ng";
+            const result = await github.request("PUT /repos/{owner}/{repo}/pages", {
+              owner,
+              repo,
+              cname: domain,
+              https_enforced: true,
+              headers: { "X-GitHub-Api-Version": "2022-11-28" }
+            });
+            core.info(JSON.stringify({
+              cname: result.data.cname,
+              https_enforced: result.data.https_enforced,
+              status: result.data.status,
+              html_url: result.data.html_url
+            }, null, 2));
