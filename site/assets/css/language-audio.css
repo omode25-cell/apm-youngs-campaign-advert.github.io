@@ -66,3 +66,15 @@
 /* Native player controls inherit the shared global design tokens. */
 .community-audio .audio-player-status{font-size:10px;line-height:1.4;color:var(--muted);margin:7px 0 0}
 .community-audio audio:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
+
+/* Explicit minimize / maximize controls for the floating community audio dock. */
+.community-audio .audio-dock-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.community-audio .audio-dock-heading{min-width:0;flex:1}
+.community-audio .audio-dock-heading .eyebrow{display:block;color:var(--green);font-weight:900;letter-spacing:.12em}
+.community-audio .audio-dock-heading h2{overflow-wrap:anywhere}
+.community-audio .audio-dock-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.community-audio .audio-dock-btn[hidden]{display:none!important}
+.community-audio.is-minimized{min-width:220px;width:min(280px,calc(100vw - 28px))}
+.community-audio.is-minimized .audio-dock-heading h2{font-size:12px}
+.community-audio.is-minimized .audio-dock-heading .eyebrow{display:none}
+@media(max-width:680px){.community-audio.is-minimized{right:12px;bottom:12px;min-width:200px;width:auto;max-width:calc(100vw - 24px)}}
