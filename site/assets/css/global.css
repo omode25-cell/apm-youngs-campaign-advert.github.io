@@ -1062,3 +1062,62 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
   img,video,iframe{max-width:100%}
   .phone-stage,.phone,.orbit,.float-note{max-width:100%}
 }
+
+
+/* Distributed project photography: individual images enrich content blocks;
+   no standalone gallery is used. Gradient layers preserve text contrast. */
+:root{
+  --project-photo-01:url("../images/subjects/Governor%2BSeyi%2BMakinde%2B-%2BPhoto.jpg");
+  --project-photo-02:url("../images/subjects/Seyi-Makinde.webp");
+  --project-photo-03:url("../images/subjects/images%20(1).jpeg");
+  --project-photo-04:url("../images/subjects/images%20(2).jpeg");
+  --project-photo-05:url("../images/subjects/images%20(3).jpeg");
+  --project-photo-06:url("../images/subjects/images%20(4).jpeg");
+  --project-photo-07:url("../images/subjects/images%20(5).jpeg");
+  --project-photo-08:url("../images/subjects/images%20(6).jpeg");
+  --project-photo-09:url("../images/subjects/images%20(7).jpeg");
+  --project-photo-10:url("../images/subjects/images%20(8).jpeg");
+  --project-photo-11:url("../images/subjects/images%20(9).jpeg");
+  --project-photo-12:url("../images/subjects/images%20(10).jpeg");
+  --project-photo-13:url("../images/subjects/images%20(11).jpeg");
+  --project-photo-14:url("../images/subjects/images%20(12).jpeg");
+  --project-photo-15:url("../images/subjects/images%20(13).jpeg");
+  --project-photo-16:url("../images/subjects/images%20(14).jpeg");
+  --project-photo-17:url("../images/subjects/images%20(15).jpeg");
+  --project-photo-18:url("../images/subjects/images%20(16).jpeg");
+  --project-photo-19:url("../images/subjects/images%20(17).jpeg");
+  --project-photo-20:url("../images/subjects/images%20(18).jpeg");
+  --project-photo-21:url("../images/subjects/images.jpeg");
+}
+.appreciation-art{
+  background-image:linear-gradient(135deg,rgba(8,35,27,.52),rgba(8,35,27,.18)),var(--project-photo-01)!important;
+  background-size:cover!important;background-position:center 30%!important;
+}
+.gratitude-steps article:nth-child(1){background-image:linear-gradient(125deg,rgba(255,255,255,.90),rgba(255,255,255,.72)),var(--project-photo-02)!important}
+.gratitude-steps article:nth-child(2){background-image:linear-gradient(125deg,rgba(255,255,255,.90),rgba(255,255,255,.70)),var(--project-photo-03)!important}
+.gratitude-steps article:nth-child(3){background-image:linear-gradient(125deg,rgba(255,255,255,.90),rgba(255,255,255,.70)),var(--project-photo-04)!important}
+.gratitude-steps article:nth-child(4){background-image:linear-gradient(125deg,rgba(255,255,255,.90),rgba(255,255,255,.70)),var(--project-photo-05)!important}
+.pillar-card:nth-child(1){background-image:linear-gradient(135deg,rgba(8,31,25,.88),rgba(8,31,25,.55)),var(--project-photo-06)!important}
+.pillar-card:nth-child(2){background-image:linear-gradient(135deg,rgba(8,31,25,.88),rgba(8,31,25,.55)),var(--project-photo-07)!important}
+.pillar-card:nth-child(3){background-image:linear-gradient(135deg,rgba(8,31,25,.88),rgba(8,31,25,.55)),var(--project-photo-08)!important}
+.community-card:nth-child(1){background-image:linear-gradient(135deg,rgba(8,31,25,.86),rgba(8,31,25,.52)),var(--project-photo-09)!important}
+.community-card:nth-child(2){background-image:linear-gradient(135deg,rgba(8,31,25,.86),rgba(8,31,25,.52)),var(--project-photo-10)!important}
+.community-card:nth-child(3){background-image:linear-gradient(135deg,rgba(8,31,25,.86),rgba(8,31,25,.52)),var(--project-photo-11)!important}
+.community-card:nth-child(4){background-image:linear-gradient(135deg,rgba(8,31,25,.86),rgba(8,31,25,.52)),var(--project-photo-12)!important}
+.hashtag-card:nth-child(1){background-image:linear-gradient(135deg,rgba(255,255,255,.91),rgba(255,255,255,.74)),var(--project-photo-13)!important}
+.hashtag-card:nth-child(2){background-image:linear-gradient(135deg,rgba(255,255,255,.91),rgba(255,255,255,.74)),var(--project-photo-14)!important}
+.hashtag-card:nth-child(3){background-image:linear-gradient(135deg,rgba(255,255,255,.91),rgba(255,255,255,.74)),var(--project-photo-15)!important}
+.hashtag-card:nth-child(4){background-image:linear-gradient(135deg,rgba(255,255,255,.91),rgba(255,255,255,.74)),var(--project-photo-16)!important}
+.civic-level-grid article:nth-child(1){background-image:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.76)),var(--project-photo-17)!important}
+.civic-level-grid article:nth-child(2){background-image:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.76)),var(--project-photo-18)!important}
+.portal-grid article:nth-child(1){background-image:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.76)),var(--project-photo-19)!important}
+.portal-grid article:nth-child(2){background-image:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.76)),var(--project-photo-20)!important}
+.creative-art{background-image:linear-gradient(135deg,rgba(8,31,25,.50),rgba(8,31,25,.25)),var(--project-photo-21)!important;background-size:cover,cover!important}
+.appreciation-art,.gratitude-steps article,.pillar-card,.community-card,.hashtag-card,
+.civic-level-grid article,.portal-grid article,.creative-art{
+  background-repeat:no-repeat!important;background-size:cover,cover!important;background-position:center,center!important;
+}
+@media(max-width:760px){
+  .appreciation-art,.gratitude-steps article,.pillar-card,.community-card,.hashtag-card,
+  .civic-level-grid article,.portal-grid article,.creative-art{background-position:center,center 28%!important}
+}
