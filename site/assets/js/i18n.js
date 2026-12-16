@@ -48,7 +48,19 @@
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
-  audio.innerHTML='<div class="audio-dock-body"><p class="eyebrow">IBADAN ANTHEM · MUSIC</p><h2 id="community-audio-title">Ibadan Anthem Music Player</h2><p id="community-audio-note">Your music player is ready. Playback will begin when an authorised music track is added.</p><audio id="community-audio-player" controls preload="none" aria-label="Ibadan Anthem Music Player"></audio><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">Player ready · authorised audio track pending.</p></div>';
+  audio.innerHTML='<div class="audio-dock-head"><div class="audio-dock-heading"><span class="eyebrow">IBADAN ANTHEM · MUSIC</span><h2 id="community-audio-title">Ibadan Anthem Music Player</h2></div><div class="audio-dock-actions"><button class="audio-dock-btn audio-minimize-btn" type="button" aria-label="Minimize audio player" title="Minimize player" aria-expanded="true">−</button><button class="audio-dock-btn audio-maximize-btn" type="button" aria-label="Maximize audio player" title="Maximize player" aria-expanded="false" hidden>＋</button></div></div><div class="audio-dock-body"><p id="community-audio-note">Your music player is ready. Playback will begin when an authorised music track is added.</p><audio id="community-audio-player" controls preload="none" aria-label="Ibadan Anthem Music Player"></audio><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">Player ready · authorised audio track pending.</p></div>';
+  const minimizeButton=audio.querySelector(".audio-minimize-btn");
+  const maximizeButton=audio.querySelector(".audio-maximize-btn");
+  const setAudioMinimized=minimized=>{
+    audio.classList.toggle("is-minimized",minimized);
+    minimizeButton.hidden=minimized;
+    maximizeButton.hidden=!minimized;
+    minimizeButton.setAttribute("aria-expanded",String(!minimized));
+    maximizeButton.setAttribute("aria-expanded",String(minimized));
+    audio.setAttribute("data-player-state",minimized?"minimized":"expanded");
+  };
+  minimizeButton.addEventListener("click",()=>setAudioMinimized(true));
+  maximizeButton.addEventListener("click",()=>setAudioMinimized(false));
   const player=audio.querySelector("#community-audio-player");
   if(COMMUNITY_AUDIO_SOURCE){ player.src=COMMUNITY_AUDIO_SOURCE; } else { player.controls=true; player.setAttribute("aria-disabled","true"); }
   const main=document.querySelector("main");
