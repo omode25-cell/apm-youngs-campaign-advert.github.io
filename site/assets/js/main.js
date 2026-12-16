@@ -279,4 +279,59 @@
     });
   });
 
+  // Platform forms use the existing backend feedback endpoint. They never
+  // claim a submission succeeded when the API is not configured or reachable.
+  const apiRoot = () => {
+    const raw = String(window.APP_CONFIG?.apiBaseUrl || "").trim();
+    return raw.endsWith("/") ? raw.slice(0, -1) : raw;
+  };
+  const submitPlatformFeedback = async (category, message, consent = true) => {
+    const base = apiRoot();
+    if (!base) throw new Error("The backend URL is not configured. Nothing has been submitted.");
+    const response = await fetch(base + "/api/v1/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category, message, consent })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.detail || "The service could not accept this submission.");
+    return result;
+  };
+
+  const civicQuiz = document.querySelector("#civicQuizForm");
+  if (civicQuiz) civicQuiz.addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = document.querySelector("#civicQuizStatus");
+    if (!civicQuiz.reportValidity()) return;
+    const data = new FormData(civicQuiz);
+    const score = Number(data.get("q1") === "b") + Number(data.get("q2") === "a") + Number(data.get("q3") === "b");
+    status.textContent = "Your result: " + score + "/3. Sending anonymous learning feedback…";
+    try {
+      await submitPlatformFeedback("civic-learning", "Anonymous civic knowledge check: " + score + " out of 3 correct.");
+      status.textContent = "Your result: " + score + "/3. Anonymous learning feedback received.";
+      civicQuiz.reset();
+    } catch (error) {
+      status.textContent = "Your result: " + score + "/3. " + error.message;
+    }
+  });
+
+  const storyForm = document.querySelector("#storyForm");
+  if (storyForm) storyForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const status = document.querySelector("#storyStatus");
+    if (!storyForm.reportValidity()) return;
+    const data = new FormData(storyForm);
+    const message = "Story title: " + String(data.get("title") || "").trim() +
+      "\nCategory: " + String(data.get("type") || "").trim() +
+      "\nStory: " + String(data.get("story") || "").trim();
+    status.textContent = "Submitting your story for review…";
+    try {
+      await submitPlatformFeedback("creative-story", message);
+      status.textContent = "Your story has been received for review. It is not published automatically.";
+      storyForm.reset();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  });
+
 })();
