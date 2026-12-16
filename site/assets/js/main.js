@@ -190,6 +190,58 @@
     });
   }
 
+  // Random, non-repeating subject-photo assignment. Missing slots are skipped
+  // safely until the owner uploads matching files to the documented folder.
+  const subjectPhotoSlots = Array.from({length:24},(_,i) =>
+    "assets/images/subjects/subject-" + String(i+1).padStart(2,"0") + ".webp"
+  );
+  const subjectPhotoTargets = [
+    ".appreciation-opening",
+    ".gratitude-walk-section",
+    ".hero-new",
+    ".creative-feature",
+    ".creative-art",
+    ".community-card",
+    ".pillar-card",
+    ".programme-list article",
+    ".phone-stage",
+    ".games-rewards",
+    ".join-panel"
+  ];
+  const shuffle = items => {
+    const copy=items.slice();
+    for(let i=copy.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [copy[i],copy[j]]=[copy[j],copy[i]];
+    }
+    return copy;
+  };
+  const loadSubjectPhotos = async () => {
+    const available = await Promise.all(subjectPhotoSlots.map(src => new Promise(resolve => {
+      const probe = new Image();
+      probe.onload = () => resolve(src);
+      probe.onerror = () => resolve(null);
+      probe.src = src;
+    })));
+    const photos=shuffle(available.filter(Boolean));
+    if(!photos.length)return;
+    const targets=Array.from(document.querySelectorAll(subjectPhotoTargets.join(",")));
+    let cursor=0;
+    targets.forEach((node,index)=>{
+      const src=photos[cursor % photos.length];
+      cursor++;
+      node.classList.add("subject-image-surface");
+      node.style.setProperty("--subject-image",'url("' + src + '")');
+      node.dataset.subjectImage=src;
+      node.style.backgroundPosition="right 24% center";
+      if(node.matches(".makinde-photo")) {
+        const img=node.querySelector("img");
+        if(img)img.style.objectPosition="78% 25%";
+      }
+    });
+  };
+  loadSubjectPhotos();
+
   // Sample challenge feedback. Preview answers do not create points or prizes.
   document.querySelectorAll(".challenge-options button").forEach(button=>{
     button.addEventListener("click",()=>{
