@@ -43,7 +43,7 @@
   wrap.className="language-control";
   wrap.innerHTML='<span>Language</span><select id="site-language" aria-label="Choose language"><option value="en">English</option><option value="yo">Yorùbá</option><option value="saki">Saki Yorùbá · review</option><option value="deep">Deep Yorùbá · review</option></select>';
   const cta=header.querySelector(".header-cta");
-  if(cta) header.insertBefore(wrap,cta);
+  if(cta) header.insertBefore(wrap,cta); else header.appendChild(wrap);
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
