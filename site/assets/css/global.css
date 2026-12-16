@@ -422,11 +422,11 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .appreciation-opening::before{background-image:url("https://miro.medium.com/1%2AuhIZfacAuvCUGe0BkKZskQ.jpeg")}
 .gratitude-walk-section::before{background-image:url("../images/subjects/Seyi-Makinde.webp")}
 .hero-new::before{background-image:url("https://media.licdn.com/dms/image/v2/D4D22AQFHL5RoyDnEeA/feedshare-shrink_800/B4DZaITltsGgAk-/0/1746043605276?e=2147483647&t=_4hrBNxTltpYCcY-swa0fZx6jHpU_gzVCfsf5evclK4&v=beta");opacity:.17}
-#why-mobile::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1")}
+#why-mobile::before{background-image:url("../images/subjects/Seyi-Makinde.webp")}
 #community::before{background-image:url("../images/subjects/Seyi-Makinde.webp")}
 #conversations::before{background-image:url("https://miro.medium.com/1%2AuhIZfacAuvCUGe0BkKZskQ.jpeg");opacity:.10}
 #creative-hub::before{background-image:url("https://media.licdn.com/dms/image/v2/D4D22AQFHL5RoyDnEeA/feedshare-shrink_800/B4DZaITltsGgAk-/0/1746043605276?e=2147483647&t=_4hrBNxTltpYCcY-swa0fZx6jHpU_gzVCfsf5evclK4&v=beta")}
-#programmes::before{background-image:url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1")}
+#programmes::before{background-image:url("../images/subjects/Seyi-Makinde.webp")}
 #join::before{background-image:url("https://miro.medium.com/1%2AuhIZfacAuvCUGe0BkKZskQ.jpeg")}
 .makinde-gallery{padding:88px clamp(20px,4vw,50px);margin-block:16px;border-radius:28px;background:#edf0e7}
 .gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}
@@ -443,7 +443,7 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .community-art{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("../images/subjects/Seyi-Makinde.webp");color:#fff}
 .community-tech{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://miro.medium.com/1%2AuhIZfacAuvCUGe0BkKZskQ.jpeg");color:#fff}
 .community-action{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://media.licdn.com/dms/image/v2/D4D22AQFHL5RoyDnEeA/feedshare-shrink_800/B4DZaITltsGgAk-/0/1746043605276?e=2147483647&t=_4hrBNxTltpYCcY-swa0fZx6jHpU_gzVCfsf5evclK4&v=beta");color:#fff}
-.community-talk{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("https://i0.wp.com/oyoinsight.com/wp-content/uploads/2019/02/E71C2891-D4CE-4EF2-BE6A-DE1C23AAF05A.jpeg?resize=850%2C560&ssl=1");color:#fff}
+.community-talk{background-image:linear-gradient(0deg,rgba(12,35,27,.78),rgba(12,35,27,.12)),url("../images/subjects/Seyi-Makinde.webp");color:#fff}
 .community-card p,.community-card .card-index,.community-card a{color:#fff;position:relative;z-index:1}
 @media(max-width:900px){.makinde-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-heading{display:block}}
 @media(max-width:560px){.makinde-gallery-grid{grid-template-columns:1fr}.makinde-photo,.makinde-photo img{min-height:280px}.makinde-gallery{padding:60px 18px}}
@@ -1052,3 +1052,13 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .uploaded-photo-card figcaption{padding:12px 14px;color:var(--muted);font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
 @media(max-width:900px){.uploaded-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.uploaded-photo-card img{height:205px}}
 @media(max-width:620px){.uploaded-gallery{padding-top:55px;padding-bottom:58px}.uploaded-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.uploaded-photo-card img{height:155px}.uploaded-photo-card figcaption{padding:9px;font-size:9px}}
+
+
+/* Narrow-device overflow guard verified against the 320px viewport test. */
+@media(max-width:360px){
+  html,body{max-width:100%;overflow-x:clip!important}
+  .container{width:calc(100% - 24px);max-width:100%}
+  .site-header,.header-inner,.nav-links,.appreciation-opening,.hero-new,.section,.join-panel{max-width:100%;min-width:0}
+  img,video,iframe{max-width:100%}
+  .phone-stage,.phone,.orbit,.float-note{max-width:100%}
+}
