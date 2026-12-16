@@ -1008,3 +1008,37 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 @media(prefers-reduced-motion:reduce){
   .subject-image-surface{scroll-behavior:auto}
 }
+
+/* Landing-page platform modules */
+.platform-section,.civic-learning-section,.stories-section,.statewide-section,.portal-section{padding-top:82px;padding-bottom:82px}
+.hashtag-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hashtag-card,.civic-level-grid article,.portal-grid article{padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.hashtag-index,.portal-grid article>span{font-size:9px;font-weight:950;letter-spacing:.13em;color:#728c4d}
+.hashtag-card h3{font-size:clamp(16px,1.8vw,22px);line-height:1.15;overflow-wrap:anywhere;margin:23px 0 10px;letter-spacing:-.04em}
+.hashtag-card p,.civic-level-grid p,.portal-grid p{font-size:12px;color:var(--muted);min-height:42px}
+.data-state{display:inline-flex;margin-top:10px;padding:7px 10px;border-radius:99px;background:#f2f0e8;color:#716b53;font-size:9px;font-weight:850}
+.platform-note{padding:13px 15px;margin:18px 0 0;border-left:3px solid var(--orange);background:#fff8f1;color:#6f655c;font-size:11px}
+.platform-form{display:grid;gap:13px;max-width:760px;padding:clamp(20px,4vw,34px);border:1px solid var(--line);border-radius:20px;background:#fff}
+.platform-form fieldset{display:grid;gap:9px;margin:0;padding:18px;border:1px solid var(--line);border-radius:13px}
+.platform-form legend{padding:0 7px;font-size:14px;font-weight:850}
+.platform-form fieldset label{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#56645c}
+.platform-form input:not([type=radio]):not([type=checkbox]),.platform-form select,.platform-form textarea{width:100%;padding:12px 13px;border:1px solid #dce2d8;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.platform-form>label:not(.consent-row){font-size:11px;font-weight:850;margin-bottom:-8px}
+.platform-form .consent-row{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:var(--muted)}
+.platform-form .consent-row input{margin-top:4px}
+.platform-form .button{justify-self:start}
+.civic-level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.civic-level-grid article>b{font-size:10px;color:#829b52}
+.civic-level-grid h3,.portal-grid h3{font-size:18px;margin:14px 0 5px;letter-spacing:-.04em}
+.civic-level-grid p,.portal-grid p{margin:0;min-height:60px}
+.portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.portal-grid article{min-height:180px}
+.portal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.button-outline-dark{border-color:#b8c5b9;color:var(--deep);background:transparent}
+.participation-coming{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:20px 0 80px;padding:clamp(28px,5vw,54px);border-radius:24px;background:#e8eddf}
+.participation-coming>div{max-width:680px}
+.participation-coming h2{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.07em;margin:0 0 12px}
+.participation-coming p:last-child{color:var(--muted);font-size:14px}
+.coming-soon-stamp{flex:0 0 120px;width:120px;height:120px;display:grid;place-items:center;border:2px dashed #8ca35d;border-radius:50%;text-align:center;color:#56743b;font-size:12px;font-weight:950;letter-spacing:.08em;transform:rotate(9deg)}
+@media(max-width:900px){.hashtag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.civic-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.platform-section,.civic-learning-section,.stories-section,.statewide-section,.portal-section{padding-top:58px;padding-bottom:58px}.hashtag-grid,.civic-level-grid,.portal-grid{grid-template-columns:1fr}.hashtag-card p,.civic-level-grid p,.portal-grid p{min-height:0}.participation-coming{align-items:flex-start;margin-bottom:55px}.coming-soon-stamp{flex-basis:88px;width:88px;height:88px;font-size:9px}}
