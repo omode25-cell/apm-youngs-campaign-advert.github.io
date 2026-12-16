@@ -143,6 +143,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Preserve custom domain in Pages artifact
+        run: |
+          test -f CNAME
+          grep -Fxq "oyogovandheryouths.com.ng" CNAME
+          cp CNAME site/CNAME
+          echo "Custom domain CNAME included in the published site artifact."
       - name: Upload validated static site
         uses: actions/upload-pages-artifact@v3
         with:
