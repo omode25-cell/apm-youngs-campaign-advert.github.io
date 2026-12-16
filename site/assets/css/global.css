@@ -908,3 +908,103 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .gratitude-steps article:nth-child(2){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-industry)!important;background-size:cover,cover!important}
 .gratitude-steps article:nth-child(3){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-maulud)!important;background-size:cover,cover!important}
 .gratitude-steps article:nth-child(4){background-image:linear-gradient(125deg,rgba(255,255,255,.88),rgba(255,255,255,.64)),var(--mcn-gov-birthday-five)!important;background-size:cover,cover!important}
+
+
+/* =========================================================
+   SUBJECT IMAGE SYSTEM
+   Text stays on the left; faces and photographic subjects
+   are framed on the right. Images are assigned by main.js
+   from /assets/images/subjects/subject-01.webp ... subject-24.webp.
+   ========================================================= */
+.subject-image-surface{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:var(--deep);
+  background-size:cover;
+  background-position:right 24% center;
+}
+.subject-image-surface::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(90deg,
+      rgba(10,35,28,.97) 0%,
+      rgba(10,35,28,.88) 30%,
+      rgba(10,35,28,.52) 56%,
+      rgba(10,35,28,.12) 100%),
+    var(--subject-image);
+  background-repeat:no-repeat;
+  background-size:cover,cover;
+  background-position:center,right 24% center;
+  opacity:1;
+}
+.subject-image-surface > *{position:relative;z-index:1}
+.subject-image-surface .appreciation-copy,
+.subject-image-surface .hero-content,
+.subject-image-surface .creative-copy,
+.subject-image-surface .join-copy{margin-right:auto;text-align:left}
+.appreciation-opening.subject-image-surface::before,
+.hero-new.subject-image-surface::before,
+.gratitude-walk-section.subject-image-surface::before,
+.section.subject-image-surface::before,
+.join-panel.subject-image-surface::before,
+.games-rewards.subject-image-surface::before{
+  opacity:1;
+}
+.appreciation-opening.subject-image-surface,
+.hero-new.subject-image-surface{background-image:none}
+.community-card.subject-image-surface,
+.pillar-card.subject-image-surface,
+.programme-list article.subject-image-surface{
+  background-image:none!important;
+  color:#fff;
+}
+.community-card.subject-image-surface::before,
+.pillar-card.subject-image-surface::before,
+.programme-list article.subject-image-surface::before{
+  background-image:
+    linear-gradient(90deg,rgba(8,28,22,.94) 0%,rgba(8,28,22,.76) 46%,rgba(8,28,22,.12) 100%),
+    var(--subject-image);
+  background-position:center,right 24% center;
+}
+.community-card.subject-image-surface p,
+.community-card.subject-image-surface .card-index,
+.community-card.subject-image-surface a,
+.pillar-card.subject-image-surface p,
+.pillar-card.subject-image-surface h3,
+.pillar-card.subject-image-surface .pillar-no,
+.programme-list article.subject-image-surface h3,
+.programme-list article.subject-image-surface p,
+.programme-list article.subject-image-surface>span,
+.programme-list article.subject-image-surface>b{color:#fff}
+.creative-feature.subject-image-surface{
+  grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+}
+.creative-feature.subject-image-surface .creative-copy{order:1}
+.creative-feature.subject-image-surface .creative-art{order:2}
+.creative-art.subject-image-surface::before{
+  background-image:
+    linear-gradient(90deg,rgba(10,35,28,.10),rgba(10,35,28,.24)),
+    var(--subject-image);
+  background-position:center,right 24% center;
+}
+.makinde-photo img{object-position:78% 25%}
+.subject-image-surface:focus-within{outline-offset:4px}
+@media(max-width:760px){
+  .subject-image-surface::before{
+    background-image:
+      linear-gradient(180deg,rgba(10,35,28,.94) 0%,rgba(10,35,28,.76) 44%,rgba(10,35,28,.18) 100%),
+      var(--subject-image);
+    background-position:center,right 22% center;
+  }
+  .creative-feature.subject-image-surface{grid-template-columns:1fr}
+  .creative-feature.subject-image-surface .creative-copy{order:1}
+  .creative-feature.subject-image-surface .creative-art{order:2;min-height:280px}
+}
+@media(prefers-reduced-motion:reduce){
+  .subject-image-surface{scroll-behavior:auto}
+}
