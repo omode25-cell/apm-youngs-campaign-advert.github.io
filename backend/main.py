@@ -5,9 +5,11 @@ from contextlib import asynccontextmanager, contextmanager
 from typing import Optional
 
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from psycopg_pool import ConnectionPool
+from reports import build_summary_pdf
 
 APP_VERSION = "0.2.0"
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
@@ -215,3 +217,45 @@ def readiness():
         raise HTTPException(status_code=503, detail="Database readiness check failed.") from exc
     return {"status": "ready", "database": "connected", "organiser_access": "configured",
             "pool": {"min_size": DB_POOL_MIN_SIZE, "max_size_per_instance": DB_POOL_MAX_SIZE}}
+
+
+
+@app.get("/api/v1/admin/reports/summary.pdf")
+def download_summary_report(authorization: Optional[str] = Header(default=None)):
+    """Download a privacy-preserving PDF summary; no participant names or emails."""
+    check_admin(authorization)
+    try:
+        with db() as conn:
+            participant_total = conn.execute(
+                "SELECT COUNT(*) FROM participants"
+            ).fetchone()[0]
+            feedback_total = conn.execute(
+                "SELECT COUNT(*) FROM feedback"
+            ).fetchone()[0]
+            interest_rows = conn.execute(
+                "SELECT interest, COUNT(*) FROM participants GROUP BY interest ORDER BY COUNT(*) DESC LIMIT 20"
+            ).fetchall()
+            feedback_rows = conn.execute(
+                "SELECT category, COUNT(*) FROM feedback GROUP BY category ORDER BY COUNT(*) DESC LIMIT 20"
+            ).fetchall()
+            weekly_rows = conn.execute(
+                """SELECT DATE_TRUNC('week', created_at)::date AS week_start, COUNT(*)
+                   FROM participants GROUP BY week_start ORDER BY week_start DESC LIMIT 12"""
+            ).fetchall()
+        pdf = build_summary_pdf(
+            participant_total=participant_total,
+            feedback_total=feedback_total,
+            interests=interest_rows,
+            feedback_categories=feedback_rows,
+            weekly_registrations=weekly_rows,
+        )
+        return Response(
+            content=pdf,
+            media_type="application/pdf",
+            headers={"Content-Disposition": 'attachment; filename="oyo-youth-community-summary.pdf"',
+                     "Cache-Control": "no-store"},
+        )
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not generate the report.") from exc
