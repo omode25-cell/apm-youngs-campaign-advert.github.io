@@ -39,7 +39,7 @@ fi
 echo
 echo "Updating GitHub Pages custom domain and HTTPS enforcement..."
 # This uses GitHub's official Pages API. It does not change DNS records.
-gh api --method PATCH "repos/${REPO_SLUG}/pages" \
+gh api --method PUT "repos/${REPO_SLUG}/pages" \
   -f cname="${DOMAIN}" \
   -F https_enforced=true \
   --jq '{html_url: .html_url, cname: .cname, https_enforced: .https_enforced, status: .status}'
