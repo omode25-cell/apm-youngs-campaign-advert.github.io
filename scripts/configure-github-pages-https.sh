@@ -46,9 +46,8 @@ gh api --method PATCH "repos/${REPO_SLUG}/pages" \
 
 echo
 echo "Checking the saved Pages configuration..."
-CONFIG="$(gh api "repos/${REPO_SLUG}/pages")"
-printf '%s\n' "${CONFIG}" | gh api --method GET "repos/${REPO_SLUG}/pages" \
-  --jq '"Domain: " + (.cname // "(not set)") + "\\nHTTPS enforced: " + (.https_enforced | tostring) + "\\nStatus: " + (.status // "unknown")'
+gh api "repos/${REPO_SLUG}/pages" \
+  --jq '"Domain: " + (.cname // "(not set)") + " | HTTPS enforced: " + (.https_enforced | tostring) + " | Status: " + (.status // "unknown")'
 
 echo
 echo "Checking public HTTPS response..."
