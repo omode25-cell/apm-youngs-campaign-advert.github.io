@@ -30,9 +30,9 @@
     setText(".skip-link",t.skip);
     navSelectors.forEach((s,i)=>setText(s,t.nav[i]));
     setText(".header-cta",t.cta);
-    const h=document.querySelector(".hero h1");
+    const h=document.querySelector(".appreciation-opening h1");
     if(h && h.dataset.defaultText===undefined) h.dataset.defaultText=h.textContent.trim();
-    if(h) h.textContent=t.tagline;
+    if(h) h.textContent = code === "en" ? "Oyo Youth Say Thank You." : t.tagline;
     setText("#community-audio-title",t.audioTitle);
     setText("#community-audio-note",t.audioNote);
     try { localStorage.setItem("ibadan-anthem-language",code); } catch {}
