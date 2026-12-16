@@ -190,10 +190,34 @@
     });
   }
 
-  // Random, non-repeating subject-photo assignment. Missing slots are skipped
-  // safely until the owner uploads matching files to the documented folder.
-  const subjectPhotoSlots = Array.from({length:24},(_,i) =>
-    "assets/images/subjects/subject-" + String(i+1).padStart(2,"0") + ".webp"
+  // Random, non-repeating subject-photo assignment using the 21 images
+  // already uploaded to the repository root. Resolve paths from this script so
+  // the same URLs work on the GitHub Pages /site/ route.
+  const subjectPhotoFiles = [
+    "Governor+Seyi+Makinde+-+Photo.jpg",
+    "Seyi-Makinde.webp",
+    "images.jpeg",
+    "images (1).jpeg",
+    "images (2).jpeg",
+    "images (3).jpeg",
+    "images (4).jpeg",
+    "images (5).jpeg",
+    "images (6).jpeg",
+    "images (7).jpeg",
+    "images (8).jpeg",
+    "images (9).jpeg",
+    "images (10).jpeg",
+    "images (11).jpeg",
+    "images (12).jpeg",
+    "images (13).jpeg",
+    "images (14).jpeg",
+    "images (15).jpeg",
+    "images (16).jpeg",
+    "images (17).jpeg",
+    "images (18).jpeg"
+  ];
+  const subjectPhotoSlots = subjectPhotoFiles.map(filename =>
+    new URL("../../../" + encodeURIComponent(filename), document.currentScript?.src || document.baseURI).href
   );
   const subjectPhotoTargets = [
     ".appreciation-opening",
