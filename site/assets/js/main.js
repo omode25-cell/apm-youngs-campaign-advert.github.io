@@ -191,8 +191,8 @@
     });
   }
 
-  // Uploaded photographs are rendered in the explicit gallery in index.html.
-  // Do not randomly paint images over content sections; keep text readable.
+  // Project photographs are used as section and feature-card background artwork.
+  // CSS applies tinted overlays so headings, controls and body text remain readable.
 
   // Sample challenge feedback. Preview answers do not create points or prizes.
   document.querySelectorAll(".challenge-options button").forEach(button=>{
