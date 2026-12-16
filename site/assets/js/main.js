@@ -171,34 +171,24 @@
     });
   }
   renderDiscussions();
-  // i18n.js inserts the player after this deferred script; initialize after parsing.
-  const initAudioDock=()=>{
-    const audioDock=document.querySelector(".community-audio");
-    if(audioDock){
-      const player=audioDock.querySelector("audio");
-      const body=audioDock.querySelector("div");
-      if(player&&body){
-        const head=document.createElement("div");head.className="audio-dock-head";
-        const title=body.querySelector("h2");const eyebrow=body.querySelector(".eyebrow");
-        const titleWrap=document.createElement("div");if(eyebrow)titleWrap.append(eyebrow);if(title)titleWrap.append(title);
-        const actions=document.createElement("div");actions.className="audio-dock-actions";
-        const minimize=document.createElement("button");minimize.className="audio-dock-btn";minimize.type="button";minimize.textContent="−";minimize.setAttribute("aria-label","Minimize audio player");
-        const maximize=document.createElement("button");maximize.className="audio-dock-btn";maximize.type="button";maximize.textContent="□";maximize.setAttribute("aria-label","Maximize audio player");maximize.hidden=true;
-        actions.append(minimize,maximize);head.append(titleWrap,actions);body.insertBefore(head,body.firstChild);
-        const transport=document.createElement("div");transport.className="audio-transport";
-        const make=(label,glyph,cls,fn)=>{const b=document.createElement("button");b.type="button";b.className="audio-dock-btn "+(cls||"");b.textContent=glyph;b.setAttribute("aria-label",label);b.title=label;b.addEventListener("click",fn);return b;};
-        const play=make("Play","▶","primary",()=>player.play().catch(()=>{}));
-        const pause=make("Pause","Ⅱ","",()=>player.pause());
-        const stop=make("Stop","■","",()=>{player.pause();player.currentTime=0;});
-        transport.append(play,pause,stop);body.append(transport);
-        minimize.addEventListener("click",()=>{audioDock.classList.add("is-minimized");minimize.hidden=true;maximize.hidden=false;});
-        maximize.addEventListener("click",()=>{audioDock.classList.remove("is-minimized");maximize.hidden=true;minimize.hidden=false;});
-        player.addEventListener("ended",()=>{player.currentTime=0;});
-      }
-    }
-  };
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",initAudioDock,{once:true});
-  else initAudioDock();
+  // Native audio controls are supplied by i18n.js so keyboard, touch and assistive
+  // technology users receive the browser's tested playback controls.
+  const communityAudio = document.querySelector("#community-audio-player");
+  const audioStatus = document.querySelector("#audio-player-status");
+  if (communityAudio && audioStatus) {
+    communityAudio.addEventListener("error", () => {
+      audioStatus.textContent = "The Wale Waves recording is not available yet. Add the authorised MP3 at assets/audio/wale-waves-community-announcement.mp3.";
+    });
+    communityAudio.addEventListener("playing", () => {
+      audioStatus.textContent = "Now playing: Wale Waves community announcement.";
+    });
+    communityAudio.addEventListener("pause", () => {
+      if (!communityAudio.ended && communityAudio.currentTime > 0) audioStatus.textContent = "Playback paused.";
+    });
+    communityAudio.addEventListener("ended", () => {
+      audioStatus.textContent = "Playback finished.";
+    });
+  }
 
   // Sample challenge feedback. Preview answers do not create points or prizes.
   document.querySelectorAll(".challenge-options button").forEach(button=>{
