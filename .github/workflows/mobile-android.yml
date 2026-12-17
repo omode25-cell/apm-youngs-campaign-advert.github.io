@@ -16,7 +16,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -41,19 +41,23 @@ jobs:
       - name: Install Android platform and build tools
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" platform-tools
 
-      - name: Install Capacitor dependencies
+      - name: Install Capacitor and Cordova dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Verify Capacitor configuration and dependencies
+      - name: Verify mobile toolchain and plugin compatibility
         run: |
           test -f capacitor.config.json
           test -d site
+          npm ls --depth=0
+          npx cordova --version
           npx cap doctor
+          npx cap ls
 
       - name: Generate Android native project
         run: |
           npx cap add android
           npx cap sync android
+          npx cap ls android
 
       - name: Build installable debug APK
         working-directory: android
@@ -80,6 +84,8 @@ jobs:
             echo "Application ID: com.oyoyouthcreativehub.ibadananthem"
             echo "Build commit: $GITHUB_SHA"
             echo "Built at (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Capacitor: 9.1.1"
+            echo "Cordova CLI: $(npx cordova --version)"
             echo "Debug APK: installable test build, signed with the Android debug key"
             echo "Release APK and AAB: unsigned; require the owner's production signing key before distribution"
           } > release/android/BUILD-INFO.txt
