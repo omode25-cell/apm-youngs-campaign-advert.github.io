@@ -44,6 +44,12 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Verify Capacitor configuration and dependencies
+        run: |
+          test -f capacitor.config.json
+          test -d site
+          npx cap doctor
+
       - name: Generate Android native project
         run: |
           npx cap add android
@@ -53,9 +59,9 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
 
-      - name: Build release Android App Bundle (unsigned)
+      - name: Build release APK and Android App Bundle (unsigned)
         working-directory: android
-        run: ./gradlew --no-daemon bundleRelease
+        run: ./gradlew --no-daemon assembleRelease bundleRelease
 
       - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
@@ -65,4 +71,5 @@ jobs:
           retention-days: 30
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
