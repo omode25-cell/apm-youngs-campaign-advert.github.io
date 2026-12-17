@@ -53,7 +53,6 @@ jobs:
           node --check site/assets/js/i18n.js
           node --check site/assets/js/config.js
           node --check site/assets/js/home-meta.js
-          node --check site/assets/js/home-meta.js
       - name: Landing page, design, language, form and asset audit
         run: python scripts/release_readiness.py
       - name: Backend security lint
