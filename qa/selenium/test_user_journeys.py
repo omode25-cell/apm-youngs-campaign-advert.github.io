@@ -107,7 +107,9 @@ def test_registration_consent_and_demo_confirmation(driver):
 def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
-    driver.find_element(By.ID, "discussionText").send_keys(
+    discussion_input = driver.find_element(By.ID, "discussionText")
+    human_click(driver, discussion_input)
+    discussion_input.send_keys(
         "Synthetic cohort feedback: make the community calendar easier to find."
     )
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
