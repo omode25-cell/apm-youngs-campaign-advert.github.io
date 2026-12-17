@@ -9,7 +9,8 @@
     "cap:ios": "cap open ios",
     "doctor": "cap doctor",
     "cap:sync:android": "cap sync android",
-    "cap:sync:ios": "cap sync ios"
+    "cap:sync:ios": "cap sync ios",
+    "mobile:doctor": "cap doctor"
   },
   "dependencies": {
     "@capacitor/core": "9.1.1",
