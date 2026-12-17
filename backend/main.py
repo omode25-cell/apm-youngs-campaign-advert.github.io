@@ -6,6 +6,7 @@ from typing import Optional
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import Response
+import requests
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 from psycopg_pool import ConnectionPool
@@ -14,6 +15,8 @@ from reports import build_summary_pdf
 APP_VERSION = "0.2.0"
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "").strip()
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "").strip()
 DB_POOL_MIN_SIZE = max(1, int(os.getenv("DB_POOL_MIN_SIZE", "1")))
 DB_POOL_MAX_SIZE = max(DB_POOL_MIN_SIZE, int(os.getenv("DB_POOL_MAX_SIZE", "5")))
 DB_POOL_TIMEOUT = max(1.0, float(os.getenv("DB_POOL_TIMEOUT", "5")))
@@ -56,6 +59,19 @@ def ensure_schema():
             checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), data_as_of TIMESTAMPTZ
         )""")
         conn.execute("CREATE INDEX IF NOT EXISTS meta_social_snapshots_checked_at_idx ON meta_social_snapshots(checked_at DESC)")
+
+        conn.execute("""CREATE TABLE IF NOT EXISTS user_roles (
+            user_id UUID PRIMARY KEY, role TEXT NOT NULL CHECK (role IN
+            ('member','field_agent','coordinator','reviewer','administrator')),
+            lga TEXT, active BOOLEAN NOT NULL DEFAULT TRUE,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS field_updates (
+            id BIGSERIAL PRIMARY KEY, agent_id UUID NOT NULL REFERENCES user_roles(user_id),
+            category TEXT NOT NULL, lga TEXT NOT NULL, ward TEXT, message TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'submitted' CHECK (status IN ('submitted','reviewed','resolved','rejected')),
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())""")
+        conn.execute("CREATE INDEX IF NOT EXISTS field_updates_created_at_idx ON field_updates(created_at DESC)")
+        conn.execute("CREATE INDEX IF NOT EXISTS field_updates_agent_idx ON field_updates(agent_id, created_at DESC)")
 
 
 @asynccontextmanager
@@ -120,6 +136,59 @@ def check_admin(authorization: Optional[str]):
     expected = "Bearer " + ADMIN_TOKEN
     if not authorization or not secrets.compare_digest(authorization, expected):
         raise HTTPException(status_code=401, detail="Unauthorised")
+
+
+
+class FieldUpdateIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    category: str = Field(min_length=2, max_length=60)
+    lga: str = Field(min_length=2, max_length=80)
+    ward: Optional[str] = Field(default=None, max_length=100)
+    message: str = Field(min_length=5, max_length=2000)
+
+
+class RoleAssignmentIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    user_id: str = Field(min_length=36, max_length=36)
+    role: str = Field(pattern="^(member|field_agent|coordinator|reviewer|administrator)$")
+    lga: Optional[str] = Field(default=None, max_length=80)
+
+
+def require_supabase_user(authorization: Optional[str]):
+    if not SUPABASE_URL or not SUPABASE_ANON_KEY:
+        raise HTTPException(status_code=503, detail="Supabase authentication is not configured.")
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="A valid Supabase access token is required.")
+    token = authorization[7:].strip()
+    if not token or len(token) > 8192:
+        raise HTTPException(status_code=401, detail="Invalid access token.")
+    try:
+        response = requests.get(SUPABASE_URL + "/auth/v1/user",
+            headers={"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + token},
+            timeout=(4, 8))
+        if response.status_code != 200:
+            raise HTTPException(status_code=401, detail="Supabase session is invalid or expired.")
+        user = response.json()
+        if not isinstance(user, dict) or not user.get("id"):
+            raise HTTPException(status_code=401, detail="Supabase session is invalid.")
+        return user
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=503, detail="Authentication provider is temporarily unavailable.") from exc
+
+
+def require_role(authorization: Optional[str], allowed_roles):
+    user = require_supabase_user(authorization)
+    try:
+        with db() as conn:
+            row = conn.execute("SELECT role,lga,active FROM user_roles WHERE user_id=%s",
+                               (user["id"],)).fetchone()
+        if not row or not row[2] or row[0] not in allowed_roles:
+            raise HTTPException(status_code=403, detail="Your account is not authorised for this action.")
+        return user, row
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not verify account permissions.") from exc
 
 
 @app.get("/api/v1/status")
@@ -249,6 +318,74 @@ def readiness():
     return {"status": "ready", "database": "connected", "organiser_access": "configured",
             "pool": {"min_size": DB_POOL_MIN_SIZE, "max_size_per_instance": DB_POOL_MAX_SIZE}}
 
+
+
+
+@app.get("/api/v1/auth/me")
+def auth_me(authorization: Optional[str] = Header(default=None)):
+    user = require_supabase_user(authorization)
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Role database is not configured.")
+    with db() as conn:
+        row = conn.execute("SELECT role,lga,active FROM user_roles WHERE user_id=%s",
+                           (user["id"],)).fetchone()
+    return {"user_id": user["id"], "email": user.get("email"),
+            "role": row[0] if row else "unassigned", "lga": row[1] if row else None,
+            "active": bool(row[2]) if row else False}
+
+
+@app.post("/api/v1/admin/roles", status_code=201)
+def assign_role(payload: RoleAssignmentIn, authorization: Optional[str] = Header(default=None)):
+    check_admin(authorization)
+    try:
+        with db() as conn:
+            conn.execute("""INSERT INTO user_roles(user_id,role,lga,active)
+                VALUES (%s,%s,%s,TRUE)
+                ON CONFLICT(user_id) DO UPDATE SET role=EXCLUDED.role,lga=EXCLUDED.lga,
+                active=TRUE,updated_at=NOW()""", (payload.user_id,payload.role,payload.lga))
+        return {"accepted": True, "user_id": payload.user_id, "role": payload.role}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not assign account role.") from exc
+
+
+@app.post("/api/v1/field/updates", status_code=201)
+def create_field_update(payload: FieldUpdateIn, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"field_agent","coordinator","administrator"})
+    if role[1] and payload.lga.casefold() != role[1].casefold() and role[0] == "field_agent":
+        raise HTTPException(status_code=403, detail="Field agents may submit updates only for their assigned LGA.")
+    try:
+        with db() as conn:
+            row = conn.execute("""INSERT INTO field_updates(agent_id,category,lga,ward,message)
+                VALUES (%s,%s,%s,%s,%s) RETURNING id,created_at""",
+                (user["id"],payload.category,payload.lga,payload.ward,payload.message)).fetchone()
+        return {"accepted": True, "id": row[0], "created_at": row[1].isoformat()}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not save field update.") from exc
+
+
+@app.get("/api/v1/field/updates")
+def list_field_updates(limit: int = 50, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"field_agent","coordinator","reviewer","administrator"})
+    limit = max(1,min(limit,200))
+    try:
+        with db() as conn:
+            if role[0] == "field_agent":
+                rows = conn.execute("""SELECT id,category,lga,ward,message,status,created_at
+                    FROM field_updates WHERE agent_id=%s ORDER BY created_at DESC LIMIT %s""",
+                    (user["id"],limit)).fetchall()
+            else:
+                rows = conn.execute("""SELECT id,category,lga,ward,message,status,created_at
+                    FROM field_updates ORDER BY created_at DESC LIMIT %s""",(limit,)).fetchall()
+        return [{"id":r[0],"category":r[1],"lga":r[2],"ward":r[3],"message":r[4],
+                 "status":r[5],"created_at":r[6].isoformat()} for r in rows]
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not retrieve field updates.") from exc
 
 
 @app.get("/api/v1/admin/reports/summary.pdf")
