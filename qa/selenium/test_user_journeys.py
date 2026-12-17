@@ -108,6 +108,7 @@ def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
     discussion_input = driver.find_element(By.ID, "discussionText")
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
     human_click(driver, discussion_input)
     discussion_input.send_keys(
         "Synthetic cohort feedback: make the community calendar easier to find."
