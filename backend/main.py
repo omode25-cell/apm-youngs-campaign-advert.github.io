@@ -194,7 +194,7 @@ def require_role(authorization: Optional[str], allowed_roles):
 @app.get("/api/v1/status")
 def status():
     return {"status": "ok", "service": "oyo-youth-connect-api", "version": APP_VERSION,
-            "database_configured": bool(DATABASE_URL),
+            "database_configured": bool(DATABASE_URL), "supabase_auth_configured": bool(SUPABASE_URL and SUPABASE_ANON_KEY),
             "database_pool": {"enabled": pool is not None,
                 "min_size": DB_POOL_MIN_SIZE if pool is not None else 0,
                 "max_size_per_instance": DB_POOL_MAX_SIZE if pool is not None else 0}}
@@ -308,6 +308,8 @@ def readiness():
         raise HTTPException(status_code=503, detail="Database is not configured.")
     if not ADMIN_TOKEN:
         raise HTTPException(status_code=503, detail="Organiser access is not configured.")
+    if not (SUPABASE_URL and SUPABASE_ANON_KEY):
+        raise HTTPException(status_code=503, detail="Supabase authentication is not configured.")
     try:
         with db() as conn:
             conn.execute("SELECT 1").fetchone()
@@ -315,7 +317,7 @@ def readiness():
         raise
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Database readiness check failed.") from exc
-    return {"status": "ready", "database": "connected", "organiser_access": "configured",
+    return {"status": "ready", "database": "connected", "organiser_access": "configured", "supabase_auth": "configured",
             "pool": {"min_size": DB_POOL_MIN_SIZE, "max_size_per_instance": DB_POOL_MAX_SIZE}}
 
 
