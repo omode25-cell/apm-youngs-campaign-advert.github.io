@@ -159,3 +159,31 @@ def test_readiness_fails_without_database(monkeypatch):
     with TestClient(main.app) as client:
         response = client.get("/api/v1/health/ready")
     assert response.status_code == 503
+
+
+
+def test_supabase_auth_fails_closed_when_not_configured(monkeypatch):
+    monkeypatch.setattr(main, "SUPABASE_URL", "")
+    monkeypatch.setattr(main, "SUPABASE_ANON_KEY", "")
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/auth/me", headers={"Authorization": "Bearer test-token"})
+    assert response.status_code == 503
+
+
+def test_supabase_auth_requires_bearer_token(monkeypatch):
+    monkeypatch.setattr(main, "SUPABASE_URL", "https://example.supabase.co")
+    monkeypatch.setattr(main, "SUPABASE_ANON_KEY", "public-test-key")
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/auth/me")
+    assert response.status_code == 401
+
+
+def test_field_updates_require_authenticated_role(monkeypatch):
+    monkeypatch.setattr(main, "SUPABASE_URL", "https://example.supabase.co")
+    monkeypatch.setattr(main, "SUPABASE_ANON_KEY", "public-test-key")
+    with TestClient(main.app) as client:
+        response = client.post("/api/v1/field/updates", json={
+            "category": "community_visit", "lga": "Ibadan North",
+            "message": "A field visit was completed successfully."
+        })
+    assert response.status_code == 401
