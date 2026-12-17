@@ -51,6 +51,11 @@ def ensure_schema():
         conn.execute("CREATE INDEX IF NOT EXISTS participants_created_at_idx ON participants(created_at DESC)")
         conn.execute("CREATE INDEX IF NOT EXISTS feedback_created_at_idx ON feedback(created_at DESC)")
         conn.execute("CREATE INDEX IF NOT EXISTS feedback_status_created_at_idx ON feedback(status, created_at DESC)")
+        conn.execute("""CREATE TABLE IF NOT EXISTS meta_social_snapshots (
+            id BIGSERIAL PRIMARY KEY, payload JSONB NOT NULL,
+            checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), data_as_of TIMESTAMPTZ
+        )""")
+        conn.execute("CREATE INDEX IF NOT EXISTS meta_social_snapshots_checked_at_idx ON meta_social_snapshots(checked_at DESC)")
 
 
 @asynccontextmanager
@@ -124,6 +129,32 @@ def status():
             "database_pool": {"enabled": pool is not None,
                 "min_size": DB_POOL_MIN_SIZE if pool is not None else 0,
                 "max_size_per_instance": DB_POOL_MAX_SIZE if pool is not None else 0}}
+
+
+@app.get("/api/v1/public/meta/hashtags")
+def public_meta_hashtags():
+    """Return the latest aggregated Meta snapshot; never expose tokens or individual commenters."""
+    if pool is None:
+        raise HTTPException(status_code=503, detail="Social reporting database is not configured.")
+    try:
+        with db() as conn:
+            row = conn.execute(
+                "SELECT payload, checked_at, data_as_of FROM meta_social_snapshots ORDER BY checked_at DESC LIMIT 1"
+            ).fetchone()
+        if not row:
+            return {"status": "pending", "source": "meta_graph_api", "checked_at": None,
+                    "data_as_of": None, "data": None}
+        payload = row[0]
+        if isinstance(payload, str):
+            import json
+            payload = json.loads(payload)
+        return {"status": "connected", "source": "meta_graph_api",
+                "checked_at": row[1].isoformat() if row[1] else None,
+                "data_as_of": row[2].isoformat() if row[2] else None, "data": payload}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Social report is temporarily unavailable.") from exc
 
 
 @app.get("/api/v1/health/live")
