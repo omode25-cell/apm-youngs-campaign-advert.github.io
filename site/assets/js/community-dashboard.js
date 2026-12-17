@@ -30,6 +30,61 @@
     const chart = document.querySelector("#activityChart");
     if (chart) chart.setAttribute("aria-label", "Community activity indicators; aggregated reporting only.");
   };
+  const apiBase = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl || "").replace(/\\/$/, "");
+  const metaStatus = document.querySelector("#meta-status");
+  const fmtTime = value => value ? new Date(value).toLocaleString() : "unavailable";
+  async function refreshMeta() {
+    const note = document.querySelector("#meta-note");
+    if (!apiBase) {
+      if (metaStatus) metaStatus.textContent = "API URL NOT CONFIGURED";
+      if (note) note.textContent = "The backend URL is not configured in assets/js/config.js. Live Meta figures will appear after the API is deployed and connected.";
+      return;
+    }
+    try {
+      const response = await fetch(apiBase + "/api/v1/public/meta/hashtags", {cache:"no-store"});
+      if (!response.ok) throw new Error("API returned " + response.status);
+      const result = await response.json();
+      if (metaStatus) metaStatus.textContent = result.status === "connected" ? "META CONNECTED" : "WAITING FOR FIRST SYNC";
+      if (result.status !== "connected" || !result.data) {
+        if (note) note.textContent = "The API is reachable, but no successful Meta sync has been stored yet.";
+        return;
+      }
+      const data = result.data;
+      const items = data.hashtags || {};
+      const renderTag = (tag, prefix) => {
+        const item = items[tag] || {};
+        const set = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
+        set("meta-" + prefix + "-posts", Number(item.matched_posts || 0).toLocaleString());
+        set("meta-" + prefix + "-engagement", "Reactions " + Number(item.reactions || 0).toLocaleString() +
+          " · Comments " + Number(item.comments || 0).toLocaleString() + " · Shares " + Number(item.shares || 0).toLocaleString());
+      };
+      renderTag("#OyoYouthforContinuity", "continuity");
+      renderTag("#OyoYouthAppreciationWalk", "walk");
+      const check = document.querySelector("#meta-last-check");
+      const asof = document.querySelector("#meta-data-asof");
+      if (check) check.textContent = "Last API check: " + fmtTime(result.checked_at);
+      if (asof) asof.textContent = "Latest Page post: " + fmtTime(result.data_as_of);
+      if (note) note.textContent = (data.notes || []).join(" ");
+      const list = document.querySelector("#meta-post-list");
+      if (list) {
+        list.replaceChildren();
+        for (const tag of ["#OyoYouthforContinuity", "#OyoYouthAppreciationWalk"]) {
+          for (const post of (items[tag]?.posts || []).slice(0, 3)) {
+            if (!post.permalink_url) continue;
+            const link = document.createElement("a");
+            link.href = post.permalink_url; link.target = "_blank"; link.rel = "noopener noreferrer";
+            link.textContent = tag + " · " + fmtTime(post.created_time);
+            list.append(link);
+          }
+        }
+      }
+    } catch (error) {
+      if (metaStatus) metaStatus.textContent = "API UNAVAILABLE";
+      if (note) note.textContent = "Could not retrieve the latest Meta report. The last stored snapshot remains in the database; check the backend and Meta sync logs.";
+    }
+  }
+  refreshMeta();
+  window.setInterval(refreshMeta, 5 * 60 * 1000);
   period?.addEventListener("change", paint);
   area?.addEventListener("change", paint);
   fetch("../data/community-metrics.json", {cache:"no-store"})
