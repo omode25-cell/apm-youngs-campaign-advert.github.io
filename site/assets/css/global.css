@@ -1212,3 +1212,36 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 
 .makinde-media-placeholder{display:grid;place-items:center;min-height:185px;padding:24px;text-align:center;color:#e5eee7;font-size:12px;line-height:1.6;font-weight:750;background:radial-gradient(circle at 70% 25%,rgba(216,241,126,.13),transparent 38%),#172c25}
 .makinde-selector-wrap select optgroup{font-weight:900;color:#52624f}
+
+
+/* Landing-page additions: inclusive digital pathways, social analytics states and music feature. */
+.march-hashtag-list span{font-size:clamp(.76rem,1.35vw,.94rem)}
+.social-reach-panel{margin-top:22px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,#f2f5eb,#fff9ed)}
+.social-reach-panel>div:first-child{max-width:700px}
+.social-reach-panel h3{margin:8px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-.05em}
+.social-reach-panel>div:first-child p:last-child{color:var(--muted);font-size:12px}
+.social-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.social-metric-grid article{display:grid;gap:7px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.social-metric-grid article span,.digital-impact-grid article>span{font-size:9px;font-weight:950;letter-spacing:.1em;color:#718b4b}
+.social-metric-grid article b{font-size:clamp(14px,1.7vw,19px);color:var(--deep)}
+.social-metric-grid article small{font-size:10px;color:var(--muted)}
+.digital-impact-section{padding-top:76px;padding-bottom:76px}
+.digital-impact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.digital-impact-grid article{display:flex;flex-direction:column;align-items:flex-start;min-height:255px;padding:clamp(20px,3vw,28px);border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:var(--shadow-card)}
+.digital-impact-grid h3{margin:18px 0 9px;font-size:clamp(20px,2.3vw,27px);line-height:1.1;letter-spacing:-.05em}
+.digital-impact-grid p{flex:1;color:var(--muted);font-size:12px;line-height:1.65}
+.digital-impact-grid a{font-size:11px;font-weight:900;color:var(--green)}
+.digital-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:22px;padding:18px;border-radius:15px;background:var(--deep);color:#fff}
+.digital-flow span{font-size:10px;font-weight:900;letter-spacing:.07em}
+.digital-flow b{color:var(--lime)}
+.campaign-music-section{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(25px,5vw,60px);align-items:center;padding:clamp(28px,5vw,58px);margin:20px 0 70px;border-radius:24px;background:#f0f2e8}
+.campaign-music-copy h2{max-width:620px;margin:0 0 15px;font-size:clamp(35px,5vw,58px);line-height:1.02;letter-spacing:-.07em}
+.campaign-music-copy>p:not(.eyebrow){max-width:620px;color:#59675e;font-size:13px;line-height:1.7}
+.music-credit{display:grid;gap:5px;margin:18px 0;padding:14px 16px;border-left:3px solid #8ba85b;background:rgba(255,255,255,.7)}
+.music-credit b{font-size:11px}.music-credit span{font-size:12px;color:var(--muted)}
+.music-rights-note{font-size:10px!important}
+.campaign-music-art{position:relative;display:flex;min-height:320px;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;border-radius:20px;background:radial-gradient(circle at 50% 43%,rgba(216,241,126,.22),transparent 37%),linear-gradient(145deg,#17392d,#0b211b);color:#fff}
+.music-disc{display:grid;place-items:center;width:145px;height:145px;border:2px solid rgba(255,255,255,.65);border-radius:50%;background:repeating-radial-gradient(circle,#203d32 0 7px,#294a3b 8px 9px);box-shadow:0 20px 50px rgba(0,0,0,.28);font-size:23px;font-weight:950;text-align:center}
+.music-art-label{margin-top:20px;font-size:clamp(34px,5vw,54px);font-weight:950;line-height:.82;letter-spacing:-.08em;text-align:center;color:var(--lime)}
+.campaign-music-art small{margin-top:18px;padding:0 15px;text-align:center;font-size:8px;letter-spacing:.14em;color:#d4e1d7}
+@media(max-width:760px){.social-metric-grid,.digital-impact-grid{grid-template-columns:1fr}.campaign-music-section{grid-template-columns:1fr;margin-bottom:52px}.campaign-music-art{min-height:250px}.digital-impact-section{padding-top:55px;padding-bottom:55px}.digital-impact-grid article{min-height:0}.social-metric-grid article{min-height:100px}}
