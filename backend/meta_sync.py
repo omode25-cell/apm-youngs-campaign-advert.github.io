@@ -1,5 +1,6 @@
 """Five-minute Meta Page feed synchronizer; scans only the connected Page's own posts."""
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, sys, time, urllib.parse
+import requests
 from datetime import datetime, timezone
 import psycopg
 API_VERSION=os.getenv("META_GRAPH_API_VERSION","v27.0")
@@ -10,20 +11,21 @@ TAGS=("#OyoYouthforContinuity","#OyoYouthAppreciationWalk")
 PAGE_LIMIT=max(10,min(int(os.getenv("META_POST_LIMIT","100")),100))
 def graph_get(path,params):
     query=dict(params); query["access_token"]=TOKEN
-    url=f"https://graph.facebook.com/{API_VERSION}/{path.lstrip('/')}?{urllib.parse.urlencode(query)}"
-    request=urllib.request.Request(url,headers={"User-Agent":"OyoYouthSocialMonitor/1.0"})
+    url=f"https://graph.facebook.com/{API_VERSION}/{path.lstrip('/')}"
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request,timeout=25) as response: payload=json.loads(response.read().decode("utf-8"))
-            if "error" in payload: raise RuntimeError("Meta Graph API rejected request: "+str(payload["error"].get("message","unknown error")))
+            response=requests.get(url,params=query,timeout=(5,25))
+            if response.status_code in (429,500,502,503,504) and attempt<2:
+                time.sleep(2**attempt); continue
+            response.raise_for_status()
+            payload=response.json()
+            if "error" in payload:
+                raise RuntimeError("Meta Graph API rejected request: "+str(payload["error"].get("message","unknown error")))
             return payload
-        except urllib.error.HTTPError as exc:
-            body=exc.read().decode("utf-8",errors="replace")
-            if exc.code in (429,500,502,503,504) and attempt<2: time.sleep(2**attempt); continue
-            raise RuntimeError(f"Meta Graph API HTTP {exc.code}: {body[:400]}") from exc
-        except urllib.error.URLError:
-            if attempt>=2: raise
+        except requests.RequestException as exc:
+            if attempt>=2: raise RuntimeError(f"Meta Graph API request failed: {type(exc).__name__}") from exc
             time.sleep(2**attempt)
+
 def total(post,key): return int((post.get(key) or {}).get("summary",{}).get("total_count",0) or 0)
 def main():
     if not (PAGE_ID and TOKEN and DATABASE_URL):
