@@ -1209,3 +1209,6 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 @media(max-width:390px){.election-level-list{grid-template-columns:1fr}.candidate-list-heading{align-items:flex-start;flex-direction:column}.candidate-placeholder{align-items:flex-start}.candidate-status{margin-left:auto}}
 
 .makinde-video-placeholder{display:grid;place-items:center;width:100%;height:100%;min-height:170px;padding:20px;text-align:center;color:#d9e7de;font-size:12px;font-weight:800;background:radial-gradient(circle at 70% 30%,rgba(216,241,126,.14),transparent 35%),#172c25}
+
+.makinde-media-placeholder{display:grid;place-items:center;min-height:185px;padding:24px;text-align:center;color:#e5eee7;font-size:12px;line-height:1.6;font-weight:750;background:radial-gradient(circle at 70% 25%,rgba(216,241,126,.13),transparent 38%),#172c25}
+.makinde-selector-wrap select optgroup{font-weight:900;color:#52624f}
