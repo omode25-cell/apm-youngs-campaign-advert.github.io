@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'com.oyoyouthcreativehub.ibadananthem',
   appName: 'Ibadan Anthem',
   webDir: 'site',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https'
   }
