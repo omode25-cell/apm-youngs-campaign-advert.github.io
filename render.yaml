@@ -40,6 +40,10 @@ services:
         sync: false
       - key: META_PAGE_ACCESS_TOKEN
         sync: false
+      - key: META_IG_USER_ID
+        sync: false
+      - key: META_IG_MEDIA_LIMIT
+        value: "50"
       - key: META_GRAPH_API_VERSION
         value: v27.0
       - key: META_POST_LIMIT
