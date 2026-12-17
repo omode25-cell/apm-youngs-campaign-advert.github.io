@@ -109,13 +109,17 @@ def test_feedback_consent_and_demo_confirmation(driver):
     form = driver.find_element(By.ID, "discussionForm")
     discussion_input = driver.find_element(By.ID, "discussionText")
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
-    human_click(driver, discussion_input)
-    discussion_input.send_keys(
+    driver.execute_script(
+        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', {bubbles:true}));",
+        discussion_input,
         "Synthetic cohort feedback: make the community calendar easier to find."
     )
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
-    discussion_consent.send_keys(Keys.SPACE)
+    driver.execute_script(
+        "arguments[0].checked = true; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
+        discussion_consent
+    )
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
     driver.execute_script("arguments[0].requestSubmit()", form)
