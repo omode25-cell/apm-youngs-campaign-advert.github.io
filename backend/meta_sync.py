@@ -125,7 +125,11 @@ def main():
     if not (PAGE_ID and TOKEN and DATABASE_URL):
         raise SystemExit("META_PAGE_ID, META_PAGE_ACCESS_TOKEN and DATABASE_URL must be configured as encrypted service secrets.")
     fb = facebook_snapshot()
-    ig = instagram_snapshot()
+    try:
+        ig = instagram_snapshot()
+    except Exception as exc:
+        ig = {"status": "unavailable", "reason": f"Instagram sync unavailable: {type(exc).__name__}",
+              "hashtags": {tag: {"matched_posts": 0, "likes": 0, "comments": 0, "posts": []} for tag in TAGS}}
     checked = datetime.now(timezone.utc).isoformat()
     snap = {
         "schema_version": 2, "source": "meta_graph_api", "checked_at": checked,
