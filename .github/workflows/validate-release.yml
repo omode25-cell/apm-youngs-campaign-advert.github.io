@@ -32,13 +32,14 @@ jobs:
           node --check site/assets/js/main.js
           node --check site/assets/js/i18n.js
           node --check site/assets/js/config.js
+          node --check site/assets/js/home-meta.js
       - name: Validate HTML and required release files
         run: |
           python - <<'PY'
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path("site")
-          required = ["index.html", "assets/css/global.css", "assets/js/main.js", "assets/js/i18n.js", "assets/js/config.js"]
+          required = ["index.html", "assets/css/global.css", "assets/js/main.js", "assets/js/i18n.js", "assets/js/config.js", "assets/js/home-meta.js"]
           missing = [name for name in required if not (root / name).is_file()]
           if missing:
               raise SystemExit("Missing required site files: " + ", ".join(missing))
