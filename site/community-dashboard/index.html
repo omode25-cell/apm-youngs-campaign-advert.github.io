@@ -7,6 +7,7 @@
 <title>Community Impact Dashboard | IBADAN ANTHEM</title>
 <link rel="stylesheet" href="../assets/css/global.css">
 <link rel="stylesheet" href="../assets/css/community-dashboard.css">
+<script src="../assets/js/config.js"></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/community-dashboard.js" defer></script>
 </head>
@@ -28,6 +29,18 @@
 <div class="dashboard-hero-aside"><span class="pulse-icon">◎</span><b>Better insight.<br>Better action.</b><small>People first. Privacy always.</small></div>
 </section>
 <div class="demo-banner" role="note"><strong>PREVIEW DASHBOARD</strong><span>All figures and trends on this page are illustrative sample data, not live community measurements. Live reporting will begin only when people voluntarily contribute data through a secure, approved system.</span></div>
+
+<section class="dashboard-panel meta-social-panel" aria-labelledby="meta-social-title">
+  <div class="panel-heading"><div><p class="eyebrow eyebrow-dark">META GRAPH API · FIVE-MINUTE CHECKS</p><h2 id="meta-social-title">Oyo Youth Hashtag Monitor</h2></div><span class="panel-tag" id="meta-status">AWAITING CONNECTION</span></div>
+  <p class="panel-copy">Aggregated reporting for the two official hashtags. Data is read from the connected Facebook Page only; this is not a count of all public Facebook hashtag posts.</p>
+  <div class="meta-hashtag-grid">
+    <article><b>#OyoYouthforContinuity</b><strong id="meta-continuity-posts">—</strong><span>matching Page posts</span><small id="meta-continuity-engagement">Reactions — · Comments — · Shares —</small></article>
+    <article><b>#OyoYouthAppreciationWalk</b><strong id="meta-walk-posts">—</strong><span>matching Page posts</span><small id="meta-walk-engagement">Reactions — · Comments — · Shares —</small></article>
+  </div>
+  <div class="meta-refresh-row"><span id="meta-last-check">Last API check: not connected</span><span id="meta-data-asof">Post data date: unavailable</span></div>
+  <p class="chart-note" id="meta-note">The Meta app, Page ID, Page access token and deployed API must be configured before live figures appear. No sample figures are shown here.</p>
+  <div class="meta-post-list" id="meta-post-list" aria-live="polite"></div>
+</section>
 <section class="dashboard-toolbar" aria-label="Dashboard filters">
 <div><span class="toolbar-label">REPORTING VIEW</span><strong>Community overview</strong></div>
 <label for="periodFilter">Period
