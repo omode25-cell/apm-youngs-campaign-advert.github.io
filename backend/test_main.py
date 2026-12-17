@@ -146,6 +146,8 @@ def test_admin_overview_with_token(monkeypatch):
 def test_readiness_requires_database_and_admin(monkeypatch):
     monkeypatch.setattr(main, "DATABASE_URL", "postgresql://configured")
     monkeypatch.setattr(main, "ADMIN_TOKEN", "test-secret")
+    monkeypatch.setattr(main, "SUPABASE_URL", "https://example.supabase.co")
+    monkeypatch.setattr(main, "SUPABASE_ANON_KEY", "public-test-key")
     monkeypatch.setattr(main, "ConnectionPool", FakePool)
     with TestClient(main.app) as client:
         response = client.get("/api/v1/health/ready")
