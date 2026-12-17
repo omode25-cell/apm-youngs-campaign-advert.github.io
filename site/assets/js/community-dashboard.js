@@ -44,7 +44,7 @@
       const response = await fetch(apiBase + "/api/v1/public/meta/hashtags", {cache:"no-store"});
       if (!response.ok) throw new Error("API returned " + response.status);
       const result = await response.json();
-      if (metaStatus) metaStatus.textContent = result.status === "connected" ? "META CONNECTED" : "WAITING FOR FIRST SYNC";
+      if (metaStatus) metaStatus.textContent = result.status === "connected" ? "META SNAPSHOT AVAILABLE" : "WAITING FOR FIRST SYNC";
       if (result.status !== "connected" || !result.data) {
         if (note) note.textContent = "The API is reachable, but no successful Meta sync has been stored yet.";
         return;
@@ -55,15 +55,23 @@
         const item = items[tag] || {};
         const set = (id, value) => { const node = document.getElementById(id); if (node) node.textContent = value; };
         set("meta-" + prefix + "-posts", Number(item.matched_posts || 0).toLocaleString());
-        set("meta-" + prefix + "-engagement", "Reactions " + Number(item.reactions || 0).toLocaleString() +
+        set("meta-" + prefix + "-engagement", "Facebook · Reactions " + Number(item.reactions || 0).toLocaleString() +
           " · Comments " + Number(item.comments || 0).toLocaleString() + " · Shares " + Number(item.shares || 0).toLocaleString());
+        const ig = data.instagram?.hashtags?.[tag] || {};
+        set("meta-" + prefix + "-instagram", ig.status === "connected"
+          ? "Instagram · " + Number(ig.matched_posts || 0).toLocaleString() + " media · Likes " + Number(ig.likes || 0).toLocaleString() + " · Comments " + Number(ig.comments || 0).toLocaleString()
+          : "Instagram · awaiting authorised professional-account connection");
+        const fbDelta = data.incremental?.facebook?.[tag] || {};
+        const igDelta = data.incremental?.instagram?.[tag] || {};
+        set("meta-" + prefix + "-delta", "Since last successful check · Facebook +" + Number(fbDelta.new_posts || 0).toLocaleString() +
+          " posts · Instagram +" + Number(igDelta.new_posts || 0).toLocaleString() + " media");
       };
       renderTag("#OyoYouthforContinuity", "continuity");
       renderTag("#OyoYouthAppreciationWalk", "walk");
       const check = document.querySelector("#meta-last-check");
       const asof = document.querySelector("#meta-data-asof");
       if (check) check.textContent = "Last API check: " + fmtTime(result.checked_at);
-      if (asof) asof.textContent = "Latest Page post: " + fmtTime(result.data_as_of);
+      if (asof) asof.textContent = "Latest Facebook post: " + fmtTime(result.data_as_of) + " · Instagram: " + fmtTime(data.instagram?.data_as_of);
       if (note) note.textContent = (data.notes || []).join(" ");
       const list = document.querySelector("#meta-post-list");
       if (list) {
