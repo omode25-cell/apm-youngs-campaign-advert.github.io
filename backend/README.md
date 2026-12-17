@@ -8,7 +8,7 @@ FastAPI service for the Oyo Youth Appreciation & Civic Participation platform.
 3. Install `requirements.txt`.
 4. Run `uvicorn main:app --reload --port 8001`.
 
-The API creates its two initial tables on startup. This is a starter service; production still needs database migrations, backups, a managed secret store, stronger abuse controls, admin user accounts/roles, audit logs and a tested retention/deletion process.
+The API creates its operational tables on startup. Apply `supabase/migrations/202612170001_roles_and_field_updates.sql` to a Supabase project before enabling agent accounts. Production still needs verified backups, managed secrets, abuse controls, audit logs and a tested retention/deletion process.
 
 ## Endpoints
 - `GET /api/v1/status`
@@ -16,6 +16,11 @@ The API creates its two initial tables on startup. This is a starter service; pr
 - `POST /api/v1/feedback`
 - `GET /api/v1/admin/overview` (Bearer token)
 - `GET /api/v1/admin/feedback` (Bearer token)
+- `POST /api/v1/admin/roles` (Bearer admin token; assigns an existing Supabase Auth user)
+- `GET /api/v1/auth/me` (Supabase access token)
+- `POST /api/v1/field/updates` and `GET /api/v1/field/updates` (Supabase access token + assigned role)
+
+Configure `SUPABASE_URL` and `SUPABASE_ANON_KEY` on the backend. The API validates bearer sessions with Supabase Auth `/auth/v1/user`; it does not trust role claims supplied by the browser. Role assignments are stored server-side in `user_roles`. A field agent is restricted to their assigned LGA; coordinators/reviewers/admin roles can read the wider update queue. Assign roles only to authenticated users, using their Supabase Auth UUID. The legacy `ADMIN_TOKEN` remains a server-side bootstrap control and must be a long random secret.
 
 Never commit real secrets. Do not collect political affiliation or use participant records for political targeting.
 
