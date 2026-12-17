@@ -22,6 +22,24 @@ services:
         value: "5"
       - key: DB_CONNECT_TIMEOUT
         value: "5"
+  - type: cron
+    name: oyo-youth-meta-sync
+    runtime: python
+    rootDir: backend
+    schedule: "*/5 * * * *"
+    buildCommand: pip install -r requirements.txt
+    startCommand: python meta_sync.py
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: META_PAGE_ID
+        sync: false
+      - key: META_PAGE_ACCESS_TOKEN
+        sync: false
+      - key: META_GRAPH_API_VERSION
+        value: v27.0
+      - key: META_POST_LIMIT
+        value: "100"
   - type: static
     autoDeploy: false
     name: ibadan-anthem-youth-hub
