@@ -20,7 +20,7 @@ DB_POOL_TIMEOUT = max(1.0, float(os.getenv("DB_POOL_TIMEOUT", "5")))
 DB_CONNECT_TIMEOUT = max(1, int(os.getenv("DB_CONNECT_TIMEOUT", "5")))
 ALLOWED_ORIGINS = [x.strip() for x in os.getenv(
     "APP_ALLOWED_ORIGINS",
-    "https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000"
+    "https://oyogovandheryouths.com.ng,https://www.oyogovandheryouths.com.ng,https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000"
 ).split(",") if x.strip()]
 pool: Optional[ConnectionPool] = None
 
