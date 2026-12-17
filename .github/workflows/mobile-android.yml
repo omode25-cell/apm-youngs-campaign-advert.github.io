@@ -31,6 +31,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
 
       - name: Install Android SDK
         uses: android-actions/setup-android@v4
@@ -63,6 +64,27 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon assembleRelease bundleRelease
 
+      - name: Verify APK package, signature and release outputs
+        run: |
+          DEBUG_APK=android/app/build/outputs/apk/debug/app-debug.apk
+          RELEASE_APK=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          RELEASE_AAB=android/app/build/outputs/bundle/release/app-release.aab
+          test -s "$DEBUG_APK"
+          test -s "$RELEASE_APK"
+          test -s "$RELEASE_AAB"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$DEBUG_APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$DEBUG_APK" | grep "package: name='com.oyoyouthcreativehub.ibadananthem'"
+          mkdir -p release/android
+          sha256sum "$DEBUG_APK" "$RELEASE_APK" "$RELEASE_AAB" > release/android/SHA256SUMS.txt
+          {
+            echo "Application: Ibadan Anthem"
+            echo "Application ID: com.oyoyouthcreativehub.ibadananthem"
+            echo "Build commit: $GITHUB_SHA"
+            echo "Built at (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "Debug APK: installable test build, signed with the Android debug key"
+            echo "Release APK and AAB: unsigned; require the owner's production signing key before distribution"
+          } > release/android/BUILD-INFO.txt
+
       - name: Upload Android build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -73,3 +95,5 @@ jobs:
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/apk/release/app-release-unsigned.apk
             android/app/build/outputs/bundle/release/app-release.aab
+            release/android/SHA256SUMS.txt
+            release/android/BUILD-INFO.txt
