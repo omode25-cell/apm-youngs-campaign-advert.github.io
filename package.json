@@ -7,7 +7,9 @@
     "cap:sync": "cap sync",
     "cap:android": "cap open android",
     "cap:ios": "cap open ios",
-    "doctor": "cap doctor"
+    "doctor": "cap doctor",
+    "cap:sync:android": "cap sync android",
+    "cap:sync:ios": "cap sync ios"
   },
   "dependencies": {
     "@capacitor/core": "9.1.1",
