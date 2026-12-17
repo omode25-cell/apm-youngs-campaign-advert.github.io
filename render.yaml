@@ -12,6 +12,10 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
       - key: APP_ALLOWED_ORIGINS
         value: https://oyogovandheryouths.com.ng,https://www.oyogovandheryouths.com.ng,https://omode25-cell.github.io,http://localhost:8000,http://127.0.0.1:8000
       - key: DB_POOL_MIN_SIZE
