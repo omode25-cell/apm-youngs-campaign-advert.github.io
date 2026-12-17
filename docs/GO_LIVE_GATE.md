@@ -57,3 +57,21 @@ No workflow can promise perfection. A passing gate means the defined checks pass
 ## Current Pages source setting
 
 A branch-based Pages build ran after the release-gate change was merged. This confirms the repository's Pages source is still capable of publishing directly from the branch. The release gate cannot control that branch-based mechanism. Switch Pages **Source** to **GitHub Actions** as described above; after that, only the gated workflow's deploy-pages job should publish through the configured Actions environment.
+
+
+## Five-minute Facebook and Instagram hashtag monitoring
+
+The Render cron service `oyo-youth-meta-sync` is scheduled with `*/5 * * * *`. It stores timestamped snapshots and computes new matching posts/media and engagement changes against the previous successful snapshot. The public API reads the latest stored snapshot; the landing page and community dashboard poll that API every five minutes.
+
+Configure these Render cron environment variables securely:
+- `DATABASE_URL`: the production Supabase Postgres connection string.
+- `META_PAGE_ID`: the Facebook Page ID.
+- `META_PAGE_ACCESS_TOKEN`: a long-lived Page access token with the approved Page permissions.
+- `META_IG_USER_ID`: optional Instagram professional-account ID connected to that Facebook Page.
+- `META_GRAPH_API_VERSION`: the currently supported Graph API version approved for the Meta app.
+- `META_POST_LIMIT`: recent Facebook Page posts scanned per run (maximum 100).
+- `META_IG_MEDIA_LIMIT`: recent Instagram hashtag media requested per hashtag (maximum 50).
+
+Instagram hashtag lookup requires an eligible professional Instagram account connected to the Page, a Meta app with the relevant approved permissions and access, and an API version that supports the hashtag-search endpoints. If Instagram credentials or permissions are missing, Facebook sync continues and Instagram is explicitly marked unavailable.
+
+**Coverage and precision limits:** the Facebook counter scans only the connected Page's most recent posts up to the configured limit; it is not a census of all public Facebook posts using the hashtags. Instagram counters cover only recent public media returned by Meta's hashtag-search API; they are not a census of Instagram. The five-minute schedule is the polling cadence, not a guarantee that Meta's underlying metrics or search index refresh every five minutes. Incremental counts compare adjacent successful snapshots. Reach/impressions must not be inferred from post counts or engagement; only display them if an eligible authorised Page Insights response is added and verified. The UI must always show last successful sync time and source coverage.
