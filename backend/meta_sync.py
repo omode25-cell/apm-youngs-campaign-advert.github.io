@@ -146,8 +146,9 @@ def main():
         conn.execute("""CREATE TABLE IF NOT EXISTS meta_social_snapshots (
             id BIGSERIAL PRIMARY KEY, payload JSONB NOT NULL,
             checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), data_as_of TIMESTAMPTZ)""")
-        prior_row = conn.execute("SELECT payload FROM meta_social_snapshots ORDER BY checked_at DESC LIMIT 1").fetchone()
+        prior_row = conn.execute("SELECT payload, checked_at FROM meta_social_snapshots ORDER BY checked_at DESC LIMIT 1").fetchone()
         prior = prior_row[0] if prior_row else {}
+        prior_checked_at = prior_row[1] if prior_row else None
         if isinstance(prior, str):
             prior = json.loads(prior)
         prior_fb = prior.get("facebook", {}).get("hashtags", prior.get("hashtags", {}))
@@ -155,7 +156,8 @@ def main():
         snap["incremental"] = {
             "facebook": calculate_delta(fb["hashtags"], prior_fb),
             "instagram": calculate_delta(ig["hashtags"], prior_ig),
-            "baseline_available": bool(prior)
+            "baseline_available": bool(prior),
+            "interval_seconds": max(1, int((datetime.fromisoformat(checked.replace("Z", "+00:00")) - prior_checked_at).total_seconds())) if prior_checked_at else None
         }
         as_of = datetime.fromisoformat(fb["data_as_of"].replace("Z", "+00:00")) if fb.get("data_as_of") else None
         conn.execute("INSERT INTO meta_social_snapshots(payload,data_as_of) VALUES (%s::jsonb,%s)",
