@@ -48,7 +48,8 @@ services:
         value: v27.0
       - key: META_POST_LIMIT
         value: "100"
-  - type: static
+  - type: web
+    runtime: static
     autoDeploy: false
     name: ibadan-anthem-youth-hub
     buildCommand: echo "Static site ready"
