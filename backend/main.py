@@ -13,7 +13,9 @@ from psycopg_pool import ConnectionPool
 from reports import build_summary_pdf
 
 APP_VERSION = "0.2.0"
-DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+# Use the Supabase Postgres connection string (prefer the Supabase Session Pooler URL
+# for hosted services). DATABASE_URL remains a backwards-compatible fallback.
+DATABASE_URL = (os.getenv("SUPABASE_DB_URL", "").strip() or os.getenv("DATABASE_URL", "").strip())
 ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "").strip()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "").strip()
