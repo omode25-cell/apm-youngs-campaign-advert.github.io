@@ -24,7 +24,6 @@
       const igTags = data.instagram?.hashtags || {};
       let fbPosts = 0, igPosts = 0, newPosts = 0;
       const intervalSeconds = Number(data.incremental?.interval_seconds || 300);
-      const observedRatePerHour = data.incremental?.baseline_available ? (newPosts / intervalSeconds) * 3600 : null;
       tags.forEach((tag, index) => {
         const fb = fbTags[tag] || {};
         const ig = igTags[tag] || {};
