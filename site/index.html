@@ -14,7 +14,7 @@
 <meta name="twitter:description" content="Join the Oyo Youth Gratitude March conversation: #OyoYouthforContinuity #OyoYouthAppreciationWalk.">
 <meta name="twitter:image" content="https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/assets/images/subjects/images%20(1).jpeg">
 <title>IBADAN ANTHEM – OYO YOUTH CREATIVE HUB | Oyo Youth Appreciation & Civic Participation</title>
-<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/global.css?v=election-dropdown-style-20261219"><link rel="stylesheet" href="assets/css/language-audio.css?v=oyo-youths-portal-header-20261219"><script src="assets/js/config.js"></script><script src="assets/js/home-meta.js?v=meta-incremental-20261217" defer></script><script src="assets/js/main.js?v=election-dropdown-function-20261219" defer></script><script src="assets/js/i18n.js?v=header-menu-20261219" defer></script>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/css/global.css?v=election-accordion-carousel-20261219"><link rel="stylesheet" href="assets/css/language-audio.css?v=oyo-youths-portal-header-20261219"><script src="assets/js/config.js"></script><script src="assets/js/home-meta.js?v=meta-incremental-20261217" defer></script><script src="assets/js/main.js?v=election-accordion-carousel-20261219" defer></script><script src="assets/js/i18n.js?v=header-menu-20261219" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -67,28 +67,38 @@
 </section>
 
 <section class="section election-explorer" id="election-seats" aria-labelledby="election-seats-title">
-  <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Choose an election level from the dropdown to open its overview and representation details below. Candidate names and party affiliations will be added only when confirmed by official nomination records.</p></div>
-  <details class="election-record-dropdown" open>
-    <summary class="election-record-summary"><span><span class="eyebrow eyebrow-dark">ELECTION LEVEL · DIRECTORY</span><strong>Choose an office or representation level.</strong><small>Presidential is displayed first. Select any level below to explore its responsibilities and candidate information.</small></span><b class="election-dropdown-action">Explore levels</b></summary>
-    <div class="election-record-panel">
-      <div class="election-selector-wrap"><label for="election-level-select">Select election level</label><select id="election-level-select" aria-controls="election-level-detail">
-        <option value="presidential" selected>01 · Presidential — Federal executive</option>
-        <option value="governorship">02 · Governorship — Oyo State executive</option>
-        <option value="senate">03 · Senatorial seats — 3 districts</option>
-        <option value="reps">04 · House of Representatives — Federal constituencies</option>
-        <option value="assembly">05 · Oyo State Assembly — State constituencies</option>
-        <option value="local">06 · Local Government — 33 council areas</option>
-        <option value="wards">07 · Ward representation — Ward-level offices</option>
-      </select></div>
-      <div class="election-level-detail" id="election-level-detail" aria-live="polite">
-        <p class="eyebrow eyebrow-dark" id="election-detail-kicker">LEVEL 01 · FEDERAL</p>
-        <h3 id="election-detail-title">Presidential</h3>
-        <p id="election-detail-copy">The President is the head of the Federal Executive and serves the Federal Republic of Nigeria. This is the first level in the directory.</p>
-        <div class="candidate-list" id="candidate-list"><div class="candidate-list-heading"><b>Candidate profiles</b><span>Awaiting official confirmation</span></div><article class="candidate-placeholder"><span class="candidate-avatar">P</span><div><b>Presidential candidate</b><small>Candidate name, party, running mate and manifesto will appear after official nomination and verification.</small></div><span class="candidate-status">PENDING</span></article></div>
-        <p class="election-verification-note">Directory status: structure preview. This is not an official ballot, endorsement or live list of nominated candidates. Candidate details require verification against INEC publications and party nomination records.</p>
-      </div>
-    </div>
-  </details>
+  <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Open an election level to explore the office, its representation structure and available subject photographs. Candidate names and party affiliations will appear only after confirmation against official nomination records.</p></div>
+  <div class="election-level-accordion" id="election-level-accordion">
+    <details class="election-level-item" data-election-level="presidential" open>
+      <summary><span class="election-level-number">01</span><span class="election-level-summary-copy"><b>Presidential</b><small>Federal executive · President of the Federal Republic of Nigeria</small></span><span class="election-level-toggle">Explore office <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-presidential"></div>
+    </details>
+    <details class="election-level-item" data-election-level="governorship">
+      <summary><span class="election-level-number">02</span><span class="election-level-summary-copy"><b>Governorship</b><small>Oyo State executive · Governor and Deputy Governor</small></span><span class="election-level-toggle">Explore office <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-governorship"></div>
+    </details>
+    <details class="election-level-item" data-election-level="senate">
+      <summary><span class="election-level-number">03</span><span class="election-level-summary-copy"><b>Senatorial seats</b><small>National Assembly · Three senatorial districts</small></span><span class="election-level-toggle">Explore seats <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-senate"></div>
+    </details>
+    <details class="election-level-item" data-election-level="reps">
+      <summary><span class="election-level-number">04</span><span class="election-level-summary-copy"><b>House of Representatives</b><small>National Assembly · Federal constituencies in Oyo State</small></span><span class="election-level-toggle">Explore seats <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-reps"></div>
+    </details>
+    <details class="election-level-item" data-election-level="assembly">
+      <summary><span class="election-level-number">05</span><span class="election-level-summary-copy"><b>Oyo State House of Assembly</b><small>State legislature · Constituency representation</small></span><span class="election-level-toggle">Explore seats <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-assembly"></div>
+    </details>
+    <details class="election-level-item" data-election-level="local">
+      <summary><span class="election-level-number">06</span><span class="election-level-summary-copy"><b>Local Government</b><small>33 Local Government Areas · Council leadership</small></span><span class="election-level-toggle">Explore councils <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-local"></div>
+    </details>
+    <details class="election-level-item" data-election-level="wards">
+      <summary><span class="election-level-number">07</span><span class="election-level-summary-copy"><b>Ward representation</b><small>Community-level representation · Wards across Oyo State</small></span><span class="election-level-toggle">Explore wards <i aria-hidden="true">＋</i></span></summary>
+      <div class="election-level-content" id="election-detail-wards"></div>
+    </details>
+  </div>
+  <p class="election-verification-note">Directory status: interactive structure preview. This is not an official ballot, endorsement or live list of nominated candidates. Constituency, ward and candidate records must be checked against current INEC publications and applicable election records before publication.</p>
 </section>
 <section class="section makinde-record-section" id="makinde-record" aria-labelledby="makinde-record-title">
   <details class="makinde-record-dropdown">
