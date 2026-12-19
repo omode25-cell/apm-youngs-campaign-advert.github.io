@@ -1549,3 +1549,31 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   -webkit-text-stroke: 0 !important;
   text-shadow: none !important;
 }
+/* ELECTION DIRECTORY — dropdown-first layout matching the public performance record. */
+.election-record-dropdown{border-radius:25px}
+.election-record-summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(115deg,#fff 0%,#f5f8ef 58%,#eef4f8 100%);cursor:pointer;list-style:none}
+.election-record-summary::-webkit-details-marker{display:none}
+.election-record-summary>span{display:grid;gap:8px}
+.election-record-summary .eyebrow{margin:0}
+.election-record-summary strong{font-size:clamp(24px,3.5vw,38px);line-height:1.1;letter-spacing:-.055em;background:linear-gradient(105deg,#087f58,#173b65);-webkit-background-clip:text;background-clip:text;color:transparent}
+.election-record-summary small{font-size:12px;color:var(--muted);font-weight:500}
+.election-dropdown-action{flex:none;padding:11px 16px;border-radius:99px;background:linear-gradient(110deg,#d8f17e,#f3c76c);color:var(--deep);font-size:10px;font-weight:950}
+.election-record-dropdown[open] .election-record-summary{margin-bottom:14px;border-color:rgba(8,127,88,.25)}
+.election-record-dropdown[open] .election-dropdown-action{background:linear-gradient(110deg,#087f58,#173b65);color:#fff}
+.election-record-panel{padding:clamp(18px,3vw,30px);border-radius:25px;background:var(--deep);color:#fff}
+.election-selector-wrap{display:grid;gap:8px;max-width:620px;margin-bottom:24px}
+.election-selector-wrap label{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+.election-selector-wrap select{width:100%;min-height:50px;padding:11px 15px;border:1px solid rgba(255,255,255,.24);border-radius:11px;background:#fff;color:var(--ink);font-weight:800;font-size:13px}
+.election-level-detail{padding:20px;border:1px solid rgba(255,255,255,.13);border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.035))}
+.election-level-detail>.eyebrow{color:var(--lime)}
+.election-level-detail>h3{margin:8px 0;font-size:clamp(27px,3.2vw,40px);letter-spacing:-.055em}
+.election-level-detail>#election-detail-copy{max-width:760px;color:#c2d2c8;font-size:13px;line-height:1.7}
+.election-record-panel .candidate-list{margin-top:22px}
+.election-record-panel .candidate-list-heading{color:#fff}
+.election-record-panel .candidate-list-heading span{color:#c2d2c8}
+.election-record-panel .candidate-placeholder{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff}
+.election-record-panel .candidate-placeholder small{color:#c2d2c8}
+.election-record-panel .candidate-avatar{background:linear-gradient(135deg,#d8f17e,#f3c76c);color:var(--deep)}
+.election-record-panel .candidate-status{color:var(--lime)}
+.election-record-panel .election-verification-note{color:#c2d2c8!important}
+@media(max-width:640px){.election-record-summary{align-items:flex-start;flex-direction:column;padding:20px}.election-dropdown-action{align-self:flex-start}.election-record-panel{padding:15px}.election-level-detail{padding:16px}}
