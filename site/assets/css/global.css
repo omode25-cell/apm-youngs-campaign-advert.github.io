@@ -1518,3 +1518,12 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   .march-hashtag-list span{transition:none}
   .march-hashtag-list span:hover{transform:none}
 }
+
+/* GRATITUDE MARCH: enforce bold type across all four step cards. */
+.gratitude-steps article,
+.gratitude-steps article>span,
+.gratitude-steps article h3,
+.gratitude-steps article p,
+.gratitude-steps article strong{
+  font-weight:950!important;
+}
