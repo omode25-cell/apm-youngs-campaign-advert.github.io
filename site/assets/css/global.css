@@ -1127,9 +1127,9 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
 .march-hashtag-banner {
   margin: 1.5rem 0 2rem;
   padding: clamp(1.1rem, 3vw, 2rem);
-  border: 1px solid rgba(16, 43, 37, .16);
+  border: 1px solid rgba(16, 43, 37, .07);
   border-radius: 1.25rem;
-  background: linear-gradient(120deg, rgba(0, 105, 65, .10), rgba(255, 205, 45, .18), rgba(255, 255, 255, .92));
+  background: linear-gradient(120deg, rgba(0, 105, 65, .025), rgba(255, 205, 45, .04), rgba(255, 255, 255, .07));
 }
 .march-hashtag-banner > p:last-child {
   max-width: 68ch;
