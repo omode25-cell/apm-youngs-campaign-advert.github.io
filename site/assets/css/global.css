@@ -1293,3 +1293,58 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
   .brand-wordmark small{font-size:7px;letter-spacing:.12em}
   .menu-toggle{flex-basis:40px;margin-left:auto}
 }
+
+
+/* OPENING HERO PHOTO: mirrored on the right, with a left-to-right text-safe fade. */
+.appreciation-opening{
+  position:relative!important;
+  isolation:isolate!important;
+  background:#102b25!important;
+  background-image:none!important;
+}
+.appreciation-opening::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  pointer-events:none!important;
+  background-image:var(--governor-makinde-photo)!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:35% 30%!important;
+  transform:scaleX(-1)!important;
+  opacity:1!important;
+}
+.appreciation-opening::after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,
+    rgba(10,35,28,.98) 0%,
+    rgba(10,35,28,.90) 30%,
+    rgba(10,35,28,.62) 52%,
+    rgba(10,35,28,.20) 76%,
+    rgba(10,35,28,.04) 100%)!important;
+}
+.appreciation-opening>.appreciation-copy,
+.appreciation-opening>.appreciation-art{
+  position:relative!important;
+  z-index:2!important;
+}
+@media(max-width:760px){
+  .appreciation-opening::before{
+    background-size:cover!important;
+    background-position:35% center!important;
+  }
+  .appreciation-opening::after{
+    background:linear-gradient(90deg,
+      rgba(10,35,28,.98) 0%,
+      rgba(10,35,28,.88) 38%,
+      rgba(10,35,28,.52) 68%,
+      rgba(10,35,28,.12) 100%)!important;
+  }
+}
