@@ -1348,3 +1348,59 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
       rgba(10,35,28,.12) 100%)!important;
   }
 }
+
+
+/* LOCKED FIRST-BLOCK REFINEMENT — stronger typography, left text fade, subject shifted right. */
+.appreciation-opening .eyebrow,
+.appreciation-opening .appreciation-kicker{
+  font-weight:950!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.28)!important;
+}
+.appreciation-opening h1{
+  font-weight:1000!important;
+  text-shadow:0 4px 24px rgba(0,0,0,.24)!important;
+}
+.appreciation-opening h1 em{
+  font-weight:1000!important;
+  -webkit-text-stroke:.35px currentColor;
+}
+.appreciation-opening .appreciation-lead{
+  font-weight:750!important;
+  color:rgba(255,255,255,.98)!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.42)!important;
+}
+.appreciation-opening .appreciation-disclaimer,
+.appreciation-opening .appreciation-photo-credit{
+  font-weight:650!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.48)!important;
+}
+.appreciation-opening .appreciation-actions .button{
+  font-weight:900!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.14)!important;
+}
+.appreciation-opening::before{
+  background-size:auto 118%!important;
+  background-position:right 30%!important;
+}
+.appreciation-opening::after{
+  background:linear-gradient(90deg,
+    rgba(8,29,23,.995) 0%,
+    rgba(8,29,23,.96) 24%,
+    rgba(8,29,23,.82) 43%,
+    rgba(8,29,23,.48) 62%,
+    rgba(8,29,23,.12) 82%,
+    rgba(8,29,23,.02) 100%)!important;
+}
+@media(max-width:760px){
+  .appreciation-opening::before{
+    background-size:auto 112%!important;
+    background-position:right 34%!important;
+  }
+  .appreciation-opening::after{
+    background:linear-gradient(90deg,
+      rgba(8,29,23,.99) 0%,
+      rgba(8,29,23,.93) 34%,
+      rgba(8,29,23,.70) 62%,
+      rgba(8,29,23,.18) 100%)!important;
+  }
+}
