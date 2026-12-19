@@ -1519,14 +1519,11 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   .march-hashtag-list span:hover{transform:none}
 }
 
-/* GRATITUDE MARCH: make all four step cards visibly bold. */
-.gratitude-steps article,
+/* GRATITUDE MARCH: clear hierarchy, lighter than the main display heading. */
 .gratitude-steps article>span,
+.gratitude-steps article>span strong{font-weight:750!important}
 .gratitude-steps article h3,
+.gratitude-steps article h3 strong{font-weight:750!important}
 .gratitude-steps article p,
-.gratitude-steps article strong{
-  font-weight:900!important;
-  -webkit-text-stroke:.45px currentColor;
-  text-shadow:0 0 .25px currentColor;
-}
-.gratitude-steps article strong{font-weight:900!important;-webkit-text-stroke:.5px currentColor}
+.gratitude-steps article p strong{font-weight:650!important}
+.gratitude-steps article strong{-webkit-text-stroke:0!important;text-shadow:none!important}
