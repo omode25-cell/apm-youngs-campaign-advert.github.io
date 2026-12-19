@@ -43,8 +43,8 @@
   const wrap=document.createElement("label");
   wrap.className="language-control";
   wrap.innerHTML='<span>Language</span><select id="site-language" aria-label="Choose language"><option value="en">English</option><option value="yo">Yorùbá</option><option value="saki">Saki Yorùbá · review</option><option value="deep">Deep Yorùbá · review</option></select>';
-  const cta=header.querySelector(".header-cta");
-  if(cta) header.insertBefore(wrap,cta); else header.appendChild(wrap);
+  const navigation=header.querySelector("#primary-navigation");
+  if(navigation) navigation.appendChild(wrap);
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
@@ -65,6 +65,20 @@
   if(COMMUNITY_AUDIO_SOURCE){ player.src=COMMUNITY_AUDIO_SOURCE; } else { player.controls=true; player.setAttribute("aria-disabled","true"); }
   const main=document.querySelector("main");
   if(main) main.insertBefore(audio,main.firstChild);
+
+/* Language picker lives inside the expandable navigation menu. */
+.nav-links .language-control{display:flex;align-items:center;gap:9px;margin:8px 0 0;padding:13px 10px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:850}
+.nav-links .language-control select{width:auto;max-width:100%;min-width:145px;border:1px solid var(--line);border-radius:999px;background:#f8faf5;color:var(--ink);padding:8px 12px;font-size:12px}
+@media(max-width:900px){
+  .nav-links .language-control{justify-content:space-between;margin:8px 0 0;padding:14px 10px 8px}
+  .nav-links .language-control>span{display:inline}
+  .nav-links .language-control select{width:min(190px,60%);max-width:190px}
+}
+@media(max-width:680px){
+  .nav-links .language-control{margin-top:6px}
+  .nav-links .language-control select{width:58%;max-width:190px}
+}
+
   const select=wrap.querySelector("select");
   let saved="en"; try { saved=localStorage.getItem("ibadan-anthem-language")||"en"; } catch {}
   select.value=translations[saved]?saved:"en";
