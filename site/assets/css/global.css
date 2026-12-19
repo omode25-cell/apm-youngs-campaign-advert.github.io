@@ -1535,3 +1535,17 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   -webkit-text-stroke:0!important;
   text-shadow:none!important;
 }
+
+/* GRATITUDE MARCH: soften typography across all four step cards. */
+.gratitude-steps article h3,
+.gratitude-steps article h3 strong {
+  font-weight: 500 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
+.gratitude-steps article p,
+.gratitude-steps article p strong {
+  font-weight: 400 !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+}
