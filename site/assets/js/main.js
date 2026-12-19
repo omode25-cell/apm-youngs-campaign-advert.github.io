@@ -263,43 +263,80 @@
   });
 
 
-  // Election seat explorer: office structure is shown immediately; candidate names
-  // remain pending until verified nomination records are available.
+  // Expandable election directory. One level remains open at a time.
   const electionDirectory = {
-    presidential:{kicker:"LEVEL 01 · FEDERAL",title:"Presidential",copy:"The President is the head of the Federal Executive and serves the Federal Republic of Nigeria. This is the first level in the directory.",candidate:"Presidential candidate",note:"Candidate name, party, running mate and manifesto will appear after official nomination and verification."},
-    governorship:{kicker:"LEVEL 02 · OYO STATE",title:"Governorship",copy:"The Governor leads the Oyo State Executive, oversees state ministries and agencies, and is accountable for state-level policy and public services.",candidate:"Oyo State governorship candidate",note:"Candidate profiles will be added after official party nomination and INEC publication."},
-    senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Senatorial seats",copy:"Oyo State is represented in the Senate through Oyo Central, Oyo North and Oyo South senatorial districts.",candidate:"Senatorial candidates",note:"District-by-district candidate names and parties will be listed after official verification."},
-    reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"House of Representatives",copy:"Federal constituencies elect members to the House of Representatives. Each profile will identify the constituency, candidate, party and published source.",candidate:"House of Representatives candidates",note:"Constituency-by-constituency candidate listings are pending verified nomination data."},
-    assembly:{kicker:"LEVEL 05 · OYO STATE",title:"Oyo State House of Assembly",copy:"State assembly members represent constituencies and perform legislative, oversight and representation functions within Oyo State.",candidate:"State Assembly candidates",note:"Candidate names and constituency details will be populated from official records."},
-    local:{kicker:"LEVEL 06 · LOCAL GOVERNMENT",title:"Local Government",copy:"Oyo State has 33 Local Government Areas. The directory will list chairmanship and council-level contests by LGA when the applicable election schedule and nominations are confirmed.",candidate:"Local Government candidates",note:"LGA-specific candidates and party affiliations are not yet loaded."},
-    wards:{kicker:"LEVEL 07 · WARD REPRESENTATION",title:"Ward representation",copy:"Ward-level listings will organise councillorship and other applicable local representation by LGA and ward, with source links and nomination status.",candidate:"Ward-level candidates",note:"Ward names, office types and candidate details require confirmation against official electoral records."}
+    presidential:{kicker:"LEVEL 01 · FEDERAL EXECUTIVE",title:"President of the Federal Republic of Nigeria",copy:"The President leads the Federal Executive, serves as Head of State and Government, and is elected to serve the whole federation.",scope:"One national presidential office. The running-mate and candidate profile fields will be displayed when official nomination information is verified.",seats:["President of the Federal Republic of Nigeria"],candidateNote:"Presidential candidate names, running mates, party affiliations and manifestos are pending official nomination and verification."},
+    governorship:{kicker:"LEVEL 02 · OYO STATE EXECUTIVE",title:"Governor and Deputy Governor",copy:"The Governor leads the Oyo State Executive and is responsible for state administration, policy direction and oversight of ministries and agencies. The Deputy Governor serves in accordance with the Constitution.",scope:"One Oyo State governorship contest, with the associated deputy-governor nomination.",seats:["Governor of Oyo State","Deputy Governor of Oyo State"],candidateNote:"Candidate and running-mate details will be added after official party nomination and INEC publication."},
+    senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats, organised by district.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Each district will have its own candidate profile, party, portrait and verified source when official nominations are available."},
+    reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"Federal constituency representation",copy:"Members of the House of Representatives represent federal constituencies and participate in national law-making, oversight and constituency representation.",scope:"Federal constituency seats across Oyo State. The constituency names and boundaries will be loaded from the verified INEC directory.",seats:["Federal constituency records — official names pending verification"],candidateNote:"Each verified constituency record will expand to show its candidates, party affiliations, subject photographs and source references."},
+    assembly:{kicker:"LEVEL 05 · OYO STATE LEGISLATURE",title:"Oyo State House of Assembly",copy:"Members of the Oyo State House of Assembly represent state constituencies, make laws for the state and perform oversight of the state executive.",scope:"State Assembly constituency seats. The official constituency register will be used to avoid publishing incorrect or outdated seat names.",seats:["Oyo State Assembly constituency records — official names pending verification"],candidateNote:"Candidate profiles will be grouped by constituency after verification against official nomination records."},
+    local:{kicker:"LEVEL 06 · LOCAL GOVERNMENT",title:"Local Government council leadership",copy:"Oyo State has 33 Local Government Areas. This level organises local council leadership and related local election information by council area.",scope:"33 Local Government Areas across Oyo State.",seats:["All 33 Local Government Areas — council-by-council directory to be populated from verified records"],candidateNote:"Chairmanship and council candidate profiles will be attached to the relevant LGA after the applicable election schedule and nominations are confirmed."},
+    wards:{kicker:"LEVEL 07 · WARD REPRESENTATION",title:"Ward-level community representation",copy:"Ward listings bring the directory down to community level, organising councillorship and other applicable local representation within each Local Government Area.",scope:"Ward records grouped under their respective Local Government Areas.",seats:["Ward directory — official LGA and ward register pending verification"],candidateNote:"Each ward profile will show its LGA, office, verified candidates, party details and supporting source."}
   };
-  const electionSelect = document.querySelector("#election-level-select");
-  if (electionSelect) {
-    const renderElectionLevel = value => {
-      const item = electionDirectory[value];
-      if (!item) return;
-      document.querySelector("#election-detail-kicker").textContent = item.kicker;
-      document.querySelector("#election-detail-title").textContent = item.title;
-      document.querySelector("#election-detail-copy").textContent = item.copy;
-      const list = document.querySelector("#candidate-list");
-      list.replaceChildren();
-      const heading = document.createElement("div");
-      heading.className = "candidate-list-heading";
-      const strong = document.createElement("b"); strong.textContent = "Candidate profiles";
-      const state = document.createElement("span"); state.textContent = "Awaiting official confirmation";
-      heading.append(strong,state);
-      const row = document.createElement("article"); row.className = "candidate-placeholder";
-      const avatar = document.createElement("span"); avatar.className = "candidate-avatar"; avatar.textContent = String(item.title.charAt(0));
-      const copy = document.createElement("div");
-      const name = document.createElement("b"); name.textContent = item.candidate;
-      const note = document.createElement("small"); note.textContent = item.note;
-      copy.append(name,note);
-      const status = document.createElement("span"); status.className = "candidate-status"; status.textContent = "PENDING";
-      row.append(avatar,copy,status); list.append(heading,row);
+  const subjectCarouselImages = [
+    {src:"assets/images/subjects/images%20(1).jpeg",alt:"Subject photograph from the existing project image collection"},
+    {src:"assets/images/subjects/images%20(2).jpeg",alt:"Subject photograph from the existing project image collection"},
+    {src:"assets/images/subjects/images%20(3).jpeg",alt:"Subject photograph from the existing project image collection"},
+    {src:"assets/images/subjects/images%20(4).jpeg",alt:"Subject photograph from the existing project image collection"},
+    {src:"assets/images/subjects/images%20(5).jpeg",alt:"Subject photograph from the existing project image collection"},
+    {src:"assets/images/subjects/images%20(6).jpeg",alt:"Subject photograph from the existing project image collection"}
+  ];
+  const electionAccordion = document.querySelector("#election-level-accordion");
+  if (electionAccordion) {
+    const buildElectionDetail = (key, item) => {
+      const panel = document.querySelector("#election-detail-" + key);
+      if (!panel) return;
+      panel.replaceChildren();
+      const intro = document.createElement("div"); intro.className = "election-detail-intro";
+      const kicker = document.createElement("p"); kicker.className = "eyebrow"; kicker.textContent = item.kicker;
+      const title = document.createElement("h3"); title.textContent = item.title;
+      const copy = document.createElement("p"); copy.className = "election-detail-copy"; copy.textContent = item.copy;
+      const scope = document.createElement("p"); scope.className = "election-detail-scope"; scope.textContent = item.scope;
+      intro.append(kicker,title,copy,scope);
+      const seats = document.createElement("div"); seats.className = "election-seat-grid";
+      item.seats.forEach((seat,index) => {
+        const card = document.createElement("article"); card.className = "election-seat-card";
+        const num = document.createElement("span"); num.className = "election-seat-index"; num.textContent = String(index+1).padStart(2,"0");
+        const name = document.createElement("b"); name.textContent = seat;
+        const status = document.createElement("small"); status.textContent = "Candidate records · awaiting official verification";
+        card.append(num,name,status); seats.append(card);
+      });
+      const candidate = document.createElement("p"); candidate.className = "election-candidate-note"; candidate.textContent = item.candidateNote;
+      const gallery = document.createElement("section"); gallery.className = "election-subject-gallery"; gallery.setAttribute("aria-label","Subject photograph carousel");
+      const galleryHeading = document.createElement("div"); galleryHeading.className = "election-gallery-heading";
+      const galleryTitle = document.createElement("b"); galleryTitle.textContent = "Subject gallery";
+      const galleryCaption = document.createElement("span"); galleryCaption.textContent = "Photographs from the existing project image collection";
+      galleryHeading.append(galleryTitle,galleryCaption);
+      const track = document.createElement("div"); track.className = "election-gallery-track";
+      const image = document.createElement("img"); image.src = subjectCarouselImages[0].src; image.alt = subjectCarouselImages[0].alt; image.loading = "lazy";
+      const imageFrame = document.createElement("div"); imageFrame.className = "election-gallery-frame"; imageFrame.append(image);
+      const controls = document.createElement("div"); controls.className = "election-gallery-controls";
+      const prev = document.createElement("button"); prev.type = "button"; prev.className = "election-gallery-prev"; prev.setAttribute("aria-label","Previous subject photograph"); prev.textContent = "←";
+      const count = document.createElement("span"); count.className = "election-gallery-count"; count.textContent = "01 / " + String(subjectCarouselImages.length).padStart(2,"0");
+      const next = document.createElement("button"); next.type = "button"; next.className = "election-gallery-next"; next.setAttribute("aria-label","Next subject photograph"); next.textContent = "→";
+      controls.append(prev,count,next);
+      let imageIndex = 0;
+      const showImage = delta => {
+        imageIndex = (imageIndex + delta + subjectCarouselImages.length) % subjectCarouselImages.length;
+        image.src = subjectCarouselImages[imageIndex].src;
+        image.alt = subjectCarouselImages[imageIndex].alt;
+        count.textContent = String(imageIndex+1).padStart(2,"0") + " / " + String(subjectCarouselImages.length).padStart(2,"0");
+      };
+      prev.addEventListener("click",()=>showImage(-1));
+      next.addEventListener("click",()=>showImage(1));
+      track.append(imageFrame);
+      gallery.append(galleryHeading,track,controls);
+      panel.append(intro,seats,candidate,gallery);
     };
-    electionSelect.addEventListener("change", () => renderElectionLevel(electionSelect.value));
-    renderElectionLevel(electionSelect.value);
+    Object.entries(electionDirectory).forEach(([key,item])=>buildElectionDetail(key,item));
+    electionAccordion.querySelectorAll(".election-level-item").forEach(details=>{
+      details.addEventListener("toggle",()=>{
+        if(!details.open)return;
+        electionAccordion.querySelectorAll(".election-level-item").forEach(other=>{
+          if(other!==details)other.open=false;
+        });
+      });
+    });
   }
 
   // Achievement selector swaps factual copy and photographs together. Videos are
