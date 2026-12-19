@@ -67,25 +67,28 @@
 </section>
 
 <section class="section election-explorer" id="election-seats" aria-labelledby="election-seats-title">
-  <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Start at the Presidential level, then expand the directory to see the offices and constituencies below it. Candidate names and party affiliations will be added only when confirmed by official nomination records.</p></div>
-  <div class="election-explorer-panel">
-    <div class="election-level-list" role="list" aria-label="Election levels">
-      <button class="election-level is-active" type="button" data-election-level="presidential" aria-pressed="true"><span>01</span><b>Presidential</b><small>Federal executive</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="governorship" aria-pressed="false"><span>02</span><b>Governorship</b><small>Oyo State executive</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="senate" aria-pressed="false"><span>03</span><b>Senatorial seats</b><small>3 senatorial districts</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="reps" aria-pressed="false"><span>04</span><b>House of Representatives</b><small>Federal constituencies</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="assembly" aria-pressed="false"><span>05</span><b>Oyo State Assembly</b><small>State constituencies</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="local" aria-pressed="false"><span>06</span><b>Local Government</b><small>33 council areas</small><i>＋</i></button>
-      <button class="election-level" type="button" data-election-level="wards" aria-pressed="false"><span>07</span><b>Ward representation</b><small>Ward-level offices</small><i>＋</i></button>
+  <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Choose an election level from the dropdown to open its overview and representation details below. Candidate names and party affiliations will be added only when confirmed by official nomination records.</p></div>
+  <details class="election-record-dropdown" open>
+    <summary class="election-record-summary"><span><span class="eyebrow eyebrow-dark">ELECTION LEVEL · DIRECTORY</span><strong>Choose an office or representation level.</strong><small>Presidential is displayed first. Select any level below to explore its responsibilities and candidate information.</small></span><b class="election-dropdown-action">Explore levels</b></summary>
+    <div class="election-record-panel">
+      <div class="election-selector-wrap"><label for="election-level-select">Select election level</label><select id="election-level-select" aria-controls="election-level-detail">
+        <option value="presidential" selected>01 · Presidential — Federal executive</option>
+        <option value="governorship">02 · Governorship — Oyo State executive</option>
+        <option value="senate">03 · Senatorial seats — 3 districts</option>
+        <option value="reps">04 · House of Representatives — Federal constituencies</option>
+        <option value="assembly">05 · Oyo State Assembly — State constituencies</option>
+        <option value="local">06 · Local Government — 33 council areas</option>
+        <option value="wards">07 · Ward representation — Ward-level offices</option>
+      </select></div>
+      <div class="election-level-detail" id="election-level-detail" aria-live="polite">
+        <p class="eyebrow eyebrow-dark" id="election-detail-kicker">LEVEL 01 · FEDERAL</p>
+        <h3 id="election-detail-title">Presidential</h3>
+        <p id="election-detail-copy">The President is the head of the Federal Executive and serves the Federal Republic of Nigeria. This is the first level in the directory.</p>
+        <div class="candidate-list" id="candidate-list"><div class="candidate-list-heading"><b>Candidate profiles</b><span>Awaiting official confirmation</span></div><article class="candidate-placeholder"><span class="candidate-avatar">P</span><div><b>Presidential candidate</b><small>Candidate name, party, running mate and manifesto will appear after official nomination and verification.</small></div><span class="candidate-status">PENDING</span></article></div>
+        <p class="election-verification-note">Directory status: structure preview. This is not an official ballot, endorsement or live list of nominated candidates. Candidate details require verification against INEC publications and party nomination records.</p>
+      </div>
     </div>
-    <div class="election-level-detail" aria-live="polite">
-      <p class="eyebrow eyebrow-dark" id="election-detail-kicker">LEVEL 01 · FEDERAL</p>
-      <h3 id="election-detail-title">Presidential</h3>
-      <p id="election-detail-copy">The President is the head of the Federal Executive and serves the Federal Republic of Nigeria. This is the first level in the directory.</p>
-      <div class="candidate-list" id="candidate-list"><div class="candidate-list-heading"><b>Candidate profiles</b><span>Awaiting official confirmation</span></div><article class="candidate-placeholder"><span class="candidate-avatar">P</span><div><b>Presidential candidate</b><small>Candidate name, party, running mate and manifesto will appear after official nomination and verification.</small></div><span class="candidate-status">PENDING</span></article></div>
-      <p class="election-verification-note">Directory status: structure preview. This is not an official ballot, endorsement or live list of nominated candidates. Candidate details require verification against INEC publications and party nomination records.</p>
-    </div>
-  </div>
+  </details>
 </section>
 <section class="section makinde-record-section" id="makinde-record" aria-labelledby="makinde-record-title">
   <details class="makinde-record-dropdown">
