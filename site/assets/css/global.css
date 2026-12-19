@@ -1430,3 +1430,92 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   font-weight:1000!important;
   text-shadow:0 2px 12px rgba(16,43,37,.08);
 }
+
+/* OFFICIAL HASHTAG BANNER — refreshed visual hierarchy and responsive presentation. */
+.march-hashtag-banner{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin:1.8rem 0 2.25rem;
+  padding:clamp(1.35rem,3.8vw,2.5rem);
+  border:1px solid rgba(16,43,37,.16);
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 92% 8%,rgba(242,154,97,.24),transparent 28%),
+    radial-gradient(circle at 5% 100%,rgba(216,241,126,.32),transparent 34%),
+    linear-gradient(120deg,#f4f8ec 0%,#fff9e9 54%,#fff 100%);
+  box-shadow:0 18px 44px rgba(16,43,37,.08);
+}
+.march-hashtag-banner:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 auto 0 0;
+  width:6px;
+  background:linear-gradient(180deg,#d8f17e 0%,#e47d48 52%,#164f3d 100%);
+}
+.march-hashtag-banner>.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  margin:0;
+  color:#527044;
+  font-size:clamp(.68rem,1.2vw,.8rem);
+  font-weight:1000;
+  letter-spacing:.16em;
+}
+.march-hashtag-banner>.eyebrow:before{
+  content:"";
+  width:25px;
+  height:2px;
+  border-radius:2px;
+  background:#e47d48;
+}
+.march-hashtag-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.8rem;
+  margin-top:1.25rem;
+}
+.march-hashtag-list span{
+  display:inline-flex;
+  align-items:center;
+  min-height:50px;
+  padding:.8rem 1.2rem;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:14px;
+  background:linear-gradient(120deg,#164f3d,#102b25);
+  color:#fff;
+  box-shadow:0 8px 18px rgba(16,43,37,.14);
+  font-size:clamp(.9rem,1.65vw,1.12rem);
+  font-weight:950;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.march-hashtag-list span:nth-child(2){
+  background:linear-gradient(120deg,#b95c32,#e47d48);
+}
+.march-hashtag-list span:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 24px rgba(16,43,37,.18);
+}
+.march-hashtag-banner>p:last-child{
+  max-width:66ch;
+  margin:1.25rem 0 0;
+  padding-top:1rem;
+  border-top:1px solid rgba(16,43,37,.13);
+  color:#475b4e;
+  font-size:clamp(.88rem,1.3vw,1rem);
+  font-weight:650;
+  line-height:1.75;
+}
+@media(max-width:600px){
+  .march-hashtag-banner{padding:1.25rem 1.1rem 1.35rem;border-radius:19px}
+  .march-hashtag-list{display:grid;grid-template-columns:1fr;gap:.65rem}
+  .march-hashtag-list span{justify-content:center;min-height:48px;padding:.75rem .65rem;text-align:center;font-size:clamp(.83rem,3.6vw,.98rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .march-hashtag-list span{transition:none}
+  .march-hashtag-list span:hover{transform:none}
+}
