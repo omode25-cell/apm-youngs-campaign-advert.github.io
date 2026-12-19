@@ -1404,3 +1404,29 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
       rgba(8,29,23,.18) 100%)!important;
   }
 }
+
+/* SITE-WIDE TYPOGRAPHY TREATMENT — applied below the locked opening block. */
+main>section:not(.appreciation-opening) h2,
+main>section:not(.appreciation-opening) h3{
+  font-weight:950!important;
+  letter-spacing:-.055em;
+  background:linear-gradient(90deg,#102b25 0%,#164f3d 58%,#78934c 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+main>section:not(.appreciation-opening) .eyebrow{
+  font-weight:950!important;
+}
+main>section:not(.appreciation-opening) .section-lead,
+main>section:not(.appreciation-opening) .gratitude-heading>p,
+main>section:not(.appreciation-opening) .campaign-music-copy>p:not(.eyebrow),
+main>section:not(.appreciation-opening) .appreciation-lead{
+  font-weight:700;
+}
+main>section:not(.appreciation-opening) .section-heading h2,
+main>section:not(.appreciation-opening) .gratitude-heading h2,
+main>section:not(.appreciation-opening) .campaign-music-copy h2{
+  font-weight:1000!important;
+  text-shadow:0 2px 12px rgba(16,43,37,.08);
+}
