@@ -1527,3 +1527,7 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 .gratitude-steps article p,
 .gratitude-steps article p strong{font-weight:650!important}
 .gratitude-steps article strong{-webkit-text-stroke:0!important;text-shadow:none!important}
+
+/* GRATITUDE MARCH: soften only the first step heading, Recognise. */
+.gratitude-steps article:first-child h3,
+.gratitude-steps article:first-child h3 strong{font-weight:600!important}
