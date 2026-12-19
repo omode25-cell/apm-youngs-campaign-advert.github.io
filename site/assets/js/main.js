@@ -274,18 +274,11 @@
     local:{kicker:"LEVEL 06 · LOCAL GOVERNMENT",title:"Local Government",copy:"Oyo State has 33 Local Government Areas. The directory will list chairmanship and council-level contests by LGA when the applicable election schedule and nominations are confirmed.",candidate:"Local Government candidates",note:"LGA-specific candidates and party affiliations are not yet loaded."},
     wards:{kicker:"LEVEL 07 · WARD REPRESENTATION",title:"Ward representation",copy:"Ward-level listings will organise councillorship and other applicable local representation by LGA and ward, with source links and nomination status.",candidate:"Ward-level candidates",note:"Ward names, office types and candidate details require confirmation against official electoral records."}
   };
-  const electionButtons = document.querySelectorAll("[data-election-level]");
-  if (electionButtons.length) {
-    electionButtons.forEach(button => button.addEventListener("click", () => {
-      const item = electionDirectory[button.dataset.electionLevel];
+  const electionSelect = document.querySelector("#election-level-select");
+  if (electionSelect) {
+    const renderElectionLevel = value => {
+      const item = electionDirectory[value];
       if (!item) return;
-      electionButtons.forEach(other => {
-        const active = other === button;
-        other.classList.toggle("is-active", active);
-        other.setAttribute("aria-pressed", String(active));
-        const icon = other.querySelector("i");
-        if (icon) icon.textContent = active ? "−" : "＋";
-      });
       document.querySelector("#election-detail-kicker").textContent = item.kicker;
       document.querySelector("#election-detail-title").textContent = item.title;
       document.querySelector("#election-detail-copy").textContent = item.copy;
@@ -304,7 +297,9 @@
       copy.append(name,note);
       const status = document.createElement("span"); status.className = "candidate-status"; status.textContent = "PENDING";
       row.append(avatar,copy,status); list.append(heading,row);
-    }));
+    };
+    electionSelect.addEventListener("change", () => renderElectionLevel(electionSelect.value));
+    renderElectionLevel(electionSelect.value);
   }
 
   // Achievement selector swaps factual copy and photographs together. Videos are
