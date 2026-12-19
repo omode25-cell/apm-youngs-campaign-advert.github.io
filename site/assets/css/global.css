@@ -1309,7 +1309,7 @@ body{font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
   inset:0!important;
   z-index:0!important;
   pointer-events:none!important;
-  background-image:var(--governor-makinde-photo)!important;
+  background-image:url("../images/subjects/Seyi-Makinde.webp")!important;
   background-repeat:no-repeat!important;
   background-size:cover!important;
   background-position:35% 30%!important;
