@@ -4,7 +4,7 @@ Coverage is intentionally explicit: Facebook scans the connected Page's recent p
 Instagram uses Meta's authorised hashtag-search endpoints for the connected professional
 Instagram account. Neither source represents every public post on either platform.
 """
-import json, os, sys, time
+import json, os, re, sys, time
 from datetime import datetime, timezone
 import requests
 import psycopg
@@ -18,6 +18,7 @@ DATABASE_URL = (os.getenv("SUPABASE_DB_URL", "").strip() or os.getenv("DATABASE_
 TAGS = ("#OyoYouthforContinuity", "#OyoYouthAppreciationWalk")
 PAGE_LIMIT = max(10, min(int(os.getenv("META_POST_LIMIT", "100")), 100))
 IG_LIMIT = max(10, min(int(os.getenv("META_IG_MEDIA_LIMIT", "50")), 50))
+HASHTAG_RE = re.compile(r"(?<![\w#])#([A-Za-z][A-Za-z0-9_]{1,49})")
 GRAPH = f"https://graph.facebook.com/{API_VERSION}/"
 
 def graph_get(path, params):
@@ -44,6 +45,48 @@ def graph_get(path, params):
 def count(post, key):
     return int((post.get(key) or {}).get("summary", {}).get("total_count", 0) or 0)
 
+def related_hashtag_counts(posts, platform):
+    """Count hashtags co-occurring with either official march hashtag; aggregate only."""
+    counts = {}
+    seen_ids = set()
+    official = {tag.casefold() for tag in TAGS}
+    for post in posts:
+        post_id = str(post.get("id") or "")
+        if post_id and post_id in seen_ids:
+            continue
+        if post_id:
+            seen_ids.add(post_id)
+        caption = str(post.get("message") or post.get("caption") or "")
+        lowered = caption.casefold()
+        if not any(tag.casefold() in lowered for tag in TAGS):
+            continue
+        for match in HASHTAG_RE.findall(caption):
+            tag = "#" + match
+            if tag.casefold() in official:
+                continue
+            bucket = counts.setdefault(tag, {"matched_posts": 0, "facebook_posts": 0,
+                "instagram_posts": 0, "last_seen": None})
+            bucket["matched_posts"] += 1
+            bucket["facebook_posts" if platform == "facebook" else "instagram_posts"] += 1
+            created = post.get("created_time") or post.get("timestamp")
+            if created and (bucket["last_seen"] is None or str(created) > str(bucket["last_seen"])):
+                bucket["last_seen"] = created
+    return counts
+
+
+def merge_related_hashtags(*sources):
+    merged = {}
+    for source in sources:
+        for tag, values in source.items():
+            bucket = merged.setdefault(tag, {"matched_posts": 0, "facebook_posts": 0,
+                "instagram_posts": 0, "last_seen": None})
+            for key in ("matched_posts", "facebook_posts", "instagram_posts"):
+                bucket[key] += int(values.get(key) or 0)
+            if values.get("last_seen") and (bucket["last_seen"] is None or str(values["last_seen"]) > str(bucket["last_seen"])):
+                bucket["last_seen"] = values["last_seen"]
+    return dict(sorted(merged.items(), key=lambda item: (-item[1]["matched_posts"], item[0].casefold()))[:40])
+
+
 def facebook_snapshot():
     fields = "id,message,created_time,permalink_url,shares,reactions.limit(0).summary(true),comments.limit(0).summary(true)"
     posts = graph_get(f"{PAGE_ID}/posts", {"fields": fields, "limit": PAGE_LIMIT}).get("data", [])
@@ -68,7 +111,7 @@ def facebook_snapshot():
                 "permalink_url": post.get("permalink_url"), "reactions": reactions,
                 "comments": comments, "shares": shares})
     return {"status": "connected", "page_posts_scanned": len(posts), "hashtags": result,
-            "data_as_of": newest}
+            "related_hashtags": related_hashtag_counts(posts, "facebook"), "data_as_of": newest}
 
 def instagram_snapshot():
     if not IG_USER_ID:
@@ -76,6 +119,8 @@ def instagram_snapshot():
                 "hashtags": {tag: {"matched_posts": 0, "likes": 0, "comments": 0, "posts": []} for tag in TAGS}}
     result = {tag: {"matched_posts": 0, "likes": 0, "comments": 0, "posts": []} for tag in TAGS}
     newest = None
+    related_media = []
+    seen_related_ids = set()
     for tag in TAGS:
         hashtag = tag.lstrip("#")
         found = graph_get("ig_hashtag_search", {"user_id": IG_USER_ID, "q": hashtag}).get("data", [])
@@ -89,9 +134,13 @@ def instagram_snapshot():
             "limit": IG_LIMIT
         }).get("data", [])
         for item in media:
-            caption = (item.get("caption") or "").casefold()
+            caption_raw = item.get("caption") or ""
+            caption = caption_raw.casefold()
             if hashtag.casefold() not in caption:
                 continue
+            if str(item.get("id") or "") not in seen_related_ids:
+                related_media.append({"id": item.get("id"), "caption": caption_raw, "timestamp": item.get("timestamp")})
+                seen_related_ids.add(str(item.get("id") or ""))
             timestamp = item.get("timestamp")
             if timestamp and (newest is None or timestamp > newest):
                 newest = timestamp
@@ -104,7 +153,8 @@ def instagram_snapshot():
                 "permalink_url": item.get("permalink"), "likes": likes, "comments": comments,
                 "media_type": item.get("media_type")})
         result[tag]["status"] = "connected"
-    return {"status": "connected", "hashtags": result, "data_as_of": newest}
+    return {"status": "connected", "hashtags": result,
+            "related_hashtags": related_hashtag_counts(related_media, "instagram"), "data_as_of": newest}
 
 def calculate_delta(current, previous):
     """Compute new-post and engagement deltas using post IDs from adjacent snapshots."""
@@ -133,12 +183,14 @@ def main():
               "hashtags": {tag: {"matched_posts": 0, "likes": 0, "comments": 0, "posts": []} for tag in TAGS}}
     checked = datetime.now(timezone.utc).isoformat()
     snap = {
-        "schema_version": 2, "source": "meta_graph_api", "checked_at": checked,
+        "schema_version": 3, "source": "meta_graph_api", "checked_at": checked,
+        "related_hashtags": merge_related_hashtags(fb.get("related_hashtags", {}), ig.get("related_hashtags", {})),
         "data_as_of": fb.get("data_as_of"), "facebook": fb, "instagram": ig,
         "hashtags": fb["hashtags"],
         "notes": [
             "Facebook figures cover the connected Page's recent posts only, up to the configured scan limit; they do not count all public Facebook hashtag posts.",
             "Instagram figures cover recent public media returned by Meta hashtag search for the connected professional account; they do not count all Instagram posts.",
+            "Related hashtags are discovered only when they co-occur in captions containing either official march hashtag; they are suggestions, not official campaign tags.",
             "The five-minute schedule controls polling frequency. Meta may refresh underlying insights or expose hashtag results less frequently.",
             "Reach and impressions are not inferred from likes, comments, shares or post counts; they are shown only when an eligible Page Insights metric is authorised and returned."
         ]
@@ -154,6 +206,8 @@ def main():
             prior = json.loads(prior)
         prior_fb = prior.get("facebook", {}).get("hashtags", prior.get("hashtags", {}))
         prior_ig = prior.get("instagram", {}).get("hashtags", {})
+        prior_related = {str(tag).casefold() for tag in prior.get("related_hashtags", {})}
+        snap["related_hashtags_new"] = [tag for tag in snap["related_hashtags"] if tag.casefold() not in prior_related]
         snap["incremental"] = {
             "facebook": calculate_delta(fb["hashtags"], prior_fb),
             "instagram": calculate_delta(ig["hashtags"], prior_ig),
