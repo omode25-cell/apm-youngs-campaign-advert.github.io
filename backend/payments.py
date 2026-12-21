@@ -100,10 +100,12 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
         raise HTTPException(status_code=400, detail="The callback URL must match the configured project return URL.")
     try:
         with request.app.state.payment_db() as conn:
-            existing = conn.execute("""SELECT reference,provider,amount_minor,currency,status,checkout_url
+            existing = conn.execute("""SELECT reference,provider,amount_minor,currency,status,checkout_url,email,purpose
                 FROM payment_transactions WHERE idempotency_key=%s""", (idempotency_key,)).fetchone()
         if existing:
-            if existing[1] != payload.provider or int(existing[2]) != payload.amount_minor:
+            if (existing[1] != payload.provider or int(existing[2]) != payload.amount_minor
+                    or existing[6] != str(payload.email).lower() or existing[7] != payload.purpose
+                    or (payload.reference and existing[0] != payload.reference)):
                 raise HTTPException(status_code=409, detail="This Idempotency-Key was already used for a different payment.")
             return {"provider": existing[1], "reference": existing[0], "amount_minor": existing[2],
                     "currency": existing[3], "status": existing[4], "checkout_url": existing[5],
@@ -113,7 +115,7 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Payment database is not available.") from exc
     reference = payload.reference or ("IAC-" + uuid.uuid4().hex.upper())
-    amount = payload.amount_minor / 100
+    amount = Decimal(payload.amount_minor) / Decimal(100)
     try:
         if payload.provider == "paystack":
             secret = os.environ["PAYSTACK_SECRET_KEY"]
