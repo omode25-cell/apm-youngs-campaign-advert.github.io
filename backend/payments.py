@@ -105,7 +105,15 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
             data = response.json()
             if response.status_code >= 300 or not data.get("status"):
                 raise HTTPException(status_code=502, detail="Paystack could not initialise this payment.")
-            return {"provider": "paystack", "reference": reference, "checkout_url": data["data"]["authorization_url"],
+            checkout_url = data["data"]["authorization_url"]
+            with request.app.state.payment_db() as conn:
+                conn.execute("""INSERT INTO payment_transactions
+                    (reference,provider,email,amount_minor,currency,purpose,status,checkout_url,idempotency_key)
+                    VALUES (%s,%s,%s,%s,%s,%s,'pending',%s,%s)
+                    ON CONFLICT (idempotency_key) DO NOTHING""",
+                    (reference, payload.provider, str(payload.email).lower(), payload.amount_minor,
+                     CURRENCY, payload.purpose, checkout_url, idempotency_key))
+            return {"provider": "paystack", "reference": reference, "checkout_url": checkout_url,
                     "access_code": data["data"].get("access_code"), "status": "pending", "currency": CURRENCY,
                     "amount_minor": payload.amount_minor}
         secret = os.environ["FLUTTERWAVE_SECRET_KEY"]
@@ -119,7 +127,15 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
         data = response.json()
         if response.status_code >= 300 or data.get("status") != "success":
             raise HTTPException(status_code=502, detail="Flutterwave could not initialise this payment.")
-        return {"provider": "flutterwave", "reference": reference, "checkout_url": data["data"]["link"],
+        checkout_url = data["data"]["link"]
+        with request.app.state.payment_db() as conn:
+            conn.execute("""INSERT INTO payment_transactions
+                (reference,provider,email,amount_minor,currency,purpose,status,checkout_url,idempotency_key)
+                VALUES (%s,%s,%s,%s,%s,%s,'pending',%s,%s)
+                ON CONFLICT (idempotency_key) DO NOTHING""",
+                (reference, payload.provider, str(payload.email).lower(), payload.amount_minor,
+                 CURRENCY, payload.purpose, checkout_url, idempotency_key))
+        return {"provider": "flutterwave", "reference": reference, "checkout_url": checkout_url,
                 "status": "pending", "currency": CURRENCY, "amount_minor": payload.amount_minor}
     except HTTPException:
         raise
@@ -146,9 +162,75 @@ async def payment_webhook(provider: str, request: Request,
         event = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=400, detail="Invalid webhook payload.") from exc
-    # Webhook authenticity alone does not credit an account. Verify the transaction
-    # directly with the provider and reconcile amount/currency/reference in the ledger.
-    reference = (event.get("data") or {}).get("reference") or (event.get("data") or {}).get("tx_ref")
-    return {"received": True, "provider": provider, "reference": reference,
-            "verification_required": True,
-            "message": "Webhook signature accepted. Confirm the transaction through the provider verification API before crediting any balance."}
+    data = event.get("data") or {}
+    reference = data.get("reference") or data.get("tx_ref")
+    if provider == "paystack" and event.get("event") != "charge.success":
+        return {"received": True, "ignored": True}
+    if provider == "flutterwave" and event.get("event") not in {"charge.completed", "transfer.completed"}:
+        return {"received": True, "ignored": True}
+    if not reference:
+        raise HTTPException(status_code=400, detail="Webhook is missing a payment reference.")
+    try:
+        with request.app.state.payment_db() as conn:
+            row = conn.execute("""SELECT amount_minor,currency,status FROM payment_transactions
+                WHERE reference=%s AND provider=%s""", (reference, provider)).fetchone()
+        if not row:
+            return {"received": True, "matched": False}
+        if row[2] == "succeeded":
+            return {"received": True, "duplicate": True, "reference": reference}
+        if provider == "paystack":
+            secret = os.environ["PAYSTACK_SECRET_KEY"]
+            verified_response = requests.get("https://api.paystack.co/transaction/verify/" + reference,
+                headers={"Authorization": "Bearer " + secret}, timeout=TIMEOUT)
+            verified = verified_response.json()
+            vdata = verified.get("data") or {}
+            valid = (verified_response.ok and verified.get("status") and vdata.get("status") == "success"
+                     and int(vdata.get("amount", -1)) == int(row[0]) and vdata.get("currency") == row[1]
+                     and vdata.get("reference") == reference)
+        else:
+            transaction_id = data.get("id")
+            if not transaction_id:
+                raise HTTPException(status_code=400, detail="Flutterwave webhook is missing transaction ID.")
+            secret = os.environ["FLUTTERWAVE_SECRET_KEY"]
+            verified_response = requests.get("https://api.flutterwave.com/v3/transactions/" + str(transaction_id) + "/verify",
+                headers={"Authorization": "Bearer " + secret}, timeout=TIMEOUT)
+            verified = verified_response.json()
+            vdata = verified.get("data") or {}
+            valid = (verified_response.ok and verified.get("status") == "success" and vdata.get("status") == "successful"
+                     and int(round(float(vdata.get("amount", 0)) * 100)) == int(row[0])
+                     and vdata.get("currency") == row[1] and vdata.get("tx_ref") == reference)
+        if not valid:
+            return {"received": True, "verified": False, "reference": reference}
+        with request.app.state.payment_db() as conn:
+            conn.execute("""UPDATE payment_transactions SET status='succeeded',
+                provider_transaction_id=%s,verified_at=NOW(),updated_at=NOW()
+                WHERE reference=%s AND status='pending'""",
+                (str(vdata.get("id") or ""), reference))
+            conn.execute("""INSERT INTO payment_ledger_entries
+                (reference,account_code,entry_type,amount_minor,currency)
+                VALUES (%s,'provider_clearing','debit',%s,%s),
+                       (%s,'unallocated_funds','credit',%s,%s)
+                ON CONFLICT DO NOTHING""",
+                (reference, int(row[0]), row[1], reference, int(row[0]), row[1]))
+        return {"received": True, "verified": True, "reference": reference, "status": "succeeded"}
+    except HTTPException:
+        raise
+    except (requests.RequestException, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(status_code=503, detail="Payment verification is temporarily unavailable.") from exc
+
+@router.get("/intents/{reference}")
+def get_payment_intent(reference: str, request: Request):
+    try:
+        with request.app.state.payment_db() as conn:
+            row = conn.execute("""SELECT provider,amount_minor,currency,purpose,status,created_at,verified_at
+                FROM payment_transactions WHERE reference=%s""", (reference,)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Payment reference was not found.")
+        return {"reference": reference, "provider": row[0], "amount_minor": row[1],
+                "currency": row[2], "purpose": row[3], "status": row[4],
+                "created_at": row[5].isoformat() if row[5] else None,
+                "verified_at": row[6].isoformat() if row[6] else None}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Payment status is temporarily unavailable.") from exc
