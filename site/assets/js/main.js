@@ -479,7 +479,7 @@
         title.textContent = profile ? profile.name + " — " + profile.role : seat;
         detail.hidden = false;
         if (profile) {
-          copy.textContent = profile.bio;
+          copy.textContent = "Selected current office-holder: " + profile.name + ". Biography, party, public record and executive partner are shown below.";
           scope.textContent = "CURRENT OFFICE-HOLDER · " + profile.role;
         } else {
           setImage(0);
