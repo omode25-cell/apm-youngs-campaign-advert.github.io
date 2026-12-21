@@ -1,63 +1,37 @@
 # Deployment runbook
 
-## 1. GitHub Pages
+## Current deployment targets
+- Public website: GitHub Pages at https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/
+- API: Google Cloud Run (one-click workflow).
+- Database/authentication: Supabase PostgreSQL + Supabase Auth.
+- File storage: Supabase Storage.
+- Secrets: Google Secret Manager.
 
-The repository's Pages workflow deploys the `site/` directory. Confirm the repository Pages setting uses GitHub Actions and check the Actions tab for a successful deploy.
+## One-click Google Cloud deployment
+Follow [ONE_CLICK_GOOGLE_CLOUD_DEPLOYMENT.md](ONE_CLICK_GOOGLE_CLOUD_DEPLOYMENT.md). Complete the one-time Workload Identity Federation, service-account and Secret Manager configuration. Then open the Cloud Deployment Centre at `/cloud-deploy/` and launch the protected GitHub Actions workflow.
 
-Website URL:
-`https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/`
+The workflow builds and deploys `backend/` to Cloud Run and checks `/api/v1/health/live`. Confirm `/api/v1/health/ready` and `/api/v1/status` after deployment. It does not create Supabase resources or execute database migrations.
 
-## 2. Provision the database
-
-Create a managed PostgreSQL database in Render. Copy its private/internal connection URL for use by the API service. Do not put it in GitHub, notebooks, frontend JavaScript or this document.
-
-## 3. Deploy the Render Blueprint
-
-Use the repository's `render.yaml` Blueprint. It defines:
-- `oyo-youth-appreciation-api` — Python/FastAPI web service, rooted at `backend/`.
-- `ibadan-anthem-youth-hub` — static website published from `site/`.
-
-When Render prompts for environment variables, set:
-- `DATABASE_URL` — the managed PostgreSQL connection URL.
-- `ADMIN_TOKEN` — a long, random secret generated for the API's bootstrap admin endpoints.
-- `APP_ALLOWED_ORIGINS` — the exact public website origin(s), comma-separated.
-
-Do not use the sample values in `backend/.env.example` as real credentials.
-
-## 4. Connect the frontend
-
-After the API is deployed and its health endpoint responds successfully, edit `site/assets/js/config.js`:
-
+## Connect the frontend
+After the API is deployed and verified, configure `site/assets/js/config.js` with the public Cloud Run API URL:
 ```js
 window.APP_CONFIG = Object.freeze({
-  apiBaseUrl: "https://YOUR-API-SERVICE.onrender.com"
+  apiBaseUrl: "https://YOUR-CLOUD-RUN-SERVICE-URL"
 });
 ```
+This is a public endpoint, not a secret. Never place database URLs, admin tokens, service-role keys or Meta access tokens in frontend code.
 
-Commit and push this public URL configuration. It is not a secret. Never place the database URL or admin token in this file.
+## Supabase
+1. Configure Supabase project URL, publishable/anon key and SSL-enabled PostgreSQL connection string in Google Secret Manager.
+2. Apply reviewed SQL migrations from `supabase/migrations/` to the correct Supabase project.
+3. Configure Auth redirect URLs and Storage bucket policies.
+4. Test registration, feedback, authentication, role assignment and field updates against a staging project before production use.
 
-## 5. Verify the integration
-
-1. Open `https://YOUR-API-SERVICE.onrender.com/api/v1/status`.
-2. Confirm the response reports `status: ok` and `database_configured: true`.
-3. Submit a test participant entry with explicit consent.
-4. Submit a test feedback entry with explicit consent.
-5. Verify the records were saved in PostgreSQL.
-6. Verify the protected organiser endpoints reject requests without the bearer token.
-7. Delete test data before opening public registration.
-
-## 6. Before public launch
-
-The current admin endpoints use one shared bearer token and are only a bootstrap mechanism. They are not a substitute for named admin accounts, multi-factor authentication, role-based permissions, secure sessions and audit trails. Add those controls before exposing organiser tools to a team.
-
-Also complete:
-- privacy notice and data retention/deletion process;
-- rate limiting, spam controls and abuse monitoring;
-- database backups and restore test;
-- migrations and deployment rollback plan;
-- accessibility, mobile and cross-browser testing;
-- fluent local-language review;
-- authorised music, images, logos and event permissions;
-- live end-to-end test and incident contact.
-
-The API has a small automated test suite. Those tests use a fake database connection; they validate endpoint behaviour, not a live Render/PostgreSQL deployment.
+## Security and operations gates
+- Use Workload Identity Federation; do not store long-lived service-account JSON keys.
+- Give the Cloud Run runtime identity access only to the required Secret Manager secrets.
+- Replace the bootstrap admin token with named admin accounts, MFA, RBAC and audit trails before broad staff use.
+- Configure rate limiting, spam controls, backups, restore testing, data retention/deletion and monitoring.
+- Configure Meta and payment integrations separately, with their own approvals and server-side secrets.
+- Cloud Run revision rollback does not reverse database schema changes. Keep migrations backward-compatible and restore from tested backups when needed.
+- Do not claim 20,000-user capacity until staging load, endurance, browser and database tests pass.
