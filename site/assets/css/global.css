@@ -1669,3 +1669,73 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
     line-height:1.7;
   }
 }
+
+
+/* Election seat directory: make the accordion action unmistakable on every screen. */
+.election-level-item>summary{gap:16px}
+.election-level-toggle{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  flex:none;
+  min-height:44px;
+  padding:0 15px;
+  border:1px solid rgba(8,127,88,.2);
+  border-radius:999px;
+  background:#edf3e8;
+  color:var(--deep);
+  font-size:10px;
+  font-weight:950;
+  letter-spacing:.075em;
+  line-height:1;
+  text-transform:uppercase;
+  white-space:nowrap;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.election-level-toggle i{
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:var(--deep);
+  color:var(--lime);
+  font-size:15px;
+  font-style:normal;
+  line-height:1;
+}
+.election-level-item>summary:hover .election-level-toggle{
+  border-color:var(--green);
+  background:#e3ecd9;
+  transform:translateY(-1px);
+}
+.election-level-item[open] .election-level-toggle{
+  border-color:var(--deep);
+  background:var(--deep);
+  color:#fff;
+}
+.election-level-item[open] .election-level-toggle i{
+  background:var(--lime);
+  color:var(--deep);
+  transform:rotate(45deg);
+}
+.election-level-item>summary:focus-visible{
+  outline:3px solid var(--green);
+  outline-offset:3px;
+  border-radius:14px;
+}
+@media(max-width:720px){
+  .election-level-item>summary{flex-wrap:wrap;gap:10px 12px}
+  .election-level-toggle{
+    margin-left:48px;
+    min-height:40px;
+    padding:0 12px;
+    gap:8px;
+    font-size:10px;
+  }
+}
+@media(max-width:460px){
+  .election-level-item>summary{padding:15px 13px}
+  .election-level-toggle{margin-left:47px}
+}
