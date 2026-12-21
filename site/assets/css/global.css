@@ -2128,3 +2128,6 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 .footer-language-control select{min-width:210px;min-height:42px;padding:9px 38px 9px 12px;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:#fff;color:#183d2d;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
 .footer-language-control select:focus-visible{outline:3px solid #d8f17e;outline-offset:3px}
 @media(max-width:680px){.footer-language-control{width:100%}.footer-language-control select{width:100%;max-width:320px}}
+
+/* Keep election photo thumbnails out of the landing-page presentation while preserving carousel logic in the explorer. */
+.election-gallery-thumbnails{display:none!important}
