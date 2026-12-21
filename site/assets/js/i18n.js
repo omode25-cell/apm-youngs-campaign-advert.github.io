@@ -68,6 +68,17 @@
     status.textContent="Opening Ibadan Lawa on Amazon Music · Wale Waves";
     setAudioMinimized(true);
   });
+  const campaignMusic=document.querySelector("#campaign-music .campaign-music-copy");
+  if(campaignMusic && !campaignMusic.querySelector("#ibadan-lawa-track-link")){
+    const trackCard=document.createElement("div");
+    trackCard.className="ibadan-lawa-track-card";
+    trackCard.innerHTML='<p class="eyebrow">FEATURED TRACK · OFFICIAL LISTENING LINK</p><h3>Ibadan Lawa</h3><p>Wale Waves · feat. Tolu Maintain &amp; Oloye · 4:18</p><a class="button button-dark" id="ibadan-lawa-track-link" href="'+COMMUNITY_AUDIO_TRACK_URL+'" target="_blank" rel="noopener noreferrer">▶ Listen to Ibadan Lawa on Amazon Music ↗</a><p class="music-rights-note">Opens the official Amazon Music track. Full playback availability depends on Amazon Music access in your region and account.</p>';
+    campaignMusic.appendChild(trackCard);
+    trackCard.querySelector("a").addEventListener("click",()=>{
+      status.textContent="Opening the official Ibadan Lawa track on Amazon Music.";
+      setAudioMinimized(true);
+    });
+  }
   const main=document.querySelector("main");
   if(main) main.insertBefore(audio,main.firstChild);
 
