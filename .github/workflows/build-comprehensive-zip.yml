@@ -2,6 +2,8 @@ name: Build cloud-ready production ZIP
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +26,7 @@ jobs:
                   self.items = []
               def handle_starttag(self, tag, attrs):
                   for key, value in attrs:
-                      if key in ("href", "src") and value:
+                      if key in ("href", "src", "poster") and value:
                           self.items.append(value)
           missing = []
           for page in root.rglob("*.html"):
@@ -42,7 +44,7 @@ jobs:
                   if not target.resolve().is_file():
                       missing.append(f"{page.relative_to(root)} -> {value}")
           if missing:
-              raise SystemExit("\n".join(missing))
+              raise SystemExit("\\n".join(missing))
           print("All local website references resolve.")
           PY
       - name: Set up backend Python version
@@ -52,7 +54,7 @@ jobs:
       - name: Validate JavaScript and backend
         run: |
           for file in site/assets/js/*.js; do node --check "$file"; done
-          python -m compileall -q backend
+          python -m compileall -q backend scripts
           python -m pip install -r backend/requirements.txt
           cd backend && pytest -q
       - name: Assemble cloud-ready source package
@@ -88,8 +90,8 @@ jobs:
           Do not claim production readiness or capacity until the documented
           security, backup, restore, privacy and load-test gates pass.
           EOF
-          cd dist
-          zip -qr ibadan-anthem-cloud-production.zip ibadan-anthem-cloud-production
+          python scripts/package_cloud_release.py build --source dist/ibadan-anthem-cloud-production --output dist/ibadan-anthem-cloud-production.zip
+          python scripts/package_cloud_release.py verify --archive dist/ibadan-anthem-cloud-production.zip
       - name: Upload cloud-ready production ZIP
         uses: actions/upload-artifact@v4
         with:
