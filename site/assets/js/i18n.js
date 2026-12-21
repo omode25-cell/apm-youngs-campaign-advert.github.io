@@ -36,6 +36,10 @@
     if(h) h.textContent = code === "en" ? "Oyo Youth Say Thank You." : t.tagline;
     setText("#community-audio-title",t.audioTitle);
     setText("#community-audio-note",t.audioNote);
+    const headerSelect=document.querySelector("#site-language");
+    const footerSelect=document.querySelector("#footer-site-language");
+    if(headerSelect) headerSelect.value=code;
+    if(footerSelect) footerSelect.value=code;
     try { localStorage.setItem("ibadan-anthem-language",code); } catch {}
   };
   const header=document.querySelector(".header-inner");
@@ -86,5 +90,7 @@
   let saved="en"; try { saved=localStorage.getItem("ibadan-anthem-language")||"en"; } catch {}
   select.value=translations[saved]?saved:"en";
   select.addEventListener("change",()=>apply(select.value));
+  const footerSelect=document.querySelector("#footer-site-language");
+  if(footerSelect) footerSelect.addEventListener("change",()=>apply(footerSelect.value));
   apply(select.value);
 })();
