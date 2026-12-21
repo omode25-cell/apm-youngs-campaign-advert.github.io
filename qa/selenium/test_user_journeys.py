@@ -165,9 +165,12 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     assert driver.find_element(By.CSS_SELECTOR, ".election-officeholder-profile").is_displayed()
     assert driver.find_element(By.CSS_SELECTOR, ".election-upcoming-candidates").is_displayed()
     cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
-    assert len(cards) >= 10
+    assert len(cards) == 1
     makinde = [card for card in cards if "Oluseyi Abiodun Makinde" in card.text]
     assert makinde and "APM" in makinde[0].text
+    assert all("APM" in card.text for card in cards)
+    gallery_frame = driver.find_element(By.CSS_SELECTOR, ".election-gallery-frame")
+    assert gallery_frame.size["width"] <= 340
     assert "APC" in driver.find_element(By.CSS_SELECTOR, ".election-officeholder-party").text
     count = driver.find_element(By.CSS_SELECTOR, ".election-gallery-count")
     assert count.text == "01 / 03"
@@ -181,8 +184,10 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
         EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-officeholder-party"), "All Progressives Congress")
     )
     vice_presidential_cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
-    assert any("Kashim Shettima" in card.text and "Vice-presidential candidate" in card.text
+    assert len(vice_presidential_cards) == 1
+    assert any("Musa Lawal Daura" in card.text and "APM" in card.text
                for card in vice_presidential_cards)
+    assert all("APM" in card.text for card in vice_presidential_cards)
 
 
 def test_community_dashboard_script_and_filters(driver):
@@ -210,10 +215,9 @@ def test_oyo_deputy_governor_selector_shows_deputy_candidates(driver):
         EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-officeholder-party"), "People’s Democratic Party")
     )
     cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
-    assert len(cards) >= 15
-    assert any("ADEDEJI ADESOJI MICHAEL" in card.text or "Adesoji Michael" in card.text
-               for card in cards)
-    assert all("Deputy-governorship candidate" in card.text for card in cards)
+    assert len(cards) == 1
+    assert any("SALAWU MUFTAU OPEN" in card.text for card in cards)
+    assert all("APM" in card.text and "Deputy-governorship candidate" in card.text for card in cards)
 
 
 def test_legislative_local_and_ward_registers_are_selectable(driver):
@@ -226,11 +230,12 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     assert len(senate_select.options) == 4
     senate_select.select_by_value("0")
     WebDriverWait(driver, 5).until(
-        lambda d: len(d.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")) == 11
+        lambda d: len(d.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")) == 1
     )
     senate_cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
     assert any("Oguntoyinbo Olufemi Ajadi" in card.text and "APM" in card.text
                for card in senate_cards)
+    assert all("APM" in card.text for card in senate_cards)
     senate_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-senate .election-register-source")
     assert "final-list-oyo-senatorial-districts.pdf" in senate_link.get_attribute("href")
     assert not driver.find_element(By.CSS_SELECTOR, "#election-detail-senate .election-subject-gallery").is_displayed()
@@ -240,16 +245,21 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     reps_select = Select(driver.find_element(By.ID, "election-seat-select-reps"))
     assert len(reps_select.options) == 15
     reps_select.select_by_value("0")
+    reps_cards = driver.find_elements(By.CSS_SELECTOR, "#election-detail-reps .election-upcoming-card")
+    assert len(reps_cards) == 1 and "APM" in reps_cards[0].text
     reps_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-reps .election-register-source")
     assert "final-list-oyo-house-of-representatives.pdf" in reps_link.get_attribute("href")
 
     assembly = driver.find_element(By.CSS_SELECTOR, '[data-election-level="assembly"]')
     human_click(driver, assembly.find_element(By.TAG_NAME, "summary"))
     assembly_select = Select(driver.find_element(By.ID, "election-seat-select-assembly"))
-    assert len(assembly_select.options) == 2
+    assert len(assembly_select.options) == 33
     assembly_select.select_by_value("0")
+    assembly_cards = driver.find_elements(By.CSS_SELECTOR, "#election-detail-assembly .election-upcoming-card")
+    assert len(assembly_cards) == 1 and "OYEWO OLUWASEUN" in assembly_cards[0].text
+    assert "APM" in assembly_cards[0].text
     assembly_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-assembly .election-register-source")
-    assert "2027%20FINAL%20LIST" in assembly_link.get_attribute("href")
+    assert "a752f3ef-224f-4d5b-8ffb-fbfe23436e4a-final-list-oyo-state-house-of-assembly.pdf" in assembly_link.get_attribute("href")
 
     local = driver.find_element(By.CSS_SELECTOR, '[data-election-level="local"]')
     human_click(driver, local.find_element(By.TAG_NAME, "summary"))
