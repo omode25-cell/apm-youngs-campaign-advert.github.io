@@ -356,6 +356,14 @@
     ];
   });
 
+  electionDirectory.senate.upcomingCandidates = [
+    ["Jimoh Shakirulahi Orankan","A","Oyo Central"],["Kamil Akinlabi Mudashiru","ADC","Oyo Central"],["Hammed Abimbola","ADP","Oyo Central"],["Akintunde Yunus Abiodun","APC","Oyo Central"],["Oguntoyinbo Olufemi Ajadi","APM","Oyo Central"],["Adeyeye Abiodun","LP","Oyo Central"],["Salawu Akeem","NDC","Oyo Central"],["Adedji-Ogunsanya Funmilayo Ayonade","NDP","Oyo Central"],["Olunloyo Ayobami Akinyode","PDP","Oyo Central"],["Akinpade Temitope Folashade","PRP","Oyo Central"],["Olatunji Alade Ismaila","SDP","Oyo Central"],
+    ["Muslim Yisa Yusuff","A","Oyo North"],["Agoro Lanre Adehirah","ADC","Oyo North"],["Ige Salawudeen Adeyemi","ADP","Oyo North"],["Ogunesan Hannah Olawumi","APC","Oyo North"],["Peller Shina Abiola","APM","Oyo North"],["Owoyemi Obafemi Emmanuel","LP","Oyo North"],["Ojekunle Abigail Olanike","NDC","Oyo North"],["Adeoye Beulah Olufemi Ayodeji","PDP","Oyo North"],["Taiwo Ajiboye","PRP","Oyo North"],["Adeboye Braheem Saheed","SDP","Oyo North"],["Obisesan David Oluwafemi","YPP","Oyo North"],["Ojo James","ZLP","Oyo North"],
+    ["Owolabi Oludare Amos","A","Oyo South"],["Kolawole Dayo","AA","Oyo South"],["Lukman Adeola Adetunji","ADC","Oyo South"],["Oloyede Esther","ADP","Oyo South"],["Oseni Abasi Aderemi","APC","Oyo South"],["Adedeji Stanley Olajide","APM","Oyo South"],["Oni Ayobami Opeyemi","LP","Oyo South"],["Adoyi Paul Oche","NDC","Oyo South"],["Oluwafemi Akinola Solomon","NNPP","Oyo South"],["Omotosho Taohfeed Adekunle","NRM","Oyo South"],["Sarumi-Aliyu Caroline Bolanle","PDP","Oyo South"],["Abdulateef Gbolagade","PRP","Oyo South"],["Baale Ayoade Raimi","SDP","Oyo South"],["Akinola Olanrewaju","YPP","Oyo South"],["Oladimeji Theophilus Oluwasegun","ZLP","Oyo South"]
+  ].map(([name,party,district]) => ({
+    name, party, role:"2027 senatorial candidate · " + district,
+    seats:[district + " Senatorial District"]
+  }));
   // Official INEC provenance is retained in the data layer; source links are
   // intentionally not rendered in the public subject cards.
   electionDirectory.presidential.candidateSource = "https://inecnigeria.org/elections/2027-general-elections-update";
