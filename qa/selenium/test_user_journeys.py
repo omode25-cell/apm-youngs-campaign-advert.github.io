@@ -267,7 +267,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     assert len(wards_select.options) == 34
     wards_select.select_by_value("0")
     assert "351 Registration Areas" in driver.find_element(
-        By.CSS_SELECTOR, ".election-candidate-note"
+        By.CSS_SELECTOR, "#election-detail-wards .election-candidate-note"
     ).text
     ward_links = driver.find_elements(By.CSS_SELECTOR, "#election-detail-wards .election-register-source")
     assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
