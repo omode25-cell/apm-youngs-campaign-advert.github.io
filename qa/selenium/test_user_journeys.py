@@ -167,6 +167,9 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     count = driver.find_element(By.CSS_SELECTOR, ".election-gallery-count")
     assert count.text == "01 / 03"
     human_click(driver, driver.find_element(By.CSS_SELECTOR, ".election-gallery-next"))
+    WebDriverWait(driver, 3).until(
+        EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-gallery-count"), "02 / 03")
+    )
     assert count.text == "02 / 03"
     selector.select_by_value("1")
     WebDriverWait(driver, 5).until(
