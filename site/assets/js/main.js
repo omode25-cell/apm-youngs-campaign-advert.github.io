@@ -742,20 +742,35 @@
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.addEventListener("click", () => {
             const stableScrollTop = window.scrollY;
+            const rootStyle = document.documentElement.style;
+            const bodyStyle = document.body.style;
+            const previousScrollBehavior = rootStyle.scrollBehavior;
+            const previousRootAnchor = rootStyle.overflowAnchor;
+            const previousBodyAnchor = bodyStyle.overflowAnchor;
+
+            // Lock browser scroll anchoring before changing the card height.
+            // Force layout before restoring the scroll position so the browser
+            // cannot apply a delayed anchor adjustment after this click handler.
+            rootStyle.scrollBehavior = "auto";
+            rootStyle.overflowAnchor = "none";
+            bodyStyle.overflowAnchor = "none";
             const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
-            // Expanding content can trigger browser scroll anchoring. Restore the
-            // exact reading position after layout so the candidate stays in view.
-            const rootStyle = document.documentElement.style;
-            const previousScrollBehavior = rootStyle.scrollBehavior;
-            rootStyle.scrollBehavior = "auto";
+            void candidateDetails.getBoundingClientRect().height;
             window.scrollTo(0, stableScrollTop);
-            requestAnimationFrame(() => requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+              void document.documentElement.offsetHeight;
               window.scrollTo(0, stableScrollTop);
-              rootStyle.scrollBehavior = previousScrollBehavior;
-            }));
+              requestAnimationFrame(() => {
+                window.scrollTo(0, stableScrollTop);
+                rootStyle.scrollBehavior = previousScrollBehavior;
+                rootStyle.overflowAnchor = previousRootAnchor;
+                bodyStyle.overflowAnchor = previousBodyAnchor;
+              });
+            });
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
