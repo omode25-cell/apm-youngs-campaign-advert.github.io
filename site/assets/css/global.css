@@ -2015,7 +2015,17 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   .election-candidate-facts { grid-template-columns: minmax(0,1fr); }
 }
 
-.section-share-card{display:flex;align-items:center;gap:14px;margin:30px 0 0;padding:12px;border:1px solid rgba(20,37,31,.12);border-radius:18px;background:rgba(255,255,255,.82);max-width:560px;box-shadow:0 10px 28px rgba(15,43,35,.06)}.section-share-card a{display:flex;align-items:center;gap:14px;min-width:0;flex:1}.section-share-card img{width:104px;height:76px;flex:0 0 104px;object-fit:cover;border-radius:12px;background:#e7ecdf}.section-share-copy{display:grid;gap:4px;min-width:0}.section-share-copy strong{font-size:13px;line-height:1.25;color:var(--deep)}.section-share-copy small{font-size:11px;line-height:1.35;color:var(--muted)}.section-share-action{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap}.section-share-card button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:9px 12px;font-size:10px;font-weight:850;cursor:pointer}@media(max-width:560px){.section-share-card{gap:8px;padding:9px}.section-share-card img{width:78px;height:68px;flex-basis:78px}.section-share-card a{gap:9px}.section-share-copy strong{font-size:12px}.section-share-copy small{font-size:10px}.section-share-card button{padding:8px;font-size:9px}}
+.section-preview-trigger{cursor:context-menu}
+.section-preview-trigger:focus-visible{outline:3px solid var(--orange);outline-offset:5px;border-radius:8px}
+.section-share-preview{position:fixed;z-index:120;display:grid;gap:10px;width:min(310px,calc(100vw - 24px));padding:13px;border:1px solid rgba(20,37,31,.16);border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(15,43,35,.24)}
+.section-share-preview-title{padding-right:28px;font-size:13px;line-height:1.3;color:var(--deep)}
+.section-share-preview>a{display:block;overflow:hidden;border-radius:10px}
+.section-share-preview img{display:block;width:100%;height:150px;object-fit:cover;background:#e7ecdf}
+.section-share-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-share-preview-actions a,.section-share-preview-actions button{border:0;border-radius:999px;padding:9px 12px;background:var(--deep);color:#fff;font-size:10px;font-weight:850;cursor:pointer}
+.section-share-preview-actions a{background:var(--lime);color:var(--deep)}
+.section-share-preview-close{position:absolute;top:7px;right:9px;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+@media(max-width:560px){.section-share-preview{width:min(290px,calc(100vw - 24px))}.section-share-preview img{height:125px}}
 
 /* Mobile opening refinement: centre the first-block content and keep the
    governor portrait's face inside the visible crop. */
