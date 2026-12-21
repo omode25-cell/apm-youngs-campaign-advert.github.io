@@ -1,5 +1,60 @@
 (() => {
   "use strict";
+
+  // Remember the landing-page reading position on this browser and offer a
+  // one-tap return to the beginning. Explicit in-page links take priority.
+  const landingPositionKey = "ibadanAnthemLandingScroll:" + window.location.pathname;
+  let restoreLandingPosition = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(landingPositionKey) || "null");
+    if (saved && Number.isFinite(saved.y) && saved.y > 80 && !window.location.hash) {
+      restoreLandingPosition = Math.max(0, saved.y);
+    }
+  } catch { /* Storage may be disabled; normal scrolling still works. */ }
+
+  const topButton = document.createElement("button");
+  topButton.type = "button";
+  topButton.className = "landing-scroll-top";
+  topButton.textContent = "↑ Back to top";
+  topButton.setAttribute("aria-label", "Return to the top of the landing page");
+  topButton.hidden = true;
+  document.body.append(topButton);
+
+  const updateTopButton = () => {
+    topButton.hidden = window.scrollY < 500;
+  };
+  let scrollSaveTimer = 0;
+  const saveLandingPosition = () => {
+    try {
+      localStorage.setItem(landingPositionKey, JSON.stringify({
+        y: Math.max(0, window.scrollY),
+        savedAt: Date.now()
+      }));
+    } catch { /* Private browsing or storage limits: do not interrupt the page. */ }
+  };
+  window.addEventListener("scroll", () => {
+    updateTopButton();
+    window.clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = window.setTimeout(saveLandingPosition, 180);
+  }, {passive:true});
+  window.addEventListener("pagehide", saveLandingPosition);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") saveLandingPosition();
+  });
+  topButton.addEventListener("click", () => {
+    window.scrollTo({top:0, behavior:"smooth"});
+    try { localStorage.removeItem(landingPositionKey); } catch { /* Optional storage. */ }
+  });
+
+  if (restoreLandingPosition !== null) {
+    window.addEventListener("load", () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.scrollTo({top:restoreLandingPosition, behavior:"instant"});
+        updateTopButton();
+      }));
+    }, {once:true});
+  }
+  updateTopButton();
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector("#primary-navigation");
   if (menuButton && navigation) {
