@@ -2016,3 +2016,48 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 }
 
 .section-share-card{display:flex;align-items:center;gap:14px;margin:30px 0 0;padding:12px;border:1px solid rgba(20,37,31,.12);border-radius:18px;background:rgba(255,255,255,.82);max-width:560px;box-shadow:0 10px 28px rgba(15,43,35,.06)}.section-share-card a{display:flex;align-items:center;gap:14px;min-width:0;flex:1}.section-share-card img{width:104px;height:76px;flex:0 0 104px;object-fit:cover;border-radius:12px;background:#e7ecdf}.section-share-copy{display:grid;gap:4px;min-width:0}.section-share-copy strong{font-size:13px;line-height:1.25;color:var(--deep)}.section-share-copy small{font-size:11px;line-height:1.35;color:var(--muted)}.section-share-action{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap}.section-share-card button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:9px 12px;font-size:10px;font-weight:850;cursor:pointer}@media(max-width:560px){.section-share-card{gap:8px;padding:9px}.section-share-card img{width:78px;height:68px;flex-basis:78px}.section-share-card a{gap:9px}.section-share-copy strong{font-size:12px}.section-share-copy small{font-size:10px}.section-share-card button{padding:8px;font-size:9px}}
+
+/* Mobile opening refinement: centre the first-block content and keep the
+   governor portrait's face inside the visible crop. */
+@media (max-width: 760px) {
+  .appreciation-opening {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    align-items: start !important;
+    text-align: center !important;
+    min-height: 0 !important;
+    padding: 34px 20px 30px !important;
+    overflow: hidden !important;
+  }
+  .appreciation-opening > .appreciation-copy {
+    width: 100% !important;
+    max-width: 620px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  .appreciation-opening .appreciation-actions {
+    justify-content: center !important;
+  }
+  .appreciation-opening .appreciation-lead,
+  .appreciation-opening .appreciation-disclaimer,
+  .appreciation-opening .appreciation-photo-credit {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  .appreciation-opening::before {
+    background-size: auto 108% !important;
+    background-position: 72% 18% !important;
+    transform: scaleX(-1) !important;
+    opacity: .98 !important;
+  }
+  .appreciation-opening::after {
+    background: linear-gradient(
+      180deg,
+      rgba(8,29,23,.96) 0%,
+      rgba(8,29,23,.84) 42%,
+      rgba(8,29,23,.42) 76%,
+      rgba(8,29,23,.20) 100%
+    ) !important;
+  }
+}
