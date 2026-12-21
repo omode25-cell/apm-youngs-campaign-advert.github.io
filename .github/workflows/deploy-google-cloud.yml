@@ -1,0 +1,117 @@
+name: Deploy Ibadan Anthem API to Google Cloud Run
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Google Cloud region
+        required: true
+        default: africa-south1
+        type: string
+      service:
+        description: Cloud Run service name
+        required: true
+        default: ibadan-anthem-api
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ibadan-anthem-cloud-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Validate deployment configuration
+        shell: bash
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          GCP_DEPLOY_SERVICE_ACCOUNT: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          GCP_RUNTIME_SERVICE_ACCOUNT: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          for name in GCP_PROJECT_ID GCP_WORKLOAD_IDENTITY_PROVIDER GCP_DEPLOY_SERVICE_ACCOUNT GCP_RUNTIME_SERVICE_ACCOUNT; do
+            if [[ -z "${!name}" ]]; then echo "Missing GitHub Actions variable: $name" >&2; exit 1; fi
+          done
+          test -f backend/Dockerfile
+          test -f backend/main.py
+          test -f backend/requirements.txt
+
+      - name: Authenticate to Google Cloud using Workload Identity Federation
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Verify required Secret Manager entries
+        shell: bash
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          for secret in SUPABASE_DB_URL SUPABASE_URL SUPABASE_ANON_KEY IBADAN_ANTHEM_ADMIN_TOKEN; do
+            gcloud secrets describe "$secret" --project "$PROJECT" >/dev/null
+            gcloud secrets versions list "$secret" --project "$PROJECT" --filter="state=ENABLED" --format="value(name)" | grep -q .
+          done
+
+      - name: Deploy API to Cloud Run
+        shell: bash
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          REGION: ${{ inputs.region }}
+          SERVICE: ${{ inputs.service }}
+          RUNTIME_SA: ${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
+          ALLOWED_ORIGINS: ${{ vars.APP_ALLOWED_ORIGINS }}
+          MIN_INSTANCES: ${{ vars.CLOUD_RUN_MIN_INSTANCES }}
+          MAX_INSTANCES: ${{ vars.CLOUD_RUN_MAX_INSTANCES }}
+        run: |
+          set -euo pipefail
+          : "${ALLOWED_ORIGINS:?Set APP_ALLOWED_ORIGINS in GitHub Actions variables}"
+          MIN_INSTANCES="${MIN_INSTANCES:-0}"
+          MAX_INSTANCES="${MAX_INSTANCES:-20}"
+          gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com secretmanager.googleapis.com --project "$PROJECT"
+          gcloud run deploy "$SERVICE" \
+            --source backend \
+            --project "$PROJECT" \
+            --region "$REGION" \
+            --platform managed \
+            --allow-unauthenticated \
+            --service-account "$RUNTIME_SA" \
+            --port 8080 \
+            --cpu 2 \
+            --memory 2Gi \
+            --concurrency 80 \
+            --min "$MIN_INSTANCES" \
+            --max "$MAX_INSTANCES" \
+            --set-secrets "SUPABASE_DB_URL=SUPABASE_DB_URL:latest,SUPABASE_URL=SUPABASE_URL:latest,SUPABASE_ANON_KEY=SUPABASE_ANON_KEY:latest,ADMIN_TOKEN=IBADAN_ANTHEM_ADMIN_TOKEN:latest" \
+            --set-env-vars "APP_ALLOWED_ORIGINS=$ALLOWED_ORIGINS,DB_POOL_MIN_SIZE=1,DB_POOL_MAX_SIZE=5,DB_POOL_TIMEOUT=5,DB_CONNECT_TIMEOUT=8"
+
+      - name: Verify deployed service health
+        shell: bash
+        env:
+          PROJECT: ${{ vars.GCP_PROJECT_ID }}
+          REGION: ${{ inputs.region }}
+          SERVICE: ${{ inputs.service }}
+        run: |
+          set -euo pipefail
+          URL="$(gcloud run services describe "$SERVICE" --project "$PROJECT" --region "$REGION" --format='value(status.url)')"
+          test -n "$URL"
+          curl --fail --silent --show-error --retry 8 --retry-delay 5 "$URL/api/v1/health/live"
+          echo
+          echo "API deployed: $URL"
+          echo "Readiness endpoint (requires Supabase and database): $URL/api/v1/health/ready"
+          echo "Live status endpoint: $URL/api/v1/status"
