@@ -2061,3 +2061,46 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
     ) !important;
   }
 }
+
+
+/* Election directory: richer photo browsing and clearer editorial typography. */
+.election-detail-intro{max-width:900px;margin:0 auto 22px}
+.election-detail-intro h3{font-size:clamp(27px,3.2vw,42px);line-height:1.08;letter-spacing:-.045em;margin:8px 0 12px;font-weight:900;color:var(--deep)}
+.election-detail-copy{max-width:760px;font-size:clamp(15px,1.35vw,18px);line-height:1.7;color:#42554a;margin:0 0 10px}
+.election-detail-scope{font-size:12px;line-height:1.55;font-weight:800;letter-spacing:.035em;color:#61766a;margin:0}
+.election-gallery-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.election-gallery-heading b{font-size:17px;line-height:1.25;color:var(--deep)}
+.election-gallery-heading span{font-size:12px;line-height:1.45;color:var(--muted)}
+.election-gallery-frame{overflow:hidden;background:#e9eee6;border:1px solid #dce4d9;box-shadow:0 12px 32px rgba(15,43,35,.10)}
+.election-gallery-frame img{display:block;transition:opacity .18s ease}
+.election-gallery-image-caption{font-size:12px;line-height:1.5;color:#596b60;margin:10px auto 0;text-align:center}
+.election-gallery-thumbnails{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto 4px;max-width:360px}
+.election-gallery-thumbnail{width:66px;height:54px;padding:3px;border:2px solid transparent;border-radius:9px;background:#e8eee5;cursor:pointer;overflow:hidden;transition:border-color .18s,transform .18s}
+.election-gallery-thumbnail[aria-pressed="true"]{border-color:#39704d;box-shadow:0 0 0 2px rgba(57,112,77,.15)}
+.election-gallery-thumbnail:hover{transform:translateY(-2px)}
+.election-gallery-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+.election-gallery-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:13px}
+.election-gallery-controls button{width:42px;height:42px;border:1px solid #cbd8ca;border-radius:50%;background:#fff;color:var(--deep);font-size:19px;cursor:pointer}
+.election-gallery-count{font-size:11px;font-weight:850;letter-spacing:.1em;color:#53695b;font-variant-numeric:tabular-nums}
+.election-officeholder-party{display:inline-flex;padding:8px 12px;border-radius:999px;background:#eaf1df;color:#28513a;font-size:11px;font-weight:900;letter-spacing:.04em}
+.election-profile-section{padding:20px 0;border-bottom:1px solid #e1e8df}
+.election-profile-section h4{font-size:clamp(17px,1.8vw,21px);line-height:1.25;margin:0 0 8px;color:var(--deep);font-weight:900}
+.election-profile-section p{max-width:850px;margin:0;color:#45574c;font-size:clamp(14px,1.2vw,16px);line-height:1.78;overflow-wrap:anywhere}
+.election-upcoming-heading h4{font-size:clamp(20px,2.3vw,27px);line-height:1.2;font-weight:950;letter-spacing:-.025em}
+.election-upcoming-heading p{max-width:780px;font-size:14px;line-height:1.65;color:#52665a}
+.election-upcoming-card{padding:20px;border:1px solid #dce5d9;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(15,43,35,.045)}
+.election-upcoming-card h5{font-size:clamp(18px,2vw,23px);line-height:1.25;letter-spacing:-.025em;margin:10px 0 6px;color:var(--deep)}
+.election-upcoming-card>p{font-size:14px;line-height:1.55;color:#52665a;margin:5px 0}
+.election-candidate-view{font-size:13px;font-weight:850;border-color:#b9c9b9;color:#214c37;background:#f5f8f1}
+.election-candidate-details h6{font-size:18px;line-height:1.3;color:var(--deep)}
+.election-candidate-facts dt{font-size:11px;font-weight:900;letter-spacing:.06em;color:#617267;opacity:1}
+.election-candidate-facts dd{font-size:14px;line-height:1.55;color:#233d2e}
+.election-candidate-source-note{font-size:12px;line-height:1.65;color:#617267;opacity:1}
+.election-register-source{display:inline-block;margin:5px 8px 4px 0;font-size:12px;font-weight:850;color:#17613f;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .election-gallery-thumbnail{width:58px;height:48px}
+ .election-gallery-heading{display:grid;gap:5px}
+ .election-profile-section{padding:16px 0}
+ .election-profile-section p{font-size:14px;line-height:1.7}
+ .election-upcoming-card{padding:16px}
+}
