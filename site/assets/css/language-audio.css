@@ -102,3 +102,13 @@
   .community-audio .audio-open-track{width:100%}
   .community-audio.is-minimized{max-width:calc(100vw - 24px)}
 }
+
+
+/* Featured track card inside the Campaign Music section. */
+.ibadan-lawa-track-card{display:grid;gap:9px;margin:22px 0 8px;padding:18px;border:1px solid rgba(22,79,61,.2);border-radius:18px;background:linear-gradient(135deg,#fffdf4,#f0f7e9);box-shadow:0 12px 28px rgba(15,43,35,.08)}
+.ibadan-lawa-track-card .eyebrow{margin:0;color:var(--green);font-size:10px;font-weight:900;letter-spacing:.12em}
+.ibadan-lawa-track-card h3{margin:0;color:var(--deep);font-size:clamp(20px,3vw,28px);line-height:1.15}
+.ibadan-lawa-track-card p{margin:0}
+.ibadan-lawa-track-card .button{justify-self:start;max-width:100%;text-align:center}
+.ibadan-lawa-track-card .music-rights-note{font-size:12px;line-height:1.5;color:var(--muted)}
+@media(max-width:600px){.ibadan-lawa-track-card{padding:14px}.ibadan-lawa-track-card .button{width:100%}}
