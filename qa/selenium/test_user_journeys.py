@@ -231,7 +231,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     senate_cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
     assert any("Oguntoyinbo Olufemi Ajadi" in card.text and "APM" in card.text
                for card in senate_cards)
-    senate_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    senate_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-senate .election-register-source")
     assert "final-list-oyo-senatorial-districts.pdf" in senate_link.get_attribute("href")
 
     reps = driver.find_element(By.CSS_SELECTOR, '[data-election-level="reps"]')
@@ -239,7 +239,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     reps_select = Select(driver.find_element(By.ID, "election-seat-select-reps"))
     assert len(reps_select.options) == 15
     reps_select.select_by_value("0")
-    reps_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    reps_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-reps .election-register-source")
     assert "final-list-oyo-house-of-representatives.pdf" in reps_link.get_attribute("href")
 
     assembly = driver.find_element(By.CSS_SELECTOR, '[data-election-level="assembly"]')
@@ -247,7 +247,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     assembly_select = Select(driver.find_element(By.ID, "election-seat-select-assembly"))
     assert len(assembly_select.options) == 2
     assembly_select.select_by_value("0")
-    assembly_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    assembly_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-assembly .election-register-source")
     assert "2027%20FINAL%20LIST" in assembly_link.get_attribute("href")
 
     local = driver.find_element(By.CSS_SELECTOR, '[data-election-level="local"]')
@@ -255,7 +255,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     local_select = Select(driver.find_element(By.ID, "election-seat-select-local"))
     assert len(local_select.options) == 34
     local_select.select_by_value("0")
-    local_links = driver.find_elements(By.CSS_SELECTOR, ".election-register-source")
+    local_links = driver.find_elements(By.CSS_SELECTOR, "#election-detail-local .election-register-source")
     assert any("oysiec.org" in link.get_attribute("href") for link in local_links)
     assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
                for link in local_links)
@@ -268,6 +268,6 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     assert "351 Registration Areas" in driver.find_element(
         By.CSS_SELECTOR, ".election-candidate-note"
     ).text
-    ward_links = driver.find_elements(By.CSS_SELECTOR, ".election-register-source")
+    ward_links = driver.find_elements(By.CSS_SELECTOR, "#election-detail-wards .election-register-source")
     assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
                for link in ward_links)
