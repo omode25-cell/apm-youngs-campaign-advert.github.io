@@ -8,6 +8,7 @@ import hmac
 import json
 import os
 import uuid
+from decimal import Decimal
 from typing import Optional
 
 import requests
@@ -72,7 +73,7 @@ def provider_readiness():
             "configured": bool(item["checkout"] and credential_present and extra_present),
             "adapter_status": "checkout_api_ready_credentials_required" if item["checkout"] else "provider_profile_only_adapter_pending",
             "merchant_activation_required": True,
-            "checkout_api_enabled": bool(item["checkout"] and credential_present),
+            "checkout_api_enabled": bool(item["checkout"] and credential_present and extra_present),
             "channels": item["channels"],
             "capabilities": item["capabilities"],
             "mode": os.getenv("PAYMENT_MODE", "test").lower(),
@@ -92,6 +93,11 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
         raise HTTPException(status_code=503, detail=f"{payload.provider.title()} is not configured for live checkout. Add its server-side credentials and webhook secret.")
     if not idempotency_key or len(idempotency_key) < 12 or len(idempotency_key) > 128:
         raise HTTPException(status_code=400, detail="A unique Idempotency-Key header (12–128 characters) is required.")
+    callback_url = os.getenv("PAYMENT_CALLBACK_URL", "").strip()
+    if not callback_url:
+        raise HTTPException(status_code=503, detail="The trusted payment return URL is not configured.")
+    if payload.callback_url and payload.callback_url.rstrip("/") != callback_url.rstrip("/"):
+        raise HTTPException(status_code=400, detail="The callback URL must match the configured project return URL.")
     try:
         with request.app.state.payment_db() as conn:
             existing = conn.execute("""SELECT reference,provider,amount_minor,currency,status,checkout_url
@@ -114,7 +120,7 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
             response = requests.post("https://api.paystack.co/transaction/initialize",
                 headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"},
                 json={"email": str(payload.email), "amount": payload.amount_minor, "currency": CURRENCY,
-                      "reference": reference, "callback_url": payload.callback_url,
+                      "reference": reference, "callback_url": callback_url,
                       "metadata": {"purpose": payload.purpose, "idempotency_key": idempotency_key}},
                 timeout=TIMEOUT)
             data = response.json()
@@ -135,7 +141,7 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
         response = requests.post("https://api.flutterwave.com/v3/payments",
             headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"},
             json={"tx_ref": reference, "amount": f"{amount:.2f}", "currency": CURRENCY,
-                  "redirect_url": payload.callback_url or os.getenv("PAYMENT_CALLBACK_URL", ""),
+                  "redirect_url": callback_url,
                   "customer": {"email": str(payload.email)},
                   "meta": {"purpose": payload.purpose, "idempotency_key": idempotency_key}},
             timeout=TIMEOUT)
@@ -193,6 +199,8 @@ async def payment_webhook(provider: str, request: Request,
             return {"received": True, "matched": False}
         if row[2] == "succeeded":
             return {"received": True, "duplicate": True, "reference": reference}
+        if row[2] != "pending":
+            return {"received": True, "ignored": True, "reference": reference, "status": row[2]}
         if provider == "paystack":
             secret = os.environ["PAYSTACK_SECRET_KEY"]
             verified_response = requests.get("https://api.paystack.co/transaction/verify/" + reference,
@@ -212,7 +220,7 @@ async def payment_webhook(provider: str, request: Request,
             verified = verified_response.json()
             vdata = verified.get("data") or {}
             valid = (verified_response.ok and verified.get("status") == "success" and vdata.get("status") == "successful"
-                     and int(round(float(vdata.get("amount", 0)) * 100)) == int(row[0])
+                     and int((Decimal(str(vdata.get("amount", "0"))) * 100).quantize(Decimal("1"))) == int(row[0])
                      and vdata.get("currency") == row[1] and vdata.get("tx_ref") == reference)
         if not valid:
             return {"received": True, "verified": False, "reference": reference}
