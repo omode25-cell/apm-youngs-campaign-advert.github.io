@@ -299,8 +299,18 @@
       menuHelp.textContent = "Choose an office or constituency below to view its information.";
       menuHeading.append(menuTitle, menuHelp);
 
-      const seats = document.createElement("div");
-      seats.className = "election-seat-grid";
+      const seatSelectorWrap = document.createElement("div");
+      seatSelectorWrap.className = "election-seat-selector-wrap";
+      const seatLabel = document.createElement("label");
+      seatLabel.textContent = "Select a seat";
+      const seatSelector = document.createElement("select");
+      seatSelector.className = "election-seat-selector";
+      seatSelector.setAttribute("aria-label", "Select a seat to view details");
+      const seatPrompt = document.createElement("option");
+      seatPrompt.value = "";
+      seatPrompt.textContent = "Choose a seat to view details";
+      seatPrompt.selected = true;
+      seatSelector.append(seatPrompt);
       const detail = document.createElement("section");
       detail.className = "election-seat-information";
       detail.hidden = true;
@@ -384,35 +394,27 @@
       detail.append(back, intro, candidate, gallery);
 
       item.seats.forEach((seat, index) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "election-seat-card";
-        card.setAttribute("aria-pressed", "false");
-        const num = document.createElement("span");
-        num.className = "election-seat-index";
-        num.textContent = String(index + 1).padStart(2, "0");
-        const name = document.createElement("b");
-        name.textContent = seat;
-        const status = document.createElement("small");
-        status.textContent = "View seat information";
-        const action = document.createElement("span");
-        action.className = "election-seat-open";
-        action.textContent = "View details ↗";
-        card.append(num, name, status, action);
-        card.addEventListener("click", () => {
-          seats.querySelectorAll(".election-seat-card").forEach(other => other.setAttribute("aria-pressed", "false"));
-          card.setAttribute("aria-pressed", "true");
-          title.textContent = seat;
-          seatMenu.hidden = true;
-          detail.hidden = false;
-          imageIndex = 0;
-          showImage(0);
-          back.focus();
-        });
-        seats.append(card);
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = String(index + 1).padStart(2, "0") + " · " + seat;
+        seatSelector.append(option);
       });
-
-      seatMenu.append(menuHeading, seats);
+      seatSelector.addEventListener("change", () => {
+        const selectedIndex = Number(seatSelector.value);
+        if (seatSelector.value === "" || !Number.isInteger(selectedIndex) || !item.seats[selectedIndex]) {
+          detail.hidden = true;
+          return;
+        }
+        const seat = item.seats[selectedIndex];
+        title.textContent = seat;
+        detail.hidden = false;
+        imageIndex = 0;
+        showImage(0);
+      });
+      seatLabel.htmlFor = "election-seat-select-" + key;
+      seatSelector.id = "election-seat-select-" + key;
+      seatSelectorWrap.append(seatLabel, seatSelector);
+      seatMenu.append(menuHeading, seatSelectorWrap);
       panel.append(seatMenu, detail);
     };
     Object.entries(electionDirectory).forEach(([key,item])=>buildElectionDetail(key,item));
