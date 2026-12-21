@@ -110,33 +110,15 @@ def test_registration_consent_and_demo_confirmation(driver):
 def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
-    print("Initial feedback form DOM:", driver.execute_script("return arguments[0].innerHTML", form))
-    source = driver.page_source
-    source_index = source.find('id="discussionForm"')
-    print("Served feedback HTML:", source[source_index:source_index + 1200])
     discussion_input = driver.find_element(By.ID, "discussionText")
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
-    driver.execute_script(
-        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', {bubbles:true}));",
-        discussion_input,
-        "Synthetic cohort feedback: make the community calendar easier to find."
-    )
-    print("After feedback input DOM:", driver.execute_script("return arguments[0].innerHTML", form))
+    discussion_input.send_keys("Synthetic cohort feedback: make the community calendar easier to find.")
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
-    driver.execute_script(
-        "arguments[0].checked = true; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
-        discussion_consent
-    )
+    human_click(driver, discussion_consent)
     assert discussion_consent.is_selected()
-    print("After feedback consent DOM:", driver.execute_script("return arguments[0].innerHTML", form))
     assert driver.execute_script("return arguments[0].checkValidity()", form)
-    debug_form = driver.execute_script(
-        "return {tag: arguments[0].tagName, buttons: arguments[0].querySelectorAll('button').length, html: arguments[0].innerHTML}",
-        form
-    )
-    print("Feedback form DOM:", debug_form)
-    submit_button = driver.find_element(By.XPATH, "//button[contains(., 'Submit feedback')]")
+    submit_button = driver.find_element(By.CSS_SELECTOR, "button[form='discussionForm']")
     human_click(driver, submit_button)
     WebDriverWait(driver, 5).until(
         lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
