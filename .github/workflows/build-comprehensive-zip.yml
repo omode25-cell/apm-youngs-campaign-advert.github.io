@@ -56,7 +56,11 @@ jobs:
           print("Static website entry point and local references validated.")
           PY
       - name: Check application JavaScript syntax
-        run: node --check site/assets/js/main.js
+        run: |
+          for file in site/assets/js/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
       - name: Assemble static production package
         shell: bash
         run: |
