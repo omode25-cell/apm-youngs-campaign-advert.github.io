@@ -517,6 +517,15 @@
       const upcomingNote = document.createElement("p");
       upcomingNote.textContent = "This view shows APM candidates only, as listed in the official INEC 2027 final candidate registers. Current office-holder profiles are shown separately.";
       upcomingHeading.append(upcomingTitle, upcomingNote);
+      if (item.registerUrl && (key === "presidential" || key === "governorship")) {
+        const upcomingSource = document.createElement("a");
+        upcomingSource.href = item.registerUrl;
+        upcomingSource.target = "_blank";
+        upcomingSource.rel = "noopener noreferrer";
+        upcomingSource.className = "election-register-source";
+        upcomingSource.textContent = item.registerLabel || "Open official INEC register ↗";
+        upcomingHeading.append(upcomingSource);
+      }
       const upcomingList = document.createElement("div");
       upcomingList.className = "election-upcoming-list";
       upcomingSection.append(upcomingHeading, upcomingList);
