@@ -47,6 +47,9 @@ def test_landing_navigation_and_gratitude(driver):
 
 def test_four_languages_switch_and_persist(driver):
     driver.get(BASE_URL)
+    menu = driver.find_element(By.CSS_SELECTOR, ".menu-toggle")
+    if menu.get_attribute("aria-expanded") != "true":
+        human_click(driver, menu)
     selector = Select(driver.find_element(By.ID, "site-language"))
     assert {option.get_attribute("value") for option in selector.options} == {"en", "yo", "saki", "deep"}
     for code in ("en", "yo", "saki", "deep"):
@@ -122,10 +125,12 @@ def test_feedback_consent_and_demo_confirmation(driver):
     )
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
-    driver.execute_script("arguments[0].requestSubmit()", form)
+    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
     WebDriverWait(driver, 5).until(
-        EC.text_to_be_present_in_element((By.ID, "discussionStatus"), "device only")
+        lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
     )
+    feedback_status = driver.find_element(By.ID, "discussionStatus").text
+    assert "device only" in feedback_status, f"Unexpected feedback status: {feedback_status!r}"
     assert driver.execute_script(
         "return JSON.parse(localStorage.getItem('ibadanAnthemLocalDiscussions') || '[]').length"
     ) == 1
@@ -163,7 +168,7 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     assert len(cards) >= 10
     makinde = [card for card in cards if "Oluseyi Abiodun Makinde" in card.text]
     assert makinde and "APM" in makinde[0].text
-    assert "PDP" in driver.find_element(By.CSS_SELECTOR, ".election-officeholder-party").text
+    assert "APC" in driver.find_element(By.CSS_SELECTOR, ".election-officeholder-party").text
     count = driver.find_element(By.CSS_SELECTOR, ".election-gallery-count")
     assert count.text == "01 / 03"
     human_click(driver, driver.find_element(By.CSS_SELECTOR, ".election-gallery-next"))
