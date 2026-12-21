@@ -181,6 +181,20 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     makinde = [card for card in cards if "Oluseyi Abiodun Makinde" in card.text]
     assert makinde and "APM" in makinde[0].text
     assert all("APM" in card.text for card in cards)
+    candidate_card = cards[0]
+    view_candidate = candidate_card.find_element(By.CSS_SELECTOR, ".election-candidate-view")
+    human_click(driver, view_candidate)
+    stable_scroll_y = driver.execute_script("return window.scrollY")
+    view_candidate.click()
+    candidate_details = candidate_card.find_element(By.CSS_SELECTOR, ".election-candidate-details")
+    assert candidate_details.is_displayed()
+    assert "Bola Ahmed Tinubu" in candidate_details.text
+    assert "APM" in candidate_details.text
+    assert "President of the Federal Republic of Nigeria" in candidate_details.text
+    assert view_candidate.get_attribute("aria-expanded") == "true"
+    assert abs(driver.execute_script("return window.scrollY") - stable_scroll_y) <= 2
+    view_candidate.click()
+    assert not candidate_details.is_displayed()
     gallery_frame = driver.find_element(By.CSS_SELECTOR, ".election-gallery-frame")
     assert gallery_frame.size["width"] <= 340
     assert "APC" in driver.find_element(By.CSS_SELECTOR, ".election-officeholder-party").text
