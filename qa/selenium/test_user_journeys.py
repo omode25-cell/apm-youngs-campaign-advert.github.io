@@ -183,7 +183,7 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     assert all("APM" in card.text for card in cards)
     candidate_card = cards[0]
     view_candidate = candidate_card.find_element(By.CSS_SELECTOR, ".election-candidate-view")
-    driver.execute_script("arguments[0].scrollIntoView({block:'nearest',inline:'nearest'});", view_candidate)
+    driver.execute_script("document.documentElement.style.scrollBehavior='auto'; arguments[0].scrollIntoView({block:'nearest',inline:'nearest'});", view_candidate)
     stable_scroll_y = driver.execute_script("return window.scrollY")
     driver.execute_script("arguments[0].click();", view_candidate)
     candidate_details = candidate_card.find_element(By.CSS_SELECTOR, ".election-candidate-details")
