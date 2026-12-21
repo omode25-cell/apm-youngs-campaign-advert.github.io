@@ -30,7 +30,7 @@
     const chart = document.querySelector("#activityChart");
     if (chart) chart.setAttribute("aria-label", "Community activity indicators; aggregated reporting only.");
   };
-  const apiBase = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl || "").replace(/\\/$/, "");
+  const apiBase = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl || "").replace(/\/+$/, "");
   const metaStatus = document.querySelector("#meta-status");
   const fmtTime = value => value ? new Date(value).toLocaleString() : "unavailable";
   async function refreshMeta() {
