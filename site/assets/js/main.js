@@ -745,30 +745,38 @@
             const rootStyle = document.documentElement.style;
             const bodyStyle = document.body.style;
             const previousScrollBehavior = rootStyle.scrollBehavior;
-            const previousRootAnchor = rootStyle.overflowAnchor;
-            const previousBodyAnchor = bodyStyle.overflowAnchor;
+            const previousRootAnchor = rootStyle.getPropertyValue("overflow-anchor");
+            const previousRootPriority = rootStyle.getPropertyPriority("overflow-anchor");
+            const previousBodyAnchor = bodyStyle.getPropertyValue("overflow-anchor");
+            const previousBodyPriority = bodyStyle.getPropertyPriority("overflow-anchor");
 
-            // Lock browser scroll anchoring before changing the card height.
-            // Force layout before restoring the scroll position so the browser
-            // cannot apply a delayed anchor adjustment after this click handler.
+            // Lock the document scrollport before changing the card height.
+            // !important prevents other page rules from re-enabling anchoring.
             rootStyle.scrollBehavior = "auto";
-            rootStyle.overflowAnchor = "none";
-            bodyStyle.overflowAnchor = "none";
+            rootStyle.setProperty("overflow-anchor", "none", "important");
+            bodyStyle.setProperty("overflow-anchor", "none", "important");
             const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
+
+            // Force the changed layout to commit, then restore scroll instantly.
             void candidateDetails.getBoundingClientRect().height;
-            window.scrollTo(0, stableScrollTop);
+            view.focus({ preventScroll: true });
+            document.documentElement.scrollTop = stableScrollTop;
+            document.body.scrollTop = stableScrollTop;
+            window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
 
             requestAnimationFrame(() => {
               void document.documentElement.offsetHeight;
-              window.scrollTo(0, stableScrollTop);
+              window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
               requestAnimationFrame(() => {
-                window.scrollTo(0, stableScrollTop);
+                window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
                 rootStyle.scrollBehavior = previousScrollBehavior;
-                rootStyle.overflowAnchor = previousRootAnchor;
-                bodyStyle.overflowAnchor = previousBodyAnchor;
+                if (previousRootAnchor) rootStyle.setProperty("overflow-anchor", previousRootAnchor, previousRootPriority);
+                else rootStyle.removeProperty("overflow-anchor");
+                if (previousBodyAnchor) bodyStyle.setProperty("overflow-anchor", previousBodyAnchor, previousBodyPriority);
+                else bodyStyle.removeProperty("overflow-anchor");
               });
             });
           });
