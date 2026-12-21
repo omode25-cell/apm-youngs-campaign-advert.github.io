@@ -113,8 +113,11 @@ jobs:
           curl --fail --silent --show-error --retry 8 --retry-delay 5 "$URL/api/v1/health/live"
           echo
           echo "API deployed: $URL"
-          echo "Readiness endpoint (requires Supabase and database): $URL/api/v1/health/ready"
-          echo "Live status endpoint: $URL/api/v1/status"
+          curl --fail --silent --show-error --retry 8 --retry-delay 5 "$URL/api/v1/health/ready"
+          echo
+          curl --fail --silent --show-error "$URL/api/v1/status"
+          echo
+          echo "Readiness and status checks passed."
       - name: Resolve deployed API URL
         id: api
         shell: bash
