@@ -333,6 +333,29 @@
       {name:"Idowu Adedeji Adeyemi",role:"Oyo State governorship candidate",party:"YPP",runningMate:"Deputy-governorship candidate: Adetunji Adeniyi Temitope · YPP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Waheed Olanrewaju Azzan",role:"Oyo State governorship candidate",party:"ZLP",runningMate:"Deputy-governorship candidate: Oladokun Ajibola Johnson · ZLP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]}
   ];
+  // Split tickets into seat-specific candidate records. Selecting a deputy seat
+  // must show deputy candidates, not repeat the lead candidate list.
+  const presidentialTickets = electionDirectory.presidential.upcomingCandidates;
+  electionDirectory.presidential.upcomingCandidates = presidentialTickets.flatMap(ticket => {
+    const runningMate = ticket.runningMate.replace("Vice-presidential candidate: ", "").split(" · ")[0];
+    return [
+      {...ticket, seats:["President of the Federal Republic of Nigeria"]},
+      {name:runningMate,role:"Vice-presidential candidate",party:ticket.party,
+       runningMate:"Presidential ticket: " + ticket.name + " · " + ticket.party,
+       seats:["Vice-President of the Federal Republic of Nigeria"]}
+    ];
+  });
+  const governorshipTickets = electionDirectory.governorship.upcomingCandidates;
+  electionDirectory.governorship.upcomingCandidates = governorshipTickets.flatMap(ticket => {
+    const runningMate = ticket.runningMate.replace("Deputy-governorship candidate: ", "").split(" · ")[0];
+    return [
+      {...ticket, seats:["Governor of Oyo State"]},
+      {name:runningMate,role:"Deputy-governorship candidate",party:ticket.party,
+       runningMate:"Governorship ticket: " + ticket.name + " · " + ticket.party,
+       seats:["Deputy Governor of Oyo State"]}
+    ];
+  });
+
   const subjectCarouselImages = [
     {src:"assets/images/subjects/images%20(1).jpeg",alt:"Subject photograph from the existing project image collection"},
     {src:"assets/images/subjects/images%20(2).jpeg",alt:"Subject photograph from the existing project image collection"},
