@@ -98,7 +98,13 @@ def test_registration_consent_and_demo_confirmation(driver):
     name.send_keys("Synthetic Youth Leader 0001")
     email.send_keys("leader0001@example.com")
     human_click(driver, consent)
-    human_click(driver, form.find_element(By.TAG_NAME, "button"))
+    debug_form = driver.execute_script(
+        "return {tag: arguments[0].tagName, buttons: arguments[0].querySelectorAll('button').length, html: arguments[0].innerHTML}",
+        form
+    )
+    print("Feedback form DOM:", debug_form)
+    submit_button = driver.find_element(By.XPATH, "//button[contains(., 'Submit feedback')]")
+    human_click(driver, submit_button)
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "formStatus"), "device only")
     )
