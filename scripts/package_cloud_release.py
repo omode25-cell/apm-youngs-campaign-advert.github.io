@@ -94,7 +94,7 @@ def build(source: Path, output: Path, root_name: str | None) -> None:
             archive.writestr(zip_info(f"{archive_root}/{relative}"), path.read_bytes())
         archive.writestr(
             zip_info(f"{archive_root}/{MANIFEST_NAME}"),
-            (json.dumps(manifest, indent=2, ensure_ascii=False) + "\\n").encode("utf-8"),
+            (json.dumps(manifest, indent=2, ensure_ascii=False)).encode("utf-8"),
         )
     print(f"Created {output} with {len(files)} source files.")
 
