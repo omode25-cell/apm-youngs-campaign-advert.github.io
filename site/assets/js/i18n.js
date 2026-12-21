@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const COMMUNITY_AUDIO_SOURCE = ""; // Set by scripts/install_community_audio.py after an authorised MP3 is supplied.
+  const COMMUNITY_AUDIO_TRACK_URL = "https://music.amazon.in/tracks/B0BSB9WXZW"; // Official Amazon Music track page for Ibadan Lawa.
   const translations = {
     en: {
       label:"Language", skip:"Skip to main content", nav:["The mobile moment","Find your people","Public square","Creative Hub","Community dashboard"],
@@ -48,7 +48,7 @@
   const audio=document.createElement("section");
   audio.className="community-audio container";
   audio.setAttribute("aria-labelledby","community-audio-title");
-  audio.innerHTML='<div class="audio-dock-head"><div class="audio-dock-heading"><span class="eyebrow">IBADAN ANTHEM · MUSIC</span><h2 id="community-audio-title">Ibadan Anthem Music Player</h2></div><div class="audio-dock-actions"><button class="audio-dock-btn audio-minimize-btn" type="button" aria-label="Minimize audio player" title="Minimize player" aria-expanded="true">−</button><button class="audio-dock-btn audio-maximize-btn" type="button" aria-label="Maximize audio player" title="Maximize player" aria-expanded="false" hidden>＋</button></div></div><div class="audio-dock-body"><p id="community-audio-note">Your music player is ready. Playback will begin when an authorised music track is added.</p><audio id="community-audio-player" controls preload="none" aria-label="Ibadan Anthem Music Player"></audio><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">Player ready · authorised audio track pending.</p></div>';
+  audio.innerHTML='<div class="audio-dock-head"><div class="audio-dock-heading"><span class="eyebrow">IBADAN ANTHEM · MUSIC</span><h2 id="community-audio-title">Ibadan Lawa</h2><p class="audio-track-meta">Wale Waves · feat. Tolu Maintain &amp; Oloye</p></div><div class="audio-dock-actions"><button class="audio-dock-btn audio-minimize-btn" type="button" aria-label="Minimize audio player" title="Minimize player" aria-expanded="true">−</button><button class="audio-dock-btn audio-maximize-btn" type="button" aria-label="Restore music notification" title="Restore player" aria-expanded="false" hidden>＋</button></div></div><div class="audio-dock-body"><p id="community-audio-note">Listen to the official track on Amazon Music. Playback opens in the music service.</p><a class="audio-open-track" id="community-audio-open" href="https://music.amazon.in/tracks/B0BSB9WXZW" target="_blank" rel="noopener noreferrer">▶ Listen to Ibadan Lawa</a><p class="audio-player-status" id="audio-player-status" role="status" aria-live="polite">Ready · Official Amazon Music track · 4:18</p></div>';
   const minimizeButton=audio.querySelector(".audio-minimize-btn");
   const maximizeButton=audio.querySelector(".audio-maximize-btn");
   const setAudioMinimized=minimized=>{
@@ -61,8 +61,13 @@
   };
   minimizeButton.addEventListener("click",()=>setAudioMinimized(true));
   maximizeButton.addEventListener("click",()=>setAudioMinimized(false));
-  const player=audio.querySelector("#community-audio-player");
-  if(COMMUNITY_AUDIO_SOURCE){ player.src=COMMUNITY_AUDIO_SOURCE; } else { player.controls=true; player.setAttribute("aria-disabled","true"); }
+  const openTrack=audio.querySelector("#community-audio-open");
+  const status=audio.querySelector("#audio-player-status");
+  openTrack.href=COMMUNITY_AUDIO_TRACK_URL;
+  openTrack.addEventListener("click",()=>{
+    status.textContent="Opening Ibadan Lawa on Amazon Music · Wale Waves";
+    setAudioMinimized(true);
+  });
   const main=document.querySelector("main");
   if(main) main.insertBefore(audio,main.firstChild);
 
