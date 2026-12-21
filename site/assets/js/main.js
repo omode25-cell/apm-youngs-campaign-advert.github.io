@@ -324,7 +324,7 @@
       {name:"Abimbola Adekanmbi",role:"Oyo State governorship candidate",party:"APM",runningMate:"Deputy-governorship candidate: Salawu Muftau Open · APM",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Ismaila Akinboye Tijani",role:"Oyo State governorship candidate",party:"APP",runningMate:"Deputy-governorship candidate: Faneye Yemisi · APP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Thompson Sola Kareem",role:"Oyo State governorship candidate",party:"LP",runningMate:"Deputy-governorship candidate: Olabode Simeon Bolaji · LP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
-      {name:"Akim Adebola Yusuf",role:"Oyo State governorship candidate",party:"NDC",runningMate:"Deputy-governorship candidate: Monsurat Ayoade Olowookere · NDC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Yusuf Akim Adebola",role:"Oyo State governorship candidate",party:"NDC",runningMate:"Deputy-governorship candidate: Olowookere Monsurat Ayoade · NDC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Ibiyemi Otegbeye Taiwo",role:"Oyo State governorship candidate",party:"NDP",runningMate:"Deputy-governorship candidate: Adeniji Seliat Olajumoke · NDP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Adewumi Joseph Ogunjimi",role:"Oyo State governorship candidate",party:"NNPP",runningMate:"Deputy-governorship candidate: Folawiyo Moshood Oladipupo · NNPP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
       {name:"Taofeek Ademola Afolabi",role:"Oyo State governorship candidate",party:"NRM",runningMate:"Deputy-governorship candidate: Oyinola Oluwakemi Toyin · NRM",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
@@ -355,6 +355,11 @@
        seats:["Deputy Governor of Oyo State"]}
     ];
   });
+
+  // Official INEC provenance is retained in the data layer; source links are
+  // intentionally not rendered in the public subject cards.
+  electionDirectory.presidential.candidateSource = "https://inecnigeria.org/elections/2027-general-elections-update";
+  electionDirectory.governorship.candidateSource = "https://inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf";
 
   const subjectCarouselImages = [
     {src:"assets/images/subjects/images%20(1).jpeg",alt:"Subject photograph from the existing project image collection"},
@@ -424,7 +429,7 @@
       const upcomingTitle = document.createElement("h4");
       upcomingTitle.textContent = "UPCOMING ELECTION · 2027 CANDIDACY";
       const upcomingNote = document.createElement("p");
-      upcomingNote.textContent = "Published candidate list · INEC · 31 October 2026. This is separate from the current office-holder and their present party.";
+      upcomingNote.textContent = "INEC published final list for the 2027 election. This is separate from the current office-holder and their present party.";
       upcomingHeading.append(upcomingTitle, upcomingNote);
       const upcomingList = document.createElement("div");
       upcomingList.className = "election-upcoming-list";
