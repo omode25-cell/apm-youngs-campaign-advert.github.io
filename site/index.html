@@ -67,7 +67,12 @@
 </section>
 
 <section class="section election-explorer" id="election-seats" aria-labelledby="election-seats-title">
-  <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Open an election level to explore the office, its representation structure and available subject photographs. Candidate names and party affiliations will appear only after confirmation against official nomination records.</p></div>
+  <details class="election-explore-dropdown">
+    <summary class="election-explore-summary">
+      <div class="section-heading"><div><p class="eyebrow eyebrow-dark">OYO STATE · ELECTION SEAT DIRECTORY</p><h2 id="election-seats-title">Explore the seats.<br>Understand the offices.</h2></div><p class="section-lead">Choose an election level, select a seat and explore its details. You can switch to another seat using the selector.</p></div>
+      <span class="election-explore-action">Explore seats <i aria-hidden="true">↗</i></span>
+    </summary>
+    <div class="election-explore-content">
   <div class="election-level-accordion" id="election-level-accordion">
     <details class="election-level-item" data-election-level="presidential" open>
       <summary><span class="election-level-number">01</span><span class="election-level-summary-copy"><b>Presidential</b><small>Federal executive · President of the Federal Republic of Nigeria</small></span><span class="election-level-toggle">Open directory <i aria-hidden="true">↗</i></span></summary>
@@ -99,6 +104,8 @@
     </details>
   </div>
   <p class="election-verification-note">Directory status: interactive structure preview. This is not an official ballot, endorsement or live list of nominated candidates. Constituency, ward and candidate records must be checked against current INEC publications and applicable election records before publication.</p>
+    </div>
+  </details>
 </section>
 <section class="section makinde-record-section" id="makinde-record" aria-labelledby="makinde-record-title">
   <details class="makinde-record-dropdown">
