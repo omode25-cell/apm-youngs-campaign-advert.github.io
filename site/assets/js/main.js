@@ -272,8 +272,8 @@
       scope:"Current federal executive leadership · 2023–2027 term.",
       seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"],
       profiles:[
-        {seat:"President of the Federal Republic of Nigeria",name:"Bola Ahmed Tinubu",role:"President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photo:"https://statehouse.gov.ng/wp-content/uploads/2025/07/bola-tinubu.jpg",photoAlt:"Official State House portrait of President Bola Ahmed Tinubu",bio:"Bola Ahmed Tinubu is a professional accountant and former senior executive at Mobil Oil Producing, Nigeria, where he rose to Treasurer. He served as Governor of Lagos State from 1999 to 2007 and assumed office as Nigeria’s 16th President on 29 May 2023.",achievements:["Served two terms as Governor of Lagos State (1999–2007).","The State House records the signing of tax and fiscal policy legislation as part of his administration’s federal reform programme."],partner:"Current Vice-President and 2023 running mate: Senator Kashim Shettima.",source:"https://statehouse.gov.ng/team/bola-ahmed-tinubu/"},
-        {seat:"Vice-President of the Federal Republic of Nigeria",name:"Kashim Shettima",role:"Vice-President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photo:"https://statehouse.gov.ng/wp-content/uploads/2025/07/kashim-shettima.jpg",photoAlt:"Official State House portrait of Vice-President Kashim Shettima",bio:"Kashim Shettima is an agricultural economist. He earned a BSc in Agricultural Economics from the University of Maiduguri and an MSc from the University of Ibadan. Before national office, he worked in banking, served as a Borno State commissioner, governed Borno State from 2011 to 2019 and represented Borno Central in the Senate from 2019.",achievements:["Rose to General Manager at Zenith Bank before entering public service.","Served as Governor of Borno State for two terms (2011–2019).","Served as Senator for Borno Central (2019–2023) before becoming Vice-President."],partner:"Current President and 2023 ticket partner: Bola Ahmed Tinubu.",source:"https://statehouse.gov.ng/team/kashim-shettima/"}
+        {seat:"President of the Federal Republic of Nigeria",name:"Bola Ahmed Tinubu",role:"President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photos:[{src:"https://statehouse.gov.ng/wp-content/uploads/2025/07/bola-tinubu.jpg",alt:"Official State House portrait of President Bola Ahmed Tinubu"},{src:"https://statehouse.gov.ng/president-bola-tinubu-swears-in-newly-appointed-federal-permanent-secretaries/98e4bb4a-99df-4948-9c0d-74b87e76bd2a/",alt:"President Tinubu at the State House swearing-in ceremony, December 2025"},{src:"https://global.ariseplay.com/amg/www.arise.tv/uploads/2023/06/Bola-Tinubu.jpg",alt:"President Tinubu at an official national ceremony"}],photoAlt:"Official State House portrait of President Bola Ahmed Tinubu",bio:"Bola Ahmed Tinubu is a professional accountant and former senior executive at Mobil Oil Producing, Nigeria, where he rose to Treasurer. He served as Governor of Lagos State from 1999 to 2007 and assumed office as Nigeria’s 16th President on 29 May 2023.",achievements:["Served two terms as Governor of Lagos State (1999–2007).","The State House records the signing of tax and fiscal policy legislation as part of his administration’s federal reform programme."],partner:"Current Vice-President and 2023 running mate: Senator Kashim Shettima.",source:"https://statehouse.gov.ng/team/bola-ahmed-tinubu/"},
+        {seat:"Vice-President of the Federal Republic of Nigeria",name:"Kashim Shettima",role:"Vice-President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photos:[{src:"https://statehouse.gov.ng/wp-content/uploads/2025/07/kashim-shettima.jpg",alt:"Official State House portrait of Vice-President Kashim Shettima"},{src:"https://statehouse.gov.ng/vice-president-kashim-shettima-declares-open-the-customs-pact-partnership-for-african-cooperation-in-trade-at-state-house-conference-centre-abuja-monday-november-17-2025/whatsapp-image-2025-11-17-at-17-40-17-2/",alt:"Vice-President Shettima at the Customs Pact opening, November 2025"},{src:"https://pbs.twimg.com/media/G7UDC3-XMAAZS9g.jpg",alt:"Vice-President Shettima at a Federal Executive Council meeting"}],photoAlt:"Official State House portrait of Vice-President Kashim Shettima",bio:"Kashim Shettima is an agricultural economist. He earned a BSc in Agricultural Economics from the University of Maiduguri and an MSc from the University of Ibadan. Before national office, he worked in banking, served as a Borno State commissioner, governed Borno State from 2011 to 2019 and represented Borno Central in the Senate from 2019.",achievements:["Rose to General Manager at Zenith Bank before entering public service.","Served as Governor of Borno State for two terms (2011–2019).","Served as Senator for Borno Central (2019–2023) before becoming Vice-President."],partner:"Current President and 2023 ticket partner: Bola Ahmed Tinubu.",source:"https://statehouse.gov.ng/team/kashim-shettima/"}
       ]
     },
     governorship:{
@@ -283,8 +283,8 @@
       scope:"Current Oyo State executive leadership · 2023–2027 term.",
       seats:["Governor of Oyo State","Deputy Governor of Oyo State"],
       profiles:[
-        {seat:"Governor of Oyo State",name:"Oluseyi Abiodun Makinde",role:"Executive Governor of Oyo State",party:"People’s Democratic Party (PDP)",photo:"https://oyostate.gov.ng/wp-content/uploads/2020/08/seyimakinde.jpg",photoAlt:"Official Oyo State Government portrait of Governor Seyi Makinde",bio:"Oluseyi Abiodun Makinde is an electrical engineer and business executive from Ibadan. He graduated in Electrical Engineering from the University of Lagos in 1990, worked in the oil and gas sector and founded Makon Engineering and Technical Services. He has served as Governor of Oyo State since 29 May 2019.",achievements:["Established Makon Engineering and Technical Services after working as an engineer in the oil and gas sector.","The Oyo State Government profile records his 2019 election as Governor and lists public-service and professional recognitions."],partner:"Current Deputy Governor: Barrister Bayo Lawal.",source:"https://oyostate.gov.ng/meet-gov-seyi-makinde/"},
-        {seat:"Deputy Governor of Oyo State",name:"Barrister Bayo Lawal",role:"Deputy Governor of Oyo State",party:"People’s Democratic Party (PDP) · current Oyo State executive ticket",photo:"https://officeofthegovernor.oyostate.gov.ng/wp-content/uploads/2020/10/Barrister-Bayo-Lawal-1000x960.jpg",photoAlt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal",bio:"Barrister Bayo Lawal is a Nigerian lawyer and public administrator. He previously served as Attorney-General of Oyo State and was sworn in as Deputy Governor in July 2022. Radio Nigeria reports that he holds degrees in Economics and Law from the University of Ibadan.",achievements:["Served as Attorney-General of Oyo State before becoming Deputy Governor.","Has served as Deputy Governor since July 2022."],partner:"Current Governor: Engr. Oluseyi Abiodun Makinde.",source:"https://officeofthegovernor.oyostate.gov.ng/team/barrister-bayo-lawal/"}
+        {seat:"Governor of Oyo State",name:"Oluseyi Abiodun Makinde",role:"Executive Governor of Oyo State",party:"People’s Democratic Party (PDP)",photos:[{src:"https://oyostate.gov.ng/wp-content/uploads/2020/08/seyimakinde.jpg",alt:"Official Oyo State Government portrait of Governor Seyi Makinde"},{src:"https://seyimakinde.com/wp-content/uploads/2023/05/Gala-Night-Jesse-26-1024x682.jpg.webp",alt:"Governor Seyi Makinde speaking at the 2023 Oyo State inauguration gala"},{src:"https://seyimakinde.com/wp-content/uploads/2023/05/Gala-Night-Jesse-15-1024x683.jpg.webp",alt:"Governor Seyi Makinde at the 2023 inauguration gala night"}],photoAlt:"Official Oyo State Government portrait of Governor Seyi Makinde",bio:"Oluseyi Abiodun Makinde is an electrical engineer and business executive from Ibadan. He graduated in Electrical Engineering from the University of Lagos in 1990, worked in the oil and gas sector and founded Makon Engineering and Technical Services. He has served as Governor of Oyo State since 29 May 2019.",achievements:["Established Makon Engineering and Technical Services after working as an engineer in the oil and gas sector.","The Oyo State Government profile records his 2019 election as Governor and lists public-service and professional recognitions."],partner:"Current Deputy Governor: Barrister Bayo Lawal.",source:"https://oyostate.gov.ng/meet-gov-seyi-makinde/"},
+        {seat:"Deputy Governor of Oyo State",name:"Barrister Bayo Lawal",role:"Deputy Governor of Oyo State",party:"People’s Democratic Party (PDP) · current Oyo State executive ticket",photos:[{src:"https://officeofthegovernor.oyostate.gov.ng/wp-content/uploads/2020/10/Barrister-Bayo-Lawal-1000x960.jpg",alt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal"},{src:"https://cdn.businessday.ng/2022/07/Bayo-Lawal.jpg",alt:"Deputy Governor Bayo Lawal at his 2022 swearing-in ceremony"},{src:"https://i0.wp.com/www.westernpost.ng/wp-content/uploads/2022/07/seyi_amakinde_2885276325741827000_4257372073_6_1440x959.jpg?resize=780%2C519&ssl=1",alt:"Deputy Governor Bayo Lawal with Governor Seyi Makinde at the 2022 swearing-in"}],photoAlt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal",bio:"Barrister Bayo Lawal is a Nigerian lawyer and public administrator. He previously served as Attorney-General of Oyo State and was sworn in as Deputy Governor in July 2022. Radio Nigeria reports that he holds degrees in Economics and Law from the University of Ibadan.",achievements:["Served as Attorney-General of Oyo State before becoming Deputy Governor.","Has served as Deputy Governor since July 2022."],partner:"Current Governor: Engr. Oluseyi Abiodun Makinde.",source:"https://officeofthegovernor.oyostate.gov.ng/team/barrister-bayo-lawal/"}
       ]
     },
     senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats, organised by district.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Each district will have its own candidate profile, party, portrait and verified source when official nominations are available."},
@@ -364,7 +364,7 @@
       const galleryCaption = document.createElement("span");
       galleryCaption.textContent = item.profiles ? "Official portraits · select an office below" : "Photographs from the existing project image collection";
       galleryHeading.append(galleryTitle, galleryCaption);
-      const galleryImages = item.profiles || subjectCarouselImages;
+      let galleryImages = item.profiles?.[0]?.photos || subjectCarouselImages;
       const track = document.createElement("div");
       track.className = "election-gallery-track";
       const image = document.createElement("img");
@@ -394,10 +394,11 @@
         imageIndex = (index + galleryImages.length) % galleryImages.length;
         const photo = galleryImages[imageIndex];
         image.hidden = false;
-        image.src = photo.photo || photo.src;
-        image.alt = photo.photoAlt || photo.alt;
-        imageCaption.textContent = photo.name ? photo.name + " · " + photo.role : photo.alt;
+        image.src = photo.src;
+        image.alt = photo.alt;
+        imageCaption.textContent = photo.alt;
         count.textContent = String(imageIndex + 1).padStart(2, "0") + " / " + String(galleryImages.length).padStart(2, "0");
+        controls.hidden = galleryImages.length < 2;
       };
       image.addEventListener("error", () => {
         image.hidden = true;
@@ -431,6 +432,8 @@
         }
         profileInformation.hidden = false;
         candidate.hidden = true;
+        galleryImages = profile.photos;
+        setImage(0);
         const party = document.createElement("p");
         party.className = "election-officeholder-party";
         party.textContent = "CURRENT OFFICE-HOLDER · PARTY: " + profile.party;
@@ -476,8 +479,6 @@
         title.textContent = profile ? profile.name + " — " + profile.role : seat;
         detail.hidden = false;
         if (profile) {
-          const profileIndex = item.profiles.indexOf(profile);
-          setImage(profileIndex);
           copy.textContent = profile.bio;
           scope.textContent = "CURRENT OFFICE-HOLDER · " + profile.role;
         } else {
