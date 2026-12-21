@@ -134,3 +134,41 @@ def test_no_uncaught_javascript_console_errors(driver):
     driver.get(BASE_URL)
     errors = [entry for entry in driver.get_log("browser") if entry.get("level") == "SEVERE"]
     assert not errors, errors
+
+
+def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
+    driver.get(BASE_URL)
+    outer = driver.find_element(By.CSS_SELECTOR, "#election-seats > details > summary")
+    human_click(driver, outer)
+    presidential = driver.find_element(By.CSS_SELECTOR, '[data-election-level="presidential"]')
+    if not presidential.get_attribute("open"):
+        human_click(driver, presidential.find_element(By.TAG_NAME, "summary"))
+    selector = Select(driver.find_element(By.ID, "election-seat-select-presidential"))
+    selector.select_by_value("0")
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-officeholder-party"), "All Progressives Congress")
+    )
+    assert driver.find_element(By.CSS_SELECTOR, ".election-officeholder-profile").is_displayed()
+    assert driver.find_element(By.CSS_SELECTOR, ".election-upcoming-candidates").is_displayed()
+    cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
+    assert len(cards) >= 10
+    makinde = [card for card in cards if "Oluseyi Abiodun Makinde" in card.text]
+    assert makinde and "APM" in makinde[0].text
+    assert "PDP" in driver.find_element(By.CSS_SELECTOR, ".election-officeholder-party").text
+    count = driver.find_element(By.CSS_SELECTOR, ".election-gallery-count")
+    assert count.text == "01 / 03"
+    human_click(driver, driver.find_element(By.CSS_SELECTOR, ".election-gallery-next"))
+    assert count.text == "02 / 03"
+
+
+def test_community_dashboard_script_and_filters(driver):
+    driver.get(BASE_URL.rstrip("/") + "/community-dashboard/")
+    assert driver.find_element(By.CSS_SELECTOR, ".dashboard-hero h1").is_displayed()
+    period = Select(driver.find_element(By.ID, "periodFilter"))
+    period.select_by_value("month")
+    area = Select(driver.find_element(By.ID, "areaFilter"))
+    area.select_by_value("creative")
+    assert driver.find_element(By.ID, "meta-status").text
+    assert driver.find_element(By.CSS_SELECTOR, ".demo-banner").is_displayed()
+    errors = [entry for entry in driver.get_log("browser") if entry.get("level") == "SEVERE"]
+    assert not errors, errors
