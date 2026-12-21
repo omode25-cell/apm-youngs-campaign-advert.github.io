@@ -664,10 +664,14 @@
             view.textContent = opening ? "Close candidate details" : "View candidate details";
             // Expanding content can trigger browser scroll anchoring. Restore the
             // exact reading position after layout so the candidate stays in view.
-            requestAnimationFrame(() => {
+            const rootStyle = document.documentElement.style;
+            const previousScrollBehavior = rootStyle.scrollBehavior;
+            rootStyle.scrollBehavior = "auto";
+            window.scrollTo(0, stableScrollTop);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
               window.scrollTo(0, stableScrollTop);
-              requestAnimationFrame(() => window.scrollTo(0, stableScrollTop));
-            });
+              rootStyle.scrollBehavior = previousScrollBehavior;
+            }));
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
