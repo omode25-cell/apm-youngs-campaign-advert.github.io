@@ -61,6 +61,23 @@ def ensure_schema():
             checked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), data_as_of TIMESTAMPTZ
         )""")
         conn.execute("CREATE INDEX IF NOT EXISTS meta_social_snapshots_checked_at_idx ON meta_social_snapshots(checked_at DESC)")
+        conn.execute("""CREATE TABLE IF NOT EXISTS payment_transactions (
+            reference TEXT PRIMARY KEY, provider TEXT NOT NULL, email TEXT NOT NULL,
+            amount_minor BIGINT NOT NULL CHECK (amount_minor > 0), currency TEXT NOT NULL DEFAULT 'NGN',
+            purpose TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending'
+                CHECK (status IN ('pending','succeeded','failed','reversed')),
+            checkout_url TEXT NOT NULL, idempotency_key TEXT NOT NULL UNIQUE,
+            provider_transaction_id TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), verified_at TIMESTAMPTZ
+        )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS payment_ledger_entries (
+            id BIGSERIAL PRIMARY KEY, reference TEXT NOT NULL REFERENCES payment_transactions(reference),
+            account_code TEXT NOT NULL, entry_type TEXT NOT NULL CHECK (entry_type IN ('debit','credit')),
+            amount_minor BIGINT NOT NULL CHECK (amount_minor > 0), currency TEXT NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            UNIQUE(reference, account_code, entry_type)
+        )""")
+        conn.execute("CREATE INDEX IF NOT EXISTS payment_transactions_created_idx ON payment_transactions(created_at DESC)")
 
         conn.execute("""CREATE TABLE IF NOT EXISTS user_roles (
             user_id UUID PRIMARY KEY, role TEXT NOT NULL CHECK (role IN
@@ -100,6 +117,7 @@ from payments import router as payments_router
 
 app = FastAPI(title="Oyo Youth Connect API", version=APP_VERSION, lifespan=lifespan)
 app.include_router(payments_router)
+app.state.payment_db = db
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=False,
                    allow_methods=["GET", "POST", "OPTIONS"],
                    allow_headers=["Content-Type", "Authorization", "Idempotency-Key", "X-Request-ID"])
