@@ -38,7 +38,10 @@ jobs:
           cat /tmp/oyo-site.log
           exit 1
       - name: Run Chromium Selenium journey suite
-        run: pytest -q qa/selenium/test_user_journeys.py
+        run: |
+          mkdir -p qa-artifacts
+          set -o pipefail
+          pytest -vv --tb=short -rA qa/selenium/test_user_journeys.py 2>&1 | tee qa-artifacts/selenium.log
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4
