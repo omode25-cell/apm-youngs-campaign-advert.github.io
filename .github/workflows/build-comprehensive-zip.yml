@@ -18,6 +18,7 @@ jobs:
           from html.parser import HTMLParser
           from pathlib import Path
           import re
+          from urllib.parse import unquote
           root = Path("site").resolve()
           if not (root / "index.html").is_file():
               raise SystemExit("Production entry point site/index.html is missing.")
@@ -47,7 +48,7 @@ jobs:
           if js.exists():
               source = js.read_text(encoding="utf-8")
               for value in re.findall(r"src\s*:\s*['\"](assets/[^'\"]+)['\"]", source):
-                  if not (root / value).is_file():
+                  if not (root / unquote(value)).is_file():
                       missing.append(f"JavaScript asset: {value}")
           if missing:
               print("\n".join(missing))
