@@ -34,6 +34,7 @@
     const status = byId("home-meta-freshness");
     if (!apiBase) {
       if (status) status.textContent = "API URL NOT CONFIGURED · The five-minute Meta worker is scheduled, but live figures require the deployed API, database and Meta credentials.";
+      if (relatedState) relatedState.textContent = "Related-tag discovery is ready, but the API URL and authorised Meta connection are not configured yet.";
       return;
     }
     try {
