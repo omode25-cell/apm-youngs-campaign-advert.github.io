@@ -125,7 +125,7 @@ def test_feedback_consent_and_demo_confirmation(driver):
     )
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
-    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
+    human_click(driver, form.find_element(By.TAG_NAME, "button"))
     WebDriverWait(driver, 5).until(
         lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
     )
