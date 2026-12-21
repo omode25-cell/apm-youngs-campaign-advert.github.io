@@ -214,3 +214,60 @@ def test_oyo_deputy_governor_selector_shows_deputy_candidates(driver):
     assert any("ADEDEJI ADESOJI MICHAEL" in card.text or "Adesoji Michael" in card.text
                for card in cards)
     assert all("Deputy-governorship candidate" in card.text for card in cards)
+
+
+def test_legislative_local_and_ward_registers_are_selectable(driver):
+    driver.get(BASE_URL)
+    human_click(driver, driver.find_element(By.CSS_SELECTOR, "#election-seats > details > summary"))
+
+    senate = driver.find_element(By.CSS_SELECTOR, '[data-election-level="senate"]')
+    human_click(driver, senate.find_element(By.TAG_NAME, "summary"))
+    senate_select = Select(driver.find_element(By.ID, "election-seat-select-senate"))
+    assert len(senate_select.options) == 4
+    senate_select.select_by_value("0")
+    WebDriverWait(driver, 5).until(
+        lambda d: len(d.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")) == 11
+    )
+    senate_cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
+    assert any("Oguntoyinbo Olufemi Ajadi" in card.text and "APM" in card.text
+               for card in senate_cards)
+    senate_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    assert "final-list-oyo-senatorial-districts.pdf" in senate_link.get_attribute("href")
+
+    reps = driver.find_element(By.CSS_SELECTOR, '[data-election-level="reps"]')
+    human_click(driver, reps.find_element(By.TAG_NAME, "summary"))
+    reps_select = Select(driver.find_element(By.ID, "election-seat-select-reps"))
+    assert len(reps_select.options) == 15
+    reps_select.select_by_value("0")
+    reps_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    assert "final-list-oyo-house-of-representatives.pdf" in reps_link.get_attribute("href")
+
+    assembly = driver.find_element(By.CSS_SELECTOR, '[data-election-level="assembly"]')
+    human_click(driver, assembly.find_element(By.TAG_NAME, "summary"))
+    assembly_select = Select(driver.find_element(By.ID, "election-seat-select-assembly"))
+    assert len(assembly_select.options) == 2
+    assembly_select.select_by_value("0")
+    assembly_link = driver.find_element(By.CSS_SELECTOR, ".election-register-source")
+    assert "2027%20FINAL%20LIST" in assembly_link.get_attribute("href")
+
+    local = driver.find_element(By.CSS_SELECTOR, '[data-election-level="local"]')
+    human_click(driver, local.find_element(By.TAG_NAME, "summary"))
+    local_select = Select(driver.find_element(By.ID, "election-seat-select-local"))
+    assert len(local_select.options) == 34
+    local_select.select_by_value("0")
+    local_links = driver.find_elements(By.CSS_SELECTOR, ".election-register-source")
+    assert any("oysiec.org" in link.get_attribute("href") for link in local_links)
+    assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
+               for link in local_links)
+
+    wards = driver.find_element(By.CSS_SELECTOR, '[data-election-level="wards"]')
+    human_click(driver, wards.find_element(By.TAG_NAME, "summary"))
+    wards_select = Select(driver.find_element(By.ID, "election-seat-select-wards"))
+    assert len(wards_select.options) == 34
+    wards_select.select_by_value("0")
+    assert "351 Registration Areas" in driver.find_element(
+        By.CSS_SELECTOR, ".election-candidate-note"
+    ).text
+    ward_links = driver.find_elements(By.CSS_SELECTOR, ".election-register-source")
+    assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
+               for link in ward_links)
