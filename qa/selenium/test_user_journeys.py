@@ -98,13 +98,7 @@ def test_registration_consent_and_demo_confirmation(driver):
     name.send_keys("Synthetic Youth Leader 0001")
     email.send_keys("leader0001@example.com")
     human_click(driver, consent)
-    debug_form = driver.execute_script(
-        "return {tag: arguments[0].tagName, buttons: arguments[0].querySelectorAll('button').length, html: arguments[0].innerHTML}",
-        form
-    )
-    print("Feedback form DOM:", debug_form)
-    submit_button = driver.find_element(By.XPATH, "//button[contains(., 'Submit feedback')]")
-    human_click(driver, submit_button)
+    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "formStatus"), "device only")
     )
@@ -131,7 +125,13 @@ def test_feedback_consent_and_demo_confirmation(driver):
     )
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
-    human_click(driver, form.find_element(By.TAG_NAME, "button"))
+    debug_form = driver.execute_script(
+        "return {tag: arguments[0].tagName, buttons: arguments[0].querySelectorAll('button').length, html: arguments[0].innerHTML}",
+        form
+    )
+    print("Feedback form DOM:", debug_form)
+    submit_button = driver.find_element(By.XPATH, "//button[contains(., 'Submit feedback')]")
+    human_click(driver, submit_button)
     WebDriverWait(driver, 5).until(
         lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
     )
@@ -140,6 +140,7 @@ def test_feedback_consent_and_demo_confirmation(driver):
     assert driver.execute_script(
         "return JSON.parse(localStorage.getItem('ibadanAnthemLocalDiscussions') || '[]').length"
     ) == 1
+
 
 def install_runtime_error_probe(driver):
     driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {
