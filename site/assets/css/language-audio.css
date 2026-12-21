@@ -91,3 +91,14 @@
   .nav-links .language-control{margin-top:6px}
   .nav-links .language-control select{width:58%;max-width:190px}
 }
+
+/* Official Ibadan Lawa link and compact now-playing notification. */
+.community-audio .audio-track-meta{font-size:10px;color:var(--muted);margin:3px 0 0}
+.community-audio .audio-open-track{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:9px 14px;border-radius:999px;background:var(--green);color:#fff;font-size:11px;font-weight:900;text-decoration:none}
+.community-audio .audio-open-track:hover{background:var(--deep)}
+.community-audio.is-minimized .audio-track-meta{display:none}
+.community-audio.is-minimized .audio-dock-heading h2{max-width:185px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:680px){
+  .community-audio .audio-open-track{width:100%}
+  .community-audio.is-minimized{max-width:calc(100vw - 24px)}
+}
