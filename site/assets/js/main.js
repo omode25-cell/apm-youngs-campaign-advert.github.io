@@ -364,8 +364,8 @@
     name, party, role:"2027 senatorial candidate · " + district,
     seats:[district + " Senatorial District"]
   }));
-  // Official INEC provenance is retained in the data layer; source links are
-  // intentionally not rendered in the public subject cards.
+  // Official INEC provenance is retained with the candidate data. Register links
+  // are exposed in each legislative/local/ward seat detail for public verification.
   electionDirectory.presidential.candidateSource = "https://inecnigeria.org/elections/2027-general-elections-update";
   electionDirectory.governorship.candidateSource = "https://inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf";
 
