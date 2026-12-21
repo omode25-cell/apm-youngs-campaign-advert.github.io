@@ -45,6 +45,18 @@ def test_landing_navigation_and_gratitude(driver):
     driver.save_screenshot(str(ARTIFACTS / "desktop-home.png"))
 
 
+def test_walk_hashtag_discovery_panel_uses_official_anchor_tags(driver):
+    driver.get(BASE_URL)
+    assert "#OyoYouthforContinuity" in driver.find_element(By.TAG_NAME, "body").text
+    assert "#OyoYouthAppreciationWalk" in driver.find_element(By.TAG_NAME, "body").text
+    panel = driver.find_element(By.CSS_SELECTOR, ".related-hashtag-panel")
+    assert "Related hashtags discovered" in panel.text
+    assert driver.find_element(By.ID, "home-related-hashtags").is_displayed()
+    WebDriverWait(driver, 5).until(
+        lambda d: "not configured" in d.find_element(By.ID, "home-related-hashtag-state").text.lower()
+    )
+
+
 def test_four_languages_switch_and_persist(driver):
     driver.get(BASE_URL)
     menu = driver.find_element(By.CSS_SELECTOR, ".menu-toggle")
