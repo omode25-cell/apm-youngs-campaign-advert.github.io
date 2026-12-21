@@ -1,42 +1,34 @@
 # #OYOYOUTHMOB/LIZE
 
-Oyo Youth Appreciation & Civic Participation Platform
+Oyo Youth Appreciation & Civic Participation Platform.
 
-A community-led digital platform for youth appreciation, creativity, civic learning, feedback and local participation in Oyo State.
+Website: https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/
 
-## Website
+## Repository contents
+- `site/`: responsive public website and global design system.
+- `site/cloud-deploy/`: protected cloud deployment launch centre.
+- `backend/`: FastAPI API, Supabase Auth integration, PostgreSQL records, reporting and Meta sync.
+- `supabase/`: database migrations.
+- `infra/gcp/`: Google Cloud deployment helpers.
+- `docs/`: cloud, deployment, capacity and operations runbooks.
+- `.github/workflows/`: Pages deployment, validation, packaging and one-click Cloud Run deployment.
 
-https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/
+## Cloud architecture
+- Website: GitHub Pages.
+- API: Google Cloud Run.
+- Database and authentication: Supabase PostgreSQL and Supabase Auth.
+- File storage: Supabase Storage.
+- Secrets: Google Secret Manager.
+- Optional async/cache services: Redis/Valkey; provision separately when the worker workload is enabled.
 
-## What is included
+The Cloud Run deployment is initiated from the protected GitHub Actions workflow. Read [One-click Google Cloud deployment](docs/ONE_CLICK_GOOGLE_CLOUD_DEPLOYMENT.md) and complete its one-time identity and secret setup before pressing Run workflow. The website never receives cloud credentials.
 
-- `site/` — responsive website and global design system.
-- `site/assets/js/i18n.js` — language selector with English, Yorùbá, Saki Yorùbá and deep Yorùbá starter translations. Dialect translations still require fluent local review.
-- `site/assets/js/main.js` — navigation, registration and feedback flows.
-- `backend/` — FastAPI service for participant interest and feedback submissions, PostgreSQL storage and protected organiser summary endpoints.
-- `render.yaml` — Render Blueprint for the API and static site.
-- `colab/` — Google Colab workbenches for repository development and publishing.
-- `.github/workflows/` — GitHub Pages deployment, release validation and ZIP packaging.
-- `docs/` — client delivery, backend integration, localization and deployment guidance.
-
-## Run the frontend locally
-
-From the repository root:
-
+## Local development
+Frontend:
 ```bash
 python -m http.server 8000 --directory site
 ```
-
-Open http://localhost:8000.
-
-The frontend API URL is configured in `site/assets/js/config.js`. It is intentionally blank in the repository. With no API URL, the forms clearly operate in local-demo mode and store drafts only in the current browser. They do not send submissions to the project team.
-
-## Run the backend locally
-
-1. Create a PostgreSQL database.
-2. Copy `backend/.env.example` to `backend/.env` and fill in real values locally (never commit the file).
-3. Install dependencies and run the API:
-
+Backend:
 ```bash
 cd backend
 python -m venv .venv
@@ -45,49 +37,18 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8001
 ```
+Configure local values using `backend/.env.example`; never commit `.env` or credentials. The frontend API URL is in `site/assets/js/config.js` and remains blank until a verified API URL is deliberately configured.
 
-4. Check http://127.0.0.1:8001/api/v1/status.
-5. Set `window.APP_CONFIG.apiBaseUrl` in `site/assets/js/config.js` to `http://127.0.0.1:8001` for local integration testing.
+## Production ZIP
+The GitHub Actions workflow `Build cloud-ready production ZIP` packages the website, API source, Supabase migrations, Google Cloud deployment workflow and runbooks. Download its `ibadan-anthem-cloud-production` artifact from the successful workflow run. The ZIP contains source and deployment configuration; it does not contain credentials or provision cloud resources by itself.
 
-API endpoints:
-- `GET /api/v1/status`
-- `POST /api/v1/participants`
-- `POST /api/v1/feedback`
-- `GET /api/v1/admin/overview` (Bearer token)
-- `GET /api/v1/admin/feedback` (Bearer token)
+## Important production gates
+- Complete Google Cloud billing, Workload Identity Federation, runtime service-account IAM and Secret Manager setup.
+- Configure Supabase URL, database connection, Auth and Storage policies; apply reviewed migrations.
+- Configure the verified public API URL in the frontend and test actual submissions.
+- Configure Meta credentials/permissions and payment provider live credentials separately.
+- Add named admin accounts, RBAC, MFA, audit trails, rate limiting, backups, restore tests and privacy/retention controls.
+- Run staged load and endurance tests before making capacity claims. The 20,000-user profile is a test target, not a measured result.
+- Do not collect political affiliation or use participant records for political targeting.
 
-Run backend tests:
-
-```bash
-cd backend
-pytest -q
-```
-
-## Deploy
-
-Read [the deployment runbook](docs/DEPLOYMENT_RUNBOOK.md) before deploying. GitHub Pages serves the static frontend only. The API requires a separately provisioned PostgreSQL database and Render environment variables. A blank frontend API URL is deliberate until the API is live and verified.
-
-The GitHub Actions release workflow packages the complete repository as a downloadable ZIP artifact. The validation workflow checks Python compilation, backend tests, JavaScript syntax and required website files.
-
-## Important production limitations
-
-The merged code is a tested application foundation, not a fully commissioned production service. Before accepting real registrations:
-- Provision PostgreSQL and configure Render secrets.
-- Configure the frontend API URL and test real submissions end-to-end.
-- Replace the bootstrap single-token admin access with named administrator accounts, roles and secure session management.
-- Add production rate limiting, abuse monitoring, audit logs, database migrations, backups, retention/deletion workflows and security review.
-- Obtain appropriate consent and publish a reviewed privacy notice.
-- Supply only music and creative assets the project is authorised to use. The Wale Waves audio file has not been supplied.
-- Obtain fluent Saki and deep Yorùbá review.
-- Obtain written permission before claiming government/agency endorsement or using official marks.
-
-The initiative is independent and community-led. It can recognise public service and invite civic participation, but does not claim to represent every young person or promote a candidate or party. Do not collect political affiliation or use participant data for political persuasion.
-
-
-## 20,000-user cloud readiness (staging only)
-
-The repository includes a Google Cloud Run deployment helper and a Locust API load profile for a nonpartisan community-information service. See docs/20K_CLOUD_CAPACITY_PLAN.md. The load test writes test registrations and must run only against a dedicated disposable staging database. It is not evidence of 20,000-user capacity until the test is executed and cloud metrics are reviewed.
-
-- Deploy helper: infra/gcp/deploy-cloud-run.sh
-- Load profile: qa/load/locustfile_20k.py
-- Guarded load-test runner: scripts/run_20k_staging_load_test.sh
+The platform is independent, nonpartisan and community-led. Do not imply government endorsement without written permission.
