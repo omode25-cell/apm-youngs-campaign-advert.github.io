@@ -49,14 +49,14 @@ jobs:
         run: pytest -q
       - name: Frontend JavaScript syntax
         run: |
-          node --check site/assets/js/main.js
-          node --check site/assets/js/i18n.js
-          node --check site/assets/js/config.js
-          node --check site/assets/js/home-meta.js
+          for file in site/assets/js/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
       - name: Landing page, design, language, form and asset audit
         run: python scripts/release_readiness.py
       - name: Backend security lint
-        run: bandit -q -r backend -x backend/test_main.py
+        run: bandit -q -r backend -x backend/test_main.py,backend/test_payments.py
       - name: Dependency vulnerability audit
         run: pip-audit -r backend/requirements.txt
       - name: Build distributable ZIP
@@ -73,8 +73,10 @@ jobs:
           required = {
               "site/index.html", "site/assets/css/global.css",
               "site/assets/js/main.js", "site/assets/js/i18n.js",
-              "site/assets/js/config.js", "site/assets/js/home-meta.js", "backend/main.py",
-              "backend/test_main.py", "render.yaml",
+              "site/assets/js/config.js", "site/assets/js/home-meta.js",
+              "site/assets/js/community-dashboard.js", "site/payment-return/index.html",
+              "backend/main.py", "backend/payments.py", "backend/test_main.py",
+              "backend/test_payments.py", "backend/PAYMENTS.md", "render.yaml",
               "docs/DEPLOYMENT_RUNBOOK.md",
           }
           with ZipFile("dist/oyo-youth-appreciation-release.zip") as archive:
