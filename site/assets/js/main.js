@@ -265,8 +265,28 @@
 
   // Expandable election directory. One level remains open at a time.
   const electionDirectory = {
-    presidential:{kicker:"LEVEL 01 · FEDERAL EXECUTIVE",title:"President of the Federal Republic of Nigeria",copy:"The President leads the Federal Executive, serves as Head of State and Government, and is elected to serve the whole federation.",scope:"One national presidential office. The running-mate and candidate profile fields will be displayed when official nomination information is verified.",seats:["President of the Federal Republic of Nigeria"],candidateNote:"Presidential candidate names, running mates, party affiliations and manifestos are pending official nomination and verification."},
-    governorship:{kicker:"LEVEL 02 · OYO STATE EXECUTIVE",title:"Governor and Deputy Governor",copy:"The Governor leads the Oyo State Executive and is responsible for state administration, policy direction and oversight of ministries and agencies. The Deputy Governor serves in accordance with the Constitution.",scope:"One Oyo State governorship contest, with the associated deputy-governor nomination.",seats:["Governor of Oyo State","Deputy Governor of Oyo State"],candidateNote:"Candidate and running-mate details will be added after official party nomination and INEC publication."},
+    presidential:{
+      kicker:"LEVEL 01 · FEDERAL EXECUTIVE",
+      title:"President and Vice-President of Nigeria",
+      copy:"The President is Head of State and Government. The Vice-President serves as the President’s constitutional deputy.",
+      scope:"Current federal executive leadership · 2023–2027 term.",
+      seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"],
+      profiles:[
+        {seat:"President of the Federal Republic of Nigeria",name:"Bola Ahmed Tinubu",role:"President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photo:"https://statehouse.gov.ng/wp-content/uploads/2025/07/bola-tinubu.jpg",photoAlt:"Official State House portrait of President Bola Ahmed Tinubu",bio:"Bola Ahmed Tinubu is a professional accountant and former senior executive at Mobil Oil Producing, Nigeria, where he rose to Treasurer. He served as Governor of Lagos State from 1999 to 2007 and assumed office as Nigeria’s 16th President on 29 May 2023.",achievements:["Served two terms as Governor of Lagos State (1999–2007).","The State House records the signing of tax and fiscal policy legislation as part of his administration’s federal reform programme."],partner:"Current Vice-President and 2023 running mate: Senator Kashim Shettima.",source:"https://statehouse.gov.ng/team/bola-ahmed-tinubu/"},
+        {seat:"Vice-President of the Federal Republic of Nigeria",name:"Kashim Shettima",role:"Vice-President of the Federal Republic of Nigeria",party:"All Progressives Congress (APC)",photo:"https://statehouse.gov.ng/wp-content/uploads/2025/07/kashim-shettima.jpg",photoAlt:"Official State House portrait of Vice-President Kashim Shettima",bio:"Kashim Shettima is an agricultural economist. He earned a BSc in Agricultural Economics from the University of Maiduguri and an MSc from the University of Ibadan. Before national office, he worked in banking, served as a Borno State commissioner, governed Borno State from 2011 to 2019 and represented Borno Central in the Senate from 2019.",achievements:["Rose to General Manager at Zenith Bank before entering public service.","Served as Governor of Borno State for two terms (2011–2019).","Served as Senator for Borno Central (2019–2023) before becoming Vice-President."],partner:"Current President and 2023 ticket partner: Bola Ahmed Tinubu.",source:"https://statehouse.gov.ng/team/kashim-shettima/"}
+      ]
+    },
+    governorship:{
+      kicker:"LEVEL 02 · OYO STATE EXECUTIVE",
+      title:"Governor and Deputy Governor of Oyo State",
+      copy:"The Governor leads the Oyo State Executive. The Deputy Governor serves as the state’s constitutional deputy.",
+      scope:"Current Oyo State executive leadership · 2023–2027 term.",
+      seats:["Governor of Oyo State","Deputy Governor of Oyo State"],
+      profiles:[
+        {seat:"Governor of Oyo State",name:"Oluseyi Abiodun Makinde",role:"Executive Governor of Oyo State",party:"People’s Democratic Party (PDP)",photo:"https://oyostate.gov.ng/wp-content/uploads/2020/08/seyimakinde.jpg",photoAlt:"Official Oyo State Government portrait of Governor Seyi Makinde",bio:"Oluseyi Abiodun Makinde is an electrical engineer and business executive from Ibadan. He graduated in Electrical Engineering from the University of Lagos in 1990, worked in the oil and gas sector and founded Makon Engineering and Technical Services. He has served as Governor of Oyo State since 29 May 2019.",achievements:["Established Makon Engineering and Technical Services after working as an engineer in the oil and gas sector.","The Oyo State Government profile records his 2019 election as Governor and lists public-service and professional recognitions."],partner:"Current Deputy Governor: Barrister Bayo Lawal.",source:"https://oyostate.gov.ng/meet-gov-seyi-makinde/"},
+        {seat:"Deputy Governor of Oyo State",name:"Barrister Bayo Lawal",role:"Deputy Governor of Oyo State",party:"People’s Democratic Party (PDP) administration",photo:"https://officeofthegovernor.oyostate.gov.ng/wp-content/uploads/2020/10/Barrister-Bayo-Lawal-1000x960.jpg",photoAlt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal",bio:"Barrister Bayo Lawal is a Nigerian lawyer and public administrator. He previously served as Attorney-General of Oyo State and was sworn in as Deputy Governor in July 2022. Radio Nigeria reports that he holds degrees in Economics and Law from the University of Ibadan.",achievements:["Served as Attorney-General of Oyo State before becoming Deputy Governor.","Has served as Deputy Governor since July 2022."],partner:"Current Governor: Engr. Oluseyi Abiodun Makinde.",source:"https://officeofthegovernor.oyostate.gov.ng/team/barrister-bayo-lawal/"}
+      ]
+    },
     senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats, organised by district.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Each district will have its own candidate profile, party, portrait and verified source when official nominations are available."},
     reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"Federal constituency representation",copy:"Members of the House of Representatives represent federal constituencies and participate in national law-making, oversight and constituency representation.",scope:"Federal constituency seats across Oyo State. The constituency names and boundaries will be loaded from the verified INEC directory.",seats:["Federal constituency records — official names pending verification"],candidateNote:"Each verified constituency record will expand to show its candidates, party affiliations, subject photographs and source references."},
     assembly:{kicker:"LEVEL 05 · OYO STATE LEGISLATURE",title:"Oyo State House of Assembly",copy:"Members of the Oyo State House of Assembly represent state constituencies, make laws for the state and perform oversight of the state executive.",scope:"State Assembly constituency seats. The official constituency register will be used to avoid publishing incorrect or outdated seat names.",seats:["Oyo State Assembly constituency records — official names pending verification"],candidateNote:"Candidate profiles will be grouped by constituency after verification against official nomination records."},
@@ -336,51 +356,96 @@
 
       const gallery = document.createElement("section");
       gallery.className = "election-subject-gallery";
-      gallery.setAttribute("aria-label", "Subject photograph carousel");
+      gallery.setAttribute("aria-label", "Current executive leadership photo carousel");
       const galleryHeading = document.createElement("div");
       galleryHeading.className = "election-gallery-heading";
       const galleryTitle = document.createElement("b");
-      galleryTitle.textContent = "Subject gallery";
+      galleryTitle.textContent = item.profiles ? "Current executive leadership" : "Subject gallery";
       const galleryCaption = document.createElement("span");
-      galleryCaption.textContent = "Photographs from the existing project image collection";
+      galleryCaption.textContent = item.profiles ? "Official portraits · select an office below" : "Photographs from the existing project image collection";
       galleryHeading.append(galleryTitle, galleryCaption);
+      const galleryImages = item.profiles || subjectCarouselImages;
       const track = document.createElement("div");
       track.className = "election-gallery-track";
       const image = document.createElement("img");
-      image.src = subjectCarouselImages[0].src;
-      image.alt = subjectCarouselImages[0].alt;
       image.loading = "lazy";
       const imageFrame = document.createElement("div");
       imageFrame.className = "election-gallery-frame";
       imageFrame.append(image);
+      const imageCaption = document.createElement("p");
+      imageCaption.className = "election-gallery-image-caption";
       const controls = document.createElement("div");
       controls.className = "election-gallery-controls";
       const prev = document.createElement("button");
       prev.type = "button";
       prev.className = "election-gallery-prev";
-      prev.setAttribute("aria-label", "Previous subject photograph");
+      prev.setAttribute("aria-label", "Previous leadership photograph");
       prev.textContent = "←";
       const count = document.createElement("span");
       count.className = "election-gallery-count";
-      count.textContent = "01 / " + String(subjectCarouselImages.length).padStart(2, "0");
       const next = document.createElement("button");
       next.type = "button";
       next.className = "election-gallery-next";
-      next.setAttribute("aria-label", "Next subject photograph");
+      next.setAttribute("aria-label", "Next leadership photograph");
       next.textContent = "→";
       controls.append(prev, count, next);
       let imageIndex = 0;
-      const showImage = delta => {
-        imageIndex = (imageIndex + delta + subjectCarouselImages.length) % subjectCarouselImages.length;
-        image.src = subjectCarouselImages[imageIndex].src;
-        image.alt = subjectCarouselImages[imageIndex].alt;
-        count.textContent = String(imageIndex + 1).padStart(2, "0") + " / " + String(subjectCarouselImages.length).padStart(2, "0");
+      const setImage = index => {
+        imageIndex = (index + galleryImages.length) % galleryImages.length;
+        const photo = galleryImages[imageIndex];
+        image.hidden = false;
+        image.src = photo.photo || photo.src;
+        image.alt = photo.photoAlt || photo.alt;
+        imageCaption.textContent = photo.name ? photo.name + " · " + photo.role : photo.alt;
+        count.textContent = String(imageIndex + 1).padStart(2, "0") + " / " + String(galleryImages.length).padStart(2, "0");
       };
-      prev.addEventListener("click", () => showImage(-1));
-      next.addEventListener("click", () => showImage(1));
+      image.addEventListener("error", () => {
+        image.hidden = true;
+        imageCaption.textContent = "This official portrait could not be loaded. Open the source profile below to view the verified record.";
+      });
+      prev.addEventListener("click", () => setImage(imageIndex - 1));
+      next.addEventListener("click", () => setImage(imageIndex + 1));
       track.append(imageFrame);
-      gallery.append(galleryHeading, track, controls);
+      gallery.append(galleryHeading, track, imageCaption, controls);
+      if (galleryImages.length < 2) controls.hidden = true;
+      setImage(0);
 
+      const profileInformation = document.createElement("section");
+      profileInformation.className = "election-officeholder-profile";
+      const addProfileSection = (headingText, bodyText) => {
+        const section = document.createElement("section");
+        section.className = "election-profile-section";
+        const heading = document.createElement("h4");
+        heading.textContent = headingText;
+        const body = document.createElement("p");
+        body.textContent = bodyText;
+        section.append(heading, body);
+        profileInformation.append(section);
+      };
+      const renderProfile = profile => {
+        profileInformation.replaceChildren();
+        if (!profile) {
+          profileInformation.hidden = true;
+          candidate.hidden = false;
+          return;
+        }
+        profileInformation.hidden = false;
+        candidate.hidden = true;
+        const party = document.createElement("p");
+        party.className = "election-officeholder-party";
+        party.textContent = "CURRENT OFFICE-HOLDER · PARTY: " + profile.party;
+        profileInformation.append(party);
+        addProfileSection("Biography", profile.bio);
+        addProfileSection("Documented public record and achievements", profile.achievements.join(" "));
+        addProfileSection("Current executive partner", profile.partner);
+        const source = document.createElement("a");
+        source.className = "election-profile-source";
+        source.href = profile.source;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "View official profile and source ↗";
+        profileInformation.append(source);
+      };
       const back = document.createElement("button");
       back.type = "button";
       back.className = "election-seat-back";
@@ -391,7 +456,7 @@
         const active = seats.querySelector(".election-seat-card[aria-pressed='true']");
         if (active) active.focus();
       });
-      detail.append(back, intro, candidate, gallery);
+      detail.append(back, gallery, intro, profileInformation, candidate);
 
       item.seats.forEach((seat, index) => {
         const option = document.createElement("option");
@@ -406,10 +471,20 @@
           return;
         }
         const seat = item.seats[selectedIndex];
-        title.textContent = seat;
+        const profile = item.profiles?.find(entry => entry.seat === seat) || null;
+        title.textContent = profile ? profile.name + " — " + profile.role : seat;
         detail.hidden = false;
-        imageIndex = 0;
-        showImage(0);
+        if (profile) {
+          const profileIndex = item.profiles.indexOf(profile);
+          setImage(profileIndex);
+          copy.textContent = profile.bio;
+          scope.textContent = "CURRENT OFFICE-HOLDER · " + profile.role;
+        } else {
+          setImage(0);
+          copy.textContent = item.copy;
+          scope.textContent = item.scope;
+        }
+        renderProfile(profile);
       });
       seatLabel.htmlFor = "election-seat-select-" + key;
       seatSelector.id = "election-seat-select-" + key;
