@@ -606,7 +606,7 @@
         );
         upcomingSection.hidden = records.length === 0;
         if (!records.length) return;
-        records.forEach(record => {
+        records.forEach((record, recordIndex) => {
           const card = document.createElement("article");
           card.className = "election-upcoming-card";
           const party = document.createElement("span");
@@ -623,6 +623,46 @@
             mate.textContent = record.runningMate;
             card.append(mate);
           }
+
+          const view = document.createElement("button");
+          view.type = "button";
+          view.className = "election-candidate-view";
+          view.textContent = "View candidate details";
+          view.setAttribute("aria-expanded", "false");
+          const candidateDetails = document.createElement("section");
+          candidateDetails.className = "election-candidate-details";
+          candidateDetails.hidden = true;
+          candidateDetails.setAttribute("aria-live", "polite");
+          candidateDetails.setAttribute("aria-label", "Candidate information for " + record.name);
+          const detailsHeading = document.createElement("h6");
+          detailsHeading.textContent = "Candidate information";
+          const detailsGrid = document.createElement("dl");
+          detailsGrid.className = "election-candidate-facts";
+          const addFact = (labelText, valueText) => {
+            const group = document.createElement("div");
+            const label = document.createElement("dt");
+            label.textContent = labelText;
+            const value = document.createElement("dd");
+            value.textContent = valueText;
+            group.append(label, value);
+            detailsGrid.append(group);
+          };
+          addFact("Candidate", record.name);
+          addFact("Party", record.party);
+          addFact("Office / role", record.role);
+          addFact("Constituency / seat", seat);
+          if (record.runningMate) addFact("Ticket information", record.runningMate);
+          const sourceNote = document.createElement("p");
+          sourceNote.className = "election-candidate-source-note";
+          sourceNote.textContent = "Candidate name, party and seat are shown from the recorded INEC register entry. A biography, personal photograph and additional claims are not displayed unless independently verified and supplied.";
+          candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
+          view.addEventListener("click", () => {
+            const opening = candidateDetails.hidden;
+            candidateDetails.hidden = !opening;
+            view.setAttribute("aria-expanded", String(opening));
+            view.textContent = opening ? "Close candidate details" : "View candidate details";
+          });
+          card.append(view, candidateDetails);
           upcomingList.append(card);
         });
       };
