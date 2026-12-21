@@ -55,12 +55,15 @@ jobs:
               raise SystemExit(f"Static package validation failed: {len(missing)} missing local reference(s).")
           print("Static website entry point and local references validated.")
           PY
+      - name: Check application JavaScript syntax
+        run: node --check site/assets/js/main.js
       - name: Assemble static production package
         shell: bash
         run: |
           rm -rf dist/production
           mkdir -p dist/production
           cp -a site/. dist/production/
+          find dist/production -type f \\( -name '*.before-*' -o -name '.gitkeep' -o -name '.DS_Store' \\) -delete
           cat > dist/production/PRODUCTION-DEPLOYMENT.txt <<'EOF'
           IBADAN ANTHEM — STATIC PRODUCTION PACKAGE
 
