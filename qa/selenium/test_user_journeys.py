@@ -233,6 +233,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
                for card in senate_cards)
     senate_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-senate .election-register-source")
     assert "final-list-oyo-senatorial-districts.pdf" in senate_link.get_attribute("href")
+    assert not driver.find_element(By.CSS_SELECTOR, "#election-detail-senate .election-subject-gallery").is_displayed()
 
     reps = driver.find_element(By.CSS_SELECTOR, '[data-election-level="reps"]')
     human_click(driver, reps.find_element(By.TAG_NAME, "summary"))
