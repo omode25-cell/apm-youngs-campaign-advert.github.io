@@ -98,7 +98,7 @@ def test_registration_consent_and_demo_confirmation(driver):
     name.send_keys("Synthetic Youth Leader 0001")
     email.send_keys("leader0001@example.com")
     human_click(driver, consent)
-    human_click(driver, form.find_element(By.CSS_SELECTOR, "button[type='submit']"))
+    human_click(driver, form.find_element(By.TAG_NAME, "button"))
     WebDriverWait(driver, 5).until(
         EC.text_to_be_present_in_element((By.ID, "formStatus"), "device only")
     )
