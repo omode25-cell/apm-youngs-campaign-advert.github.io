@@ -45,6 +45,10 @@ jobs:
               raise SystemExit("\n".join(missing))
           print("All local website references resolve.")
           PY
+      - name: Set up backend Python version
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Validate JavaScript and backend
         run: |
           for file in site/assets/js/*.js; do node --check "$file"; done
