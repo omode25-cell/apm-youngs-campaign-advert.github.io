@@ -287,9 +287,9 @@
         {seat:"Deputy Governor of Oyo State",name:"Barrister Bayo Lawal",role:"Deputy Governor of Oyo State",party:"People’s Democratic Party (PDP) · current Oyo State executive ticket",photos:[{src:"https://officeofthegovernor.oyostate.gov.ng/wp-content/uploads/2020/10/Barrister-Bayo-Lawal-1000x960.jpg",alt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal"},{src:"https://cdn.businessday.ng/2022/07/Bayo-Lawal.jpg",alt:"Deputy Governor Bayo Lawal at his 2022 swearing-in ceremony"},{src:"https://i0.wp.com/www.westernpost.ng/wp-content/uploads/2022/07/seyi_amakinde_2885276325741827000_4257372073_6_1440x959.jpg?resize=780%2C519&ssl=1",alt:"Deputy Governor Bayo Lawal with Governor Seyi Makinde at the 2022 swearing-in"}],photoAlt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal",bio:"Barrister Bayo Lawal is a Nigerian lawyer and public administrator. He previously served as Attorney-General of Oyo State and was sworn in as Deputy Governor in July 2022. Radio Nigeria reports that he holds degrees in Economics and Law from the University of Ibadan.",achievements:["Served as Attorney-General of Oyo State before becoming Deputy Governor.","Has served as Deputy Governor since July 2022."],partner:"Current Governor: Engr. Oluseyi Abiodun Makinde.",source:"https://officeofthegovernor.oyostate.gov.ng/team/barrister-bayo-lawal/"}
       ]
     },
-    senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats · 2027 INEC final candidate list.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Candidates below are transcribed from INEC’s 2027 final senatorial candidate list. Candidate photographs are not supplied by this register.",registerUrl:"https://www.inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf",registerLabel:"Open official INEC 2027 senatorial register ↗"},
-    reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"Federal constituency representation",copy:"Members of the House of Representatives represent federal constituencies and participate in national law-making, oversight and constituency representation.",scope:"14 Oyo State federal constituencies · 2027 INEC final candidate list.",seats:["Afijio / Oyo East / Oyo West / Atiba","Akinyele / Lagelu","Egbeda / Ona-Ara","Ibadan North","Ibadan North East / Ibadan South East","Ibadan North West / Ibadan South West","Ibarapa Central / Ibarapa North","Ido / Ibarapa East","Irepo / Oorelope / Olorunsogo","Iseyin / Itesiwaju / Kajola / Iwajowa","Ogbomoso North / Ogbomoso South / Oriire","Ogo Oluwa / Surulere","Oluyole","Saki East / Saki West / Atisbo"],candidateNote:"The complete 2027 candidate names, party affiliations and official remarks are in the INEC register. Open the source document and select the Oyo section for the selected constituency.",registerUrl:"https://www.inecnigeria.org/documents/uploads/2026/10/c45831d4-7d94-4bff-8af2-bd6f1c8b1b78-final-list-oyo-house-of-representatives.pdf",registerLabel:"Open official INEC 2027 House of Representatives register ↗"},
-    assembly:{kicker:"LEVEL 05 · OYO STATE LEGISLATURE",title:"Oyo State House of Assembly",copy:"Members of the Oyo State House of Assembly represent state constituencies, make laws for the state and perform oversight of the state executive.",scope:"Oyo State constituency candidates · 2027 INEC final list.",seats:["Oyo State House of Assembly · 2027 official candidate register"],candidateNote:"INEC’s 2027 final State Houses of Assembly register contains the official Oyo candidate entries, constituency labels, party affiliations and remarks. The register is the source of truth; names should not be copied from party announcements or unofficial lists.",registerUrl:"https://inecnigeria.org/documents/2027%20FINAL%20LIST%20-%20STATE%20HOUSES%20OF%20ASSEMBLY%20(1).pdf",registerLabel:"Open official INEC 2027 State Assembly register ↗"},
+    senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats · 2027 INEC final candidate list.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Only APM candidates recorded in INEC’s final 2027 senatorial register are displayed here. Candidate photographs are not supplied by the register.",registerUrl:"https://www.inecnigeria.org/documents/uploads/2026/10/c7bcba45-c7eb-49a1-8cc9-89d14062dce5-final-list-oyo-senatorial-districts.pdf",registerLabel:"Open official INEC 2027 senatorial register ↗"},
+    reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"Federal constituency representation",copy:"Members of the House of Representatives represent federal constituencies and participate in national law-making, oversight and constituency representation.",scope:"14 Oyo State federal constituencies · 2027 INEC final candidate list.",seats:["Afijio / Oyo East / Oyo West / Atiba","Akinyele / Lagelu","Egbeda / Ona-Ara","Ibadan North","Ibadan North East / Ibadan South East","Ibadan North West / Ibadan South West","Ibarapa Central / Ibarapa North","Ido / Ibarapa East","Irepo / Oorelope / Olorunsogo","Iseyin / Itesiwaju / Kajola / Iwajowa","Ogbomoso North / Ogbomoso South / Oriire","Ogo Oluwa / Surulere","Oluyole","Saki East / Saki West / Atisbo"],candidateNote:"Only APM candidates recorded in INEC’s final 2027 House of Representatives register are displayed here, grouped by federal constituency.",registerUrl:"https://www.inecnigeria.org/documents/uploads/2026/10/c45831d4-7d94-4bff-8af2-bd6f1c8b1b78-final-list-oyo-house-of-representatives.pdf",registerLabel:"Open official INEC 2027 House of Representatives register ↗"},
+    assembly:{kicker:"LEVEL 05 · OYO STATE LEGISLATURE",title:"Oyo State House of Assembly",copy:"Members of the Oyo State House of Assembly represent state constituencies, make laws for the state and perform oversight of the state executive.",scope:"Oyo State constituency candidates · 2027 INEC final list.",seats:["Afijio","Akinyele I","Akinyele II","Atiba","Egbeda","Ibadan North East I","Ibadan North I","Ibadan North II","Ibadan North West","Ibadan North-East II","Ibadan South West II","Ibadan South-East I","Ibadan South-East II","Ibadan South-West I","Ibarapa East","Ibarapa Central / Ibarapa North","Ido","Irepo / Olorunsogo","Iseyin / Itesiwaju","Iwajowa","Kajola","Lagelu","Ogbomoso North","Ogbomoso South","Ogo-Oluwa / Surulere","Oluyole","Ona-Ara","Oorelope","Oriire","Oyo West / Oyo East","Saki East and Atisbo","Saki West"],candidateNote:"Only APM candidates recorded in INEC’s final 2027 Oyo State House of Assembly register are displayed, grouped by constituency. The INEC register is the reference for spelling and constituency.",registerUrl:"https://www.inecnigeria.org/documents/uploads/2026/11/a752f3ef-224f-4d5b-8ffb-fbfe23436e4a-final-list-oyo-state-house-of-assembly.pdf",registerLabel:"Open official INEC 2027 Oyo State Assembly register ↗"},
     local:{kicker:"LEVEL 06 · LOCAL GOVERNMENT",title:"Local Government Areas of Oyo State",copy:"Explore all 33 Local Government Areas in Oyo State. This is an administrative directory, not a claim that INEC conducts local council elections.",scope:"33 Local Government Areas · administrative directory.",seats:["Afijio","Akinyele","Atiba","Atisbo","Egbeda","Ibadan North","Ibadan North East","Ibadan North West","Ibadan South East","Ibadan South West","Ibarapa Central","Ibarapa East","Ibarapa North","Ido","Irepo","Iseyin","Itesiwaju","Iwajowa","Kajola","Lagelu","Ogbomoso North","Ogbomoso South","Ogo Oluwa","Olorunsogo","Oluyole","Ona Ara","Oorelope","Oriire","Oyo East","Oyo West","Saki East","Saki West","Surulere"],candidateNote:"Selected LGA administrative area. OYSIEC announced its final chairmanship and councillorship candidate list for the 29 December 2026 council elections on 27 October 2026; the detailed list was directed to be displayed at OYSIEC offices. INEC’s 2023 Oyo RAC document is the reference for ward / Registration Area names and centre details. Candidate names are not entered here until the downloadable or displayed official register can be checked.",registerUrl:"https://oysiec.org/blog/oysiec-releases-final-list-of-candidates-for-december-29-elections-4",registerLabel:"Open OYSIEC official 2026 candidate-list announcement ↗",registerExtraUrl:"https://www.inecnigeria.org/documents/resources/rac/OYO.pdf",registerExtraLabel:"Open INEC Oyo ward and Registration Area directory ↗"},
     wards:{kicker:"LEVEL 07 · WARD REPRESENTATION",title:"Ward-level community directory",copy:"Select an LGA to locate its Registration Areas (electoral wards). The official INEC 2023 Oyo RAC document lists ward names and their Registration Area Centre details.",scope:"351 Registration Areas across 33 LGAs · INEC 2023 delimitation and logistics register.",seats:["Afijio","Akinyele","Atiba","Atisbo","Egbeda","Ibadan North","Ibadan North East","Ibadan North West","Ibadan South East","Ibadan South West","Ibarapa Central","Ibarapa East","Ibarapa North","Ido","Irepo","Iseyin","Itesiwaju","Iwajowa","Kajola","Lagelu","Ogbomoso North","Ogbomoso South","Ogo Oluwa","Olorunsogo","Oluyole","Ona Ara","Oorelope","Oriire","Oyo East","Oyo West","Saki East","Saki West","Surulere"],candidateNote:"The selected LGA is the parent area for its wards. INEC’s 2023 Oyo RAC document lists the Registration Area (ward) names and centre details; INEC’s 2023 election report records 351 Registration Areas across Oyo State. Polling-unit assignments and voter-register records are separate and should be checked through INEC’s live voter services. For 2026 local chairmanship and councillorship nominations, the responsible authority is OYSIEC.",registerUrl:"https://www.inecnigeria.org/documents/resources/rac/OYO.pdf",registerLabel:"Open official INEC Oyo ward / Registration Area register ↗",registerExtraUrl:"https://oysiec.org/blog/oysiec-releases-final-list-of-candidates-for-december-29-elections-4",registerExtraLabel:"Open OYSIEC 2026 local-election candidate-list announcement ↗"}
   };
@@ -364,6 +364,60 @@
     name, party, role:"2027 senatorial candidate · " + district,
     seats:[district + " Senatorial District"]
   }));
+
+  // APM-only candidate records transcribed from the official INEC 2027 Oyo registers.
+  electionDirectory.reps.upcomingCandidates = [
+    ["ASHAMU NURUDEEN TEMILOLU","Afijio / Oyo East / Oyo West / Atiba"],
+    ["ADEGOKE TOHEEB ADEKUNLE","Akinyele / Lagelu"],
+    ["OLADIMEJI EZEKIEL TEMITOPE","Egbeda / Ona-Ara"],
+    ["OYEKUNLE FOLA SUNDAY","Ibadan North"],
+    ["ADIGUN ABASS ADEKUNLE","Ibadan North East / Ibadan South East"],
+    ["FAGBEMI STEPHEN AKINTOMIDE","Ibadan North West / Ibadan South West"],
+    ["ADEPOJU ANTHONY ADEBAYO","Ibarapa Central / Ibarapa North"],
+    ["ADEDEJI KOLAWOLE SHEU","Ido / Ibarapa East"],
+    ["ONI ABIODUN JOHN","Irepo / Oorelope / Olorunsogo"],
+    ["OYEDEJI NAJIMDEEN OYESHINA","Iseyin / Itesiwaju / Kajola / Iwajowa"],
+    ["ADISA-OKE JOHN ABISOYE","Ogbomoso North / Ogbomoso South / Oriire"],
+    ["OJO SUNDAY MAKAJUOLA","Ogo Oluwa / Surulere"],
+    ["OLATUNJI AKEEM AKINWALE","Oluyole"],
+    ["ADEBISI ADENIYI OLABODE","Saki East / Saki West / Atisbo"]
+  ].map(([name, seat]) => ({name, party:"APM", role:"APM House of Representatives candidate · 2027", seats:[seat]}));
+
+  electionDirectory.assembly.upcomingCandidates = [
+    ["OYEWO OLUWASEUN","Afijio"],
+    ["ABIOLA MONSURU OLALEKAN","Akinyele I"],
+    ["OLALERE SOLOMON","Akinyele II"],
+    ["OYEKOLA GBENGA","Atiba"],
+    ["BABALOLA OLASUNKANMI SAMSON","Egbeda"],
+    ["BABALOLA ABIODUN","Ibadan North East I"],
+    ["OLAJIDE PAT OLUFUNKE COMFORTER","Ibadan North I"],
+    ["ADEBAYO BABAJIDE GABRIEL","Ibadan North II"],
+    ["GBOLAHAN OLAYINKA ADEWALE","Ibadan North West"],
+    ["AKINLOYE YERIMA ABDULRAZAQ ROGER","Ibadan North-East II"],
+    ["OLAKUNLE AKINSETE","Ibadan South West II"],
+    ["AKANDE MODIU OPEYEMI","Ibadan South-East I"],
+    ["OLAYINKA OMIKUNLE AYOBAMI","Ibadan South-East II"],
+    ["ADEBISI YUSUF OLADENI","Ibadan South-West I"],
+    ["ADEBO EDWARD OGUNDOYIN","Ibarapa East"],
+    ["LAWAL LATEEF ADEBARE","Ibarapa Central / Ibarapa North"],
+    ["OMOTOSHO OLAYINKA RAFIU","Ido"],
+    ["SALIU SARAF ADEEN AYINDE","Irepo / Olorunsogo"],
+    ["ADEFABI DASOLA FADIRAN","Iseyin / Itesiwaju"],
+    ["BELLO TAJUDEEN OLUFEMI","Iwajowa"],
+    ["GEORGE OLUGBENGA ADETUNJI","Kajola"],
+    ["OLAJIDE AKINTUNDE EMMANUEL","Lagelu"],
+    ["MICHEAL OLUBISI MARGARET","Ogbomoso North"],
+    ["ONAOLAPO SANJO ADEDOYIN","Ogbomoso South"],
+    ["OGUNDARE ABIDEEN ADEOYE","Ogo-Oluwa / Surulere"],
+    ["AKINTAYO WAHEED KOLAWOLE","Oluyole"],
+    ["FADEYI ABIODUN ADEREMI","Ona-Ara"],
+    ["JIMOH ADISA OLABISI","Oorelope"],
+    ["OGUNDELE JOHNSON AKINTOLA","Oriire"],
+    ["RAHAMAN OLORUNPOTO CEPHAS","Oyo West / Oyo East"],
+    ["SAMINU RILIWAN GBADAMOSI","Saki East and Atisbo"],
+    ["SALAUDEEN KABEER ADEBAYO","Saki West"]
+  ].map(([name, seat]) => ({name, party:"APM", role:"APM Oyo State House of Assembly candidate · 2027", seats:[seat]}));
+
   // Official INEC provenance is retained with the candidate data. Register links
   // are exposed in each legislative/local/ward seat detail for public verification.
   electionDirectory.presidential.candidateSource = "https://inecnigeria.org/elections/2027-general-elections-update";
@@ -453,9 +507,9 @@
       const upcomingHeading = document.createElement("div");
       upcomingHeading.className = "election-upcoming-heading";
       const upcomingTitle = document.createElement("h4");
-      upcomingTitle.textContent = "UPCOMING ELECTION · 2027 CANDIDACY";
+      upcomingTitle.textContent = "APM · 2027 CANDIDATES";
       const upcomingNote = document.createElement("p");
-      upcomingNote.textContent = "INEC published final list for the 2027 election. This is separate from the current office-holder and their present party.";
+      upcomingNote.textContent = "This view shows APM candidates only, as listed in the official INEC 2027 final candidate registers. Current office-holder profiles are shown separately.";
       upcomingHeading.append(upcomingTitle, upcomingNote);
       const upcomingList = document.createElement("div");
       upcomingList.className = "election-upcoming-list";
@@ -533,7 +587,7 @@
       const renderUpcoming = (seat, profile) => {
         upcomingList.replaceChildren();
         const records = (item.upcomingCandidates || []).filter(record =>
-          record.seats.includes(seat)
+          record.party === "APM" && record.seats.includes(seat)
         );
         upcomingSection.hidden = records.length === 0;
         if (!records.length) return;
