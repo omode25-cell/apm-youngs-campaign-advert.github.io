@@ -114,7 +114,8 @@ def test_feedback_consent_and_demo_confirmation(driver):
     diagnostics = driver.execute_script("""const el=arguments[0]; const rect=el.getBoundingClientRect();
       return {disabled:el.disabled,readOnly:el.readOnly,display:getComputedStyle(el).display,
       visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,
-      width:rect.width,height:rect.height,formHTML:el.form?.outerHTML?.slice(0,1800)};""", discussion_input)
+      width:rect.width,height:rect.height,ancestors:(()=>{let n=el, a=[]; while(n){const r=n.getBoundingClientRect(),c=getComputedStyle(n);a.push({tag:n.tagName,id:n.id,cls:n.className,width:r.width,height:r.height,display:c.display,visibility:c.visibility,position:c.position});n=n.parentElement;} return a;})(),
+      formHTML:el.form?.outerHTML?.slice(0,1800)};""", discussion_input)
     print("Feedback textarea diagnostics:", diagnostics)
     driver.execute_script(
         "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', {bubbles:true}));",
