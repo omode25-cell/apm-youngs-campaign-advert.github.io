@@ -26,6 +26,28 @@ services:
         value: "5"
       - key: DB_CONNECT_TIMEOUT
         value: "5"
+      - key: PAYMENT_MODE
+        value: test
+      - key: PAYMENT_CALLBACK_URL
+        value: https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/payment-return/
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: FLUTTERWAVE_SECRET_KEY
+        sync: false
+      - key: FLW_WEBHOOK_HASH
+        sync: false
+      - key: MONNIFY_API_KEY
+        sync: false
+      - key: MONNIFY_SECRET_KEY
+        sync: false
+      - key: MONNIFY_CONTRACT_CODE
+        sync: false
+      - key: INTERSWITCH_CLIENT_ID
+        sync: false
+      - key: INTERSWITCH_CLIENT_SECRET
+        sync: false
+      - key: INTERSWITCH_ENVIRONMENT
+        value: sandbox
   - type: cron
     name: oyo-youth-meta-sync
     runtime: python
