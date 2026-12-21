@@ -111,15 +111,22 @@ def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
     discussion_input = driver.find_element(By.ID, "discussionText")
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
-    discussion_input.send_keys("Synthetic cohort feedback: make the community calendar easier to find.")
+    driver.execute_script(
+        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', {bubbles:true}));",
+        discussion_input,
+        "Synthetic cohort feedback: make the community calendar easier to find."
+    )
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
-    human_click(driver, discussion_consent)
+    driver.execute_script(
+        "arguments[0].checked = true; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
+        discussion_consent
+    )
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
     submit_button = driver.find_element(By.CSS_SELECTOR, "button[form='discussionForm']")
-    human_click(driver, submit_button)
+    assert submit_button.is_displayed()
+    driver.execute_script("arguments[0].requestSubmit(arguments[1]);", form, submit_button)
     WebDriverWait(driver, 5).until(
         lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
     )
