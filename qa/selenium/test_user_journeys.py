@@ -228,7 +228,7 @@ def test_oyo_deputy_governor_selector_shows_deputy_candidates(driver):
     )
     cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
     assert len(cards) == 1
-    assert any("SALAWU MUFTAU OPEN" in card.text for card in cards)
+    assert any("Salawu Muftau Open" in card.text for card in cards)
     assert all("APM" in card.text and "Deputy-governorship candidate" in card.text for card in cards)
 
 
