@@ -1739,3 +1739,51 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
   .election-level-item>summary{padding:15px 13px}
   .election-level-toggle{margin-left:47px}
 }
+
+
+/* Election directory: three-stage navigation — level, seat list, seat information. */
+.election-level-content [hidden]{display:none!important}
+.election-seat-menu{display:grid;gap:18px}
+.election-seat-menu-heading{display:grid;gap:6px}
+.election-seat-menu-heading h3{margin:0;color:var(--deep);font-size:clamp(22px,3vw,30px);letter-spacing:-.045em}
+.election-seat-menu-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.election-seat-card{
+  width:100%;
+  min-width:0;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.election-seat-card:hover,.election-seat-card:focus-visible{
+  border-color:var(--green);
+  background:#eef5e9;
+  box-shadow:0 8px 22px rgba(16,43,37,.08);
+  transform:translateY(-2px);
+  outline:none;
+}
+.election-seat-card[aria-pressed="true"]{border-color:var(--green);background:#edf4e7}
+.election-seat-open{margin-top:4px;color:var(--green);font-size:10px;font-weight:950;letter-spacing:.04em}
+.election-seat-information{display:grid;gap:18px;padding:clamp(16px,2.5vw,24px);border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#f7faf4,#fff)}
+.election-seat-back{
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  min-height:40px;
+  padding:0 14px;
+  border:1px solid rgba(8,127,88,.22);
+  border-radius:999px;
+  background:#edf3e8;
+  color:var(--deep);
+  font:inherit;
+  font-size:11px;
+  font-weight:900;
+  cursor:pointer;
+}
+.election-seat-back:hover,.election-seat-back:focus-visible{background:var(--deep);color:#fff;outline:2px solid var(--green);outline-offset:2px}
+.election-seat-information .election-subject-gallery{margin-top:2px}
+@media(max-width:720px){
+  .election-seat-menu{gap:14px}
+  .election-seat-card{min-height:112px;padding:14px}
+  .election-seat-information{padding:15px}
+}
