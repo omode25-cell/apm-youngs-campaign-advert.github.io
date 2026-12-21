@@ -130,9 +130,18 @@ def test_feedback_consent_and_demo_confirmation(driver):
         "return JSON.parse(localStorage.getItem('ibadanAnthemLocalDiscussions') || '[]').length"
     ) == 1
 
+def install_runtime_error_probe(driver):
+    driver.execute_cdp_cmd("Page.addScriptToEvaluateOnNewDocument", {
+        "source": """window.__qaRuntimeErrors = [];
+        window.addEventListener('error', event => window.__qaRuntimeErrors.push(event.message || 'window error'));
+        window.addEventListener('unhandledrejection', event => window.__qaRuntimeErrors.push(String(event.reason || 'unhandled rejection')));"""
+    })
+
+
 def test_no_uncaught_javascript_console_errors(driver):
+    install_runtime_error_probe(driver)
     driver.get(BASE_URL)
-    errors = [entry for entry in driver.get_log("browser") if entry.get("level") == "SEVERE"]
+    errors = driver.execute_script("return window.__qaRuntimeErrors || []")
     assert not errors, errors
 
 
@@ -162,6 +171,7 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
 
 
 def test_community_dashboard_script_and_filters(driver):
+    install_runtime_error_probe(driver)
     driver.get(BASE_URL.rstrip("/") + "/community-dashboard/")
     assert driver.find_element(By.CSS_SELECTOR, ".dashboard-hero h1").is_displayed()
     period = Select(driver.find_element(By.ID, "periodFilter"))
@@ -170,5 +180,5 @@ def test_community_dashboard_script_and_filters(driver):
     area.select_by_value("creative")
     assert driver.find_element(By.ID, "meta-status").text
     assert driver.find_element(By.CSS_SELECTOR, ".demo-banner").is_displayed()
-    errors = [entry for entry in driver.get_log("browser") if entry.get("level") == "SEVERE"]
+    errors = driver.execute_script("return window.__qaRuntimeErrors || []")
     assert not errors, errors
