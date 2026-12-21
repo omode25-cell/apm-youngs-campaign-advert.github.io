@@ -46,11 +46,11 @@ jobs:
           js = (root / "assets/js/main.js")
           if js.exists():
               source = js.read_text(encoding="utf-8")
-              for value in re.findall(r'src\s*:\s*["\\'](assets/[^"\\']+)["\\']', source):
+              for value in re.findall(r"src\s*:\s*['\"](assets/[^'\"]+)['\"]", source):
                   if not (root / value).is_file():
                       missing.append(f"JavaScript asset: {value}")
           if missing:
-              print("\\n".join(missing))
+              print("\n".join(missing))
               raise SystemExit(f"Static package validation failed: {len(missing)} missing local reference(s).")
           print("Static website entry point and local references validated.")
           PY
