@@ -452,3 +452,202 @@ def download_summary_report(authorization: Optional[str] = Header(default=None))
         raise
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Could not generate the report.") from exc
+
+
+# Live March media library. Browser uploads go directly to the Supabase Storage
+# bucket under an authenticated user's UUID folder; this API owns metadata and moderation.
+class MediaPostIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    object_path: str = Field(min_length=8, max_length=500)
+    media_type: str = Field(pattern="^(photo|video)$")
+    content_type: str = Field(min_length=3, max_length=100)
+    caption: str = Field(default="", max_length=1200)
+    consent: bool
+
+
+class MediaCaptionIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    caption: str = Field(max_length=1200)
+
+
+class MediaModerationIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    status: str = Field(pattern="^(published|hidden|rejected)$")
+
+
+class LiveStreamIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    url: str = Field(default="", max_length=2000)
+
+
+def media_row(row):
+    return {"id": row[0], "user_id": str(row[1]), "object_path": row[2],
+            "media_type": row[3], "content_type": row[4], "caption": row[5],
+            "alt_text": row[6], "status": row[7], "created_at": row[8].isoformat()}
+
+
+@app.get("/api/v1/media/live")
+def get_live_stream():
+    try:
+        with db() as conn:
+            row = conn.execute("SELECT setting_value FROM media_settings WHERE setting_key='live_stream_url'").fetchone()
+        return {"url": row[0] if row else ""}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Live stream settings are unavailable.") from exc
+
+
+@app.put("/api/v1/media/live")
+def set_live_stream(payload: LiveStreamIn, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"coordinator", "administrator"})
+    url = payload.url.strip()
+    if url:
+        from urllib.parse import urlparse
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.hostname not in {
+            "youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be",
+            "vimeo.com", "www.vimeo.com", "player.vimeo.com",
+            "facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch"
+        }:
+            raise HTTPException(status_code=400, detail="Use a supported HTTPS YouTube, Vimeo or Facebook URL.")
+    try:
+        with db() as conn:
+            conn.execute("""INSERT INTO media_settings(setting_key,setting_value,updated_by)
+                VALUES ('live_stream_url',%s,%s)
+                ON CONFLICT(setting_key) DO UPDATE SET setting_value=EXCLUDED.setting_value,
+                updated_by=EXCLUDED.updated_by,updated_at=NOW()""", (url, user["id"]))
+        return {"saved": True, "url": url}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not save the live stream link.") from exc
+
+
+@app.get("/api/v1/media/feed")
+def media_feed(limit: int = 12, before_id: Optional[int] = None):
+    limit = max(1, min(limit, 30))
+    try:
+        with db() as conn:
+            if before_id is None:
+                rows = conn.execute("""SELECT id,user_id,object_path,media_type,content_type,caption,
+                    alt_text,status,created_at FROM media_posts
+                    WHERE status='published' ORDER BY id DESC LIMIT %s""", (limit,)).fetchall()
+            else:
+                rows = conn.execute("""SELECT id,user_id,object_path,media_type,content_type,caption,
+                    alt_text,status,created_at FROM media_posts
+                    WHERE status='published' AND id < %s ORDER BY id DESC LIMIT %s""",
+                    (before_id, limit)).fetchall()
+        items = [media_row(r) for r in rows]
+        return {"items": items, "next_cursor": items[-1]["id"] if len(items) == limit else None}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Community media feed is unavailable.") from exc
+
+
+@app.get("/api/v1/media/mine")
+def my_media(authorization: Optional[str] = Header(default=None)):
+    user = require_supabase_user(authorization)
+    try:
+        with db() as conn:
+            rows = conn.execute("""SELECT id,user_id,object_path,media_type,content_type,caption,
+                alt_text,status,created_at FROM media_posts WHERE user_id=%s ORDER BY id DESC LIMIT 200""",
+                (user["id"],)).fetchall()
+        return {"items": [media_row(r) for r in rows]}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Your media dashboard is unavailable.") from exc
+
+
+@app.post("/api/v1/media/posts", status_code=201)
+def create_media_post(payload: MediaPostIn, authorization: Optional[str] = Header(default=None)):
+    user = require_supabase_user(authorization)
+    if not payload.consent:
+        raise HTTPException(status_code=400, detail="Content-sharing consent is required.")
+    if not payload.object_path.startswith(str(user["id"]) + "/") or ".." in payload.object_path:
+        raise HTTPException(status_code=400, detail="The upload path must belong to your account.")
+    allowed = {"image/jpeg", "image/png", "image/webp", "image/gif",
+               "video/mp4", "video/webm", "video/quicktime"}
+    if payload.content_type not in allowed:
+        raise HTTPException(status_code=400, detail="Unsupported media type.")
+    expected = "video" if payload.content_type.startswith("video/") else "photo"
+    if payload.media_type != expected:
+        raise HTTPException(status_code=400, detail="Media type does not match the uploaded file.")
+    try:
+        with db() as conn:
+            row = conn.execute("""INSERT INTO media_posts(user_id,object_path,media_type,content_type,caption,status)
+                VALUES (%s,%s,%s,%s,%s,'pending')
+                RETURNING id,user_id,object_path,media_type,content_type,caption,alt_text,status,created_at""",
+                (user["id"], payload.object_path, payload.media_type, payload.content_type, payload.caption)).fetchone()
+        return {"accepted": True, "item": media_row(row)}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not save the uploaded media record.") from exc
+
+
+@app.patch("/api/v1/media/posts/{post_id}")
+def update_media_post(post_id: int, payload: MediaCaptionIn,
+                      authorization: Optional[str] = Header(default=None)):
+    user = require_supabase_user(authorization)
+    try:
+        with db() as conn:
+            row = conn.execute("""UPDATE media_posts SET caption=%s,updated_at=NOW()
+                WHERE id=%s AND user_id=%s AND status IN ('pending','published')
+                RETURNING id""", (payload.caption, post_id, user["id"])).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Media post not found or cannot be edited.")
+        return {"updated": True, "id": post_id}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not update your media post.") from exc
+
+
+@app.delete("/api/v1/media/posts/{post_id}")
+def delete_media_post(post_id: int, authorization: Optional[str] = Header(default=None)):
+    user = require_supabase_user(authorization)
+    try:
+        with db() as conn:
+            row = conn.execute("""DELETE FROM media_posts WHERE id=%s AND user_id=%s
+                RETURNING object_path""", (post_id, user["id"])).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Media post not found.")
+        return {"deleted": True, "object_path": row[0]}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not remove your media post.") from exc
+
+
+@app.get("/api/v1/admin/media/pending")
+def pending_media(authorization: Optional[str] = Header(default=None)):
+    require_role(authorization, {"reviewer", "coordinator", "administrator"})
+    try:
+        with db() as conn:
+            rows = conn.execute("""SELECT id,user_id,object_path,media_type,content_type,caption,
+                alt_text,status,created_at FROM media_posts WHERE status='pending' ORDER BY id ASC LIMIT 200""").fetchall()
+        return {"items": [media_row(r) for r in rows]}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Moderation queue is unavailable.") from exc
+
+
+@app.patch("/api/v1/admin/media/{post_id}")
+def moderate_media(post_id: int, payload: MediaModerationIn,
+                   authorization: Optional[str] = Header(default=None)):
+    require_role(authorization, {"reviewer", "coordinator", "administrator"})
+    try:
+        with db() as conn:
+            row = conn.execute("""UPDATE media_posts SET status=%s,updated_at=NOW()
+                WHERE id=%s RETURNING id""", (payload.status, post_id)).fetchone()
+        if not row:
+            raise HTTPException(status_code=404, detail="Media post not found.")
+        return {"updated": True, "id": post_id, "status": payload.status}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Could not update moderation status.") from exc

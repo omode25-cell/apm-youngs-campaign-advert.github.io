@@ -1,4 +1,6 @@
-// Public frontend configuration. This file must never contain credentials or secrets.
+// Public frontend configuration. Never put credentials or service-role keys here.
 window.APP_CONFIG = Object.freeze({
-  apiBaseUrl: ""
+  apiBaseUrl: "",
+  supabaseUrl: "",
+  supabaseAnonKey: ""
 });

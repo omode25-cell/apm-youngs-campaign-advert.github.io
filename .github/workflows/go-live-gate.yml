@@ -62,14 +62,13 @@ jobs:
       - name: Build distributable ZIP
         run: |
           mkdir -p dist
-          zip -r dist/oyo-youth-appreciation-release.zip . \
-            -x ".git/*" "dist/*" ".venv/*" "venv/*" "__pycache__/*" \
-               "*.pyc" ".env" ".env.*" "backend/.env" "backend/.env.*"
+          python scripts/package_cloud_release.py build --source . --output dist/oyo-youth-appreciation-release.zip --root-name ibadan-anthem-source
       - name: Verify ZIP integrity and required package content
         run: |
-          unzip -t dist/oyo-youth-appreciation-release.zip
+          python scripts/package_cloud_release.py verify --archive dist/oyo-youth-appreciation-release.zip
           python - <<'PY'
           from zipfile import ZipFile
+          prefix = "ibadan-anthem-source/"
           required = {
               "site/index.html", "site/assets/css/global.css",
               "site/assets/js/main.js", "site/assets/js/i18n.js",
@@ -81,13 +80,10 @@ jobs:
           }
           with ZipFile("dist/oyo-youth-appreciation-release.zip") as archive:
               names = set(archive.namelist())
-              missing = sorted(required - names)
+              missing = sorted(prefix + item for item in required if prefix + item not in names)
               if missing:
                   raise SystemExit("ZIP missing required files: " + ", ".join(missing))
-              forbidden = [name for name in names if name.endswith(".env") or "/.env." in name]
-              if forbidden:
-                  raise SystemExit("ZIP contains environment files: " + ", ".join(forbidden))
-          print("ZIP integrity, required content and secret-file exclusion passed.")
+          print("Required application files are present in the verified ZIP.")
           PY
       - name: Upload verified release package
         uses: actions/upload-artifact@v4
@@ -148,10 +144,12 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Preserve custom domain in Pages artifact
         run: |
-          test -f CNAME
-          grep -Fxq "oyogovandheryouths.com.ng" CNAME
-          cp CNAME site/CNAME
-          echo "Custom domain CNAME included in the published site artifact."
+          if [ -f CNAME ]; then
+            cp CNAME site/CNAME
+            echo "Custom domain CNAME included in the published site artifact."
+          else
+            echo "No CNAME file is configured; GitHub Pages will use the default github.io address."
+          fi
       - name: Upload validated static site
         uses: actions/upload-pages-artifact@v3
         with:

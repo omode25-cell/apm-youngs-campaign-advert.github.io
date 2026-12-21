@@ -13,6 +13,24 @@ BASE_URL = os.getenv("APP_TEST_BASE_URL", "http://127.0.0.1:8765/")
 ARTIFACTS = Path("qa-artifacts")
 
 
+
+
+def set_select_value(driver, element, value):
+    """Set a visible native select and fire its real DOM change events.
+
+    Chrome's headless option popup is not consistently exposed as a clickable
+    WebElement, so assert the control is visible and drive the native select
+    value/change event rather than clicking the browser-owned option popup.
+    """
+    WebDriverWait(driver, 5).until(lambda d: element.is_displayed() and element.is_enabled())
+    driver.execute_script(
+        "arguments[0].value = arguments[1];"
+        "arguments[0].dispatchEvent(new Event('input', {bubbles:true}));"
+        "arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
+        element, value,
+    )
+
+
 def human_click(driver, element):
     driver.execute_script("arguments[0].scrollIntoView({block:'center',inline:'nearest'});", element)
     WebDriverWait(driver, 5).until(lambda d: element.is_displayed() and element.is_enabled())
@@ -254,7 +272,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     human_click(driver, senate.find_element(By.TAG_NAME, "summary"))
     senate_select = Select(driver.find_element(By.ID, "election-seat-select-senate"))
     assert len(senate_select.options) == 4
-    senate_select.select_by_value("0")
+    set_select_value(driver, senate_select._el, "0")
     WebDriverWait(driver, 5).until(
         lambda d: len(d.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")) == 1
     )
@@ -270,7 +288,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     human_click(driver, reps.find_element(By.TAG_NAME, "summary"))
     reps_select = Select(driver.find_element(By.ID, "election-seat-select-reps"))
     assert len(reps_select.options) == 15
-    reps_select.select_by_value("0")
+    set_select_value(driver, reps_select._el, "0")
     reps_cards = driver.find_elements(By.CSS_SELECTOR, "#election-detail-reps .election-upcoming-card")
     assert len(reps_cards) == 1 and "APM" in reps_cards[0].text
     reps_link = driver.find_element(By.CSS_SELECTOR, "#election-detail-reps .election-register-source")
@@ -280,7 +298,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     human_click(driver, assembly.find_element(By.TAG_NAME, "summary"))
     assembly_select = Select(driver.find_element(By.ID, "election-seat-select-assembly"))
     assert len(assembly_select.options) == 33
-    assembly_select.select_by_value("0")
+    set_select_value(driver, assembly_select._el, "0")
     assembly_cards = driver.find_elements(By.CSS_SELECTOR, "#election-detail-assembly .election-upcoming-card")
     assert len(assembly_cards) == 1 and "OYEWO OLUWASEUN" in assembly_cards[0].text
     assert "APM" in assembly_cards[0].text
@@ -291,7 +309,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     human_click(driver, local.find_element(By.TAG_NAME, "summary"))
     local_select = Select(driver.find_element(By.ID, "election-seat-select-local"))
     assert len(local_select.options) == 34
-    local_select.select_by_value("0")
+    set_select_value(driver, local_select._el, "0")
     local_links = driver.find_elements(By.CSS_SELECTOR, "#election-detail-local .election-register-source")
     assert any("oysiec.org" in link.get_attribute("href") for link in local_links)
     assert any("documents/resources/rac/OYO.pdf" in link.get_attribute("href")
@@ -303,7 +321,7 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
     WebDriverWait(driver, 5).until(lambda d: wards_select_element.is_displayed())
     wards_select = Select(wards_select_element)
     assert len(wards_select.options) == 34
-    wards_select.select_by_value("0")
+    set_select_value(driver, wards_select._el, "0")
     assert "351 Registration Areas" in driver.find_element(
         By.CSS_SELECTOR, "#election-detail-wards .election-candidate-note"
     ).text

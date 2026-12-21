@@ -2016,3 +2016,108 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 }
 
 .section-share-card{display:flex;align-items:center;gap:14px;margin:30px 0 0;padding:12px;border:1px solid rgba(20,37,31,.12);border-radius:18px;background:rgba(255,255,255,.82);max-width:560px;box-shadow:0 10px 28px rgba(15,43,35,.06)}.section-share-card a{display:flex;align-items:center;gap:14px;min-width:0;flex:1}.section-share-card img{width:104px;height:76px;flex:0 0 104px;object-fit:cover;border-radius:12px;background:#e7ecdf}.section-share-copy{display:grid;gap:4px;min-width:0}.section-share-copy strong{font-size:13px;line-height:1.25;color:var(--deep)}.section-share-copy small{font-size:11px;line-height:1.35;color:var(--muted)}.section-share-action{font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap}.section-share-card button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:9px 12px;font-size:10px;font-weight:850;cursor:pointer}@media(max-width:560px){.section-share-card{gap:8px;padding:9px}.section-share-card img{width:78px;height:68px;flex-basis:78px}.section-share-card a{gap:9px}.section-share-copy strong{font-size:12px}.section-share-copy small{font-size:10px}.section-share-card button{padding:8px;font-size:9px}}
+
+/* Mobile opening refinement: centre the first-block content and keep the
+   governor portrait's face inside the visible crop. */
+@media (max-width: 760px) {
+  .appreciation-opening {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    align-items: start !important;
+    text-align: center !important;
+    min-height: 0 !important;
+    padding: 34px 20px 30px !important;
+    overflow: hidden !important;
+  }
+  .appreciation-opening > .appreciation-copy {
+    width: 100% !important;
+    max-width: 620px !important;
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  .appreciation-opening .appreciation-actions {
+    justify-content: center !important;
+  }
+  .appreciation-opening .appreciation-lead,
+  .appreciation-opening .appreciation-disclaimer,
+  .appreciation-opening .appreciation-photo-credit {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+  .appreciation-opening::before {
+    background-size: auto 108% !important;
+    background-position: 72% 18% !important;
+    transform: scaleX(-1) !important;
+    opacity: .98 !important;
+  }
+  .appreciation-opening::after {
+    background: linear-gradient(
+      180deg,
+      rgba(8,29,23,.96) 0%,
+      rgba(8,29,23,.84) 42%,
+      rgba(8,29,23,.42) 76%,
+      rgba(8,29,23,.20) 100%
+    ) !important;
+  }
+}
+
+
+/* Election directory: richer photo browsing and clearer editorial typography. */
+.election-detail-intro{max-width:900px;margin:0 auto 22px}
+.election-detail-intro h3{font-size:clamp(27px,3.2vw,42px);line-height:1.08;letter-spacing:-.045em;margin:8px 0 12px;font-weight:900;color:var(--deep)}
+.election-detail-copy{max-width:760px;font-size:clamp(15px,1.35vw,18px);line-height:1.7;color:#42554a;margin:0 0 10px}
+.election-detail-scope{font-size:12px;line-height:1.55;font-weight:800;letter-spacing:.035em;color:#61766a;margin:0}
+.election-gallery-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.election-gallery-heading b{font-size:17px;line-height:1.25;color:var(--deep)}
+.election-gallery-heading span{font-size:12px;line-height:1.45;color:var(--muted)}
+.election-gallery-frame{overflow:hidden;background:#e9eee6;border:1px solid #dce4d9;box-shadow:0 12px 32px rgba(15,43,35,.10)}
+.election-gallery-frame img{display:block;transition:opacity .18s ease}
+.election-gallery-image-caption{font-size:12px;line-height:1.5;color:#596b60;margin:10px auto 0;text-align:center}
+.election-gallery-thumbnails{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto 4px;max-width:360px}
+.election-gallery-thumbnail{width:66px;height:54px;padding:3px;border:2px solid transparent;border-radius:9px;background:#e8eee5;cursor:pointer;overflow:hidden;transition:border-color .18s,transform .18s}
+.election-gallery-thumbnail[aria-pressed="true"]{border-color:#39704d;box-shadow:0 0 0 2px rgba(57,112,77,.15)}
+.election-gallery-thumbnail:hover{transform:translateY(-2px)}
+.election-gallery-thumbnail img{display:block;width:100%;height:100%;object-fit:cover;border-radius:5px}
+.election-gallery-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:13px}
+.election-gallery-controls button{width:42px;height:42px;border:1px solid #cbd8ca;border-radius:50%;background:#fff;color:var(--deep);font-size:19px;cursor:pointer}
+.election-gallery-count{font-size:11px;font-weight:850;letter-spacing:.1em;color:#53695b;font-variant-numeric:tabular-nums}
+.election-officeholder-party{display:inline-flex;padding:8px 12px;border-radius:999px;background:#eaf1df;color:#28513a;font-size:11px;font-weight:900;letter-spacing:.04em}
+.election-profile-section{padding:20px 0;border-bottom:1px solid #e1e8df}
+.election-profile-section h4{font-size:clamp(17px,1.8vw,21px);line-height:1.25;margin:0 0 8px;color:var(--deep);font-weight:900}
+.election-profile-section p{max-width:850px;margin:0;color:#45574c;font-size:clamp(14px,1.2vw,16px);line-height:1.78;overflow-wrap:anywhere}
+.election-upcoming-heading h4{font-size:clamp(20px,2.3vw,27px);line-height:1.2;font-weight:950;letter-spacing:-.025em}
+.election-upcoming-heading p{max-width:780px;font-size:14px;line-height:1.65;color:#52665a}
+.election-upcoming-card{padding:20px;border:1px solid #dce5d9;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(15,43,35,.045)}
+.election-upcoming-card h5{font-size:clamp(18px,2vw,23px);line-height:1.25;letter-spacing:-.025em;margin:10px 0 6px;color:var(--deep)}
+.election-upcoming-card>p{font-size:14px;line-height:1.55;color:#52665a;margin:5px 0}
+.election-candidate-view{font-size:13px;font-weight:850;border-color:#b9c9b9;color:#214c37;background:#f5f8f1}
+.election-candidate-details h6{font-size:18px;line-height:1.3;color:var(--deep)}
+.election-candidate-facts dt{font-size:11px;font-weight:900;letter-spacing:.06em;color:#617267;opacity:1}
+.election-candidate-facts dd{font-size:14px;line-height:1.55;color:#233d2e}
+.election-candidate-source-note{font-size:12px;line-height:1.65;color:#617267;opacity:1}
+.election-register-source{display:inline-block;margin:5px 8px 4px 0;font-size:12px;font-weight:850;color:#17613f;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+ .election-gallery-thumbnail{width:58px;height:48px}
+ .election-gallery-heading{display:grid;gap:5px}
+ .election-profile-section{padding:16px 0}
+ .election-profile-section p{font-size:14px;line-height:1.7}
+ .election-upcoming-card{padding:16px}
+}
+
+
+/* Persistent landing-page navigation */
+.landing-scroll-top{position:fixed;right:clamp(14px,3vw,30px);bottom:clamp(16px,3vw,28px);z-index:1200;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:13px 18px;background:#123b2b;color:#fff;font:800 13px/1.2 inherit;letter-spacing:.01em;box-shadow:0 10px 28px rgba(10,35,24,.24);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.landing-scroll-top:hover{transform:translateY(-3px);background:#245b3d;box-shadow:0 14px 32px rgba(10,35,24,.3)}
+.landing-scroll-top:focus-visible{outline:3px solid #d5ef78;outline-offset:4px}
+.landing-scroll-top[hidden]{display:none}
+@media(max-width:600px){.landing-scroll-top{right:14px;bottom:14px;padding:12px 15px;font-size:12px}}
+
+
+/* Keep candidate-detail expansion anchored to the reader's current position. */
+#election-seats,
+#election-seats .election-upcoming-candidates,
+#election-seats .election-upcoming-list,
+#election-seats .election-upcoming-card {
+  overflow-anchor: none;
+}
