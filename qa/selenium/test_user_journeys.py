@@ -110,28 +110,21 @@ def test_registration_consent_and_demo_confirmation(driver):
 def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
-    discussion_input = driver.find_element(By.ID, "discussionText")
-    diagnostics = driver.execute_script("""const el=arguments[0]; const rect=el.getBoundingClientRect();
-      return {disabled:el.disabled,readOnly:el.readOnly,display:getComputedStyle(el).display,
-      visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,
-      width:rect.width,height:rect.height,ancestors:(()=>{let n=el, a=[]; while(n){const r=n.getBoundingClientRect(),c=getComputedStyle(n);a.push({tag:n.tagName,id:n.id,cls:n.className,width:r.width,height:r.height,display:c.display,visibility:c.visibility,position:c.position});n=n.parentElement;} return a;})(),
-      formHTML:el.form?.outerHTML?.slice(0,1800)};""", discussion_input)
-    print("Feedback textarea diagnostics:", diagnostics)
-    driver.execute_script(
-        "arguments[0].value = arguments[1]; arguments[0].dispatchEvent(new Event('input', {bubbles:true}));",
-        discussion_input,
-        "Synthetic cohort feedback: make the community calendar easier to find."
+    conversations = driver.find_element(By.ID, "conversations")
+    assert conversations.is_displayed()
+    assert driver.execute_script(
+        "return document.querySelector('#conversations').closest('select') === null"
     )
+    discussion_input = driver.find_element(By.ID, "discussionText")
+    human_click(driver, discussion_input)
+    discussion_input.send_keys("Synthetic cohort feedback: make the community calendar easier to find.")
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
-    driver.execute_script(
-        "arguments[0].checked = true; arguments[0].dispatchEvent(new Event('change', {bubbles:true}));",
-        discussion_consent
-    )
+    human_click(driver, discussion_consent)
     assert discussion_consent.is_selected()
     assert driver.execute_script("return arguments[0].checkValidity()", form)
     submit_button = driver.find_element(By.CSS_SELECTOR, "button[form='discussionForm']")
-    driver.execute_script("arguments[0].requestSubmit(arguments[1]);", form, submit_button)
+    human_click(driver, submit_button)
     WebDriverWait(driver, 5).until(
         lambda d: bool(d.find_element(By.ID, "discussionStatus").text.strip())
     )
