@@ -1,0 +1,31 @@
+name: Build and publish project ZIP
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "release-*"
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run quality gate
+        run: python scripts/quality_gate.py
+      - name: Build ZIP and manifest
+        run: python scripts/package_release.py
+      - name: Verify ZIP integrity
+        run: python -c "from zipfile import ZipFile; z=ZipFile('dist/oyo-youth-platform-source.zip'); bad=z.testzip(); assert bad is None, bad; assert 'site/index.html' in z.namelist(); print('ZIP integrity verified')"
+      - name: Upload downloadable project package
+        uses: actions/upload-artifact@v4
+        with:
+          name: oyo-youth-platform-source
+          path: dist/oyo-youth-platform-source.zip
+          if-no-files-found: error
+          retention-days: 90
