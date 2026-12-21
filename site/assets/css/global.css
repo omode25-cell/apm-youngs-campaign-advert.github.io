@@ -2112,3 +2112,12 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 .landing-scroll-top:focus-visible{outline:3px solid #d5ef78;outline-offset:4px}
 .landing-scroll-top[hidden]{display:none}
 @media(max-width:600px){.landing-scroll-top{right:14px;bottom:14px;padding:12px 15px;font-size:12px}}
+
+
+/* Keep candidate-detail expansion anchored to the reader's current position. */
+#election-seats,
+#election-seats .election-upcoming-candidates,
+#election-seats .election-upcoming-list,
+#election-seats .election-upcoming-card {
+  overflow-anchor: none;
+}
