@@ -1,28 +1,95 @@
-name: Build comprehensive application ZIP
+name: Build production website ZIP
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  actions: write
 jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout complete repository
+      - name: Checkout production source
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Create comprehensive ZIP
+      - name: Validate static website package
+        shell: bash
         run: |
-          mkdir -p dist
-          zip -r dist/ibadan-anthem-comprehensive.zip . \
-            -x ".git/*" "dist/*" "node_modules/*" ".venv/*" "__pycache__/*"
-      - name: Upload ZIP artifact
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          root = Path("site").resolve()
+          if not (root / "index.html").is_file():
+              raise SystemExit("Production entry point site/index.html is missing.")
+          class References(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  for key, value in attrs:
+                      if key in ("src", "href") and value:
+                          self.refs.append((tag, key, value))
+          parser = References()
+          parser.feed((root / "index.html").read_text(encoding="utf-8"))
+          missing = []
+          for tag, key, value in parser.refs:
+              if value.startswith(("#", "http://", "https://", "mailto:", "tel:", "data:", "javascript:")):
+                  continue
+              path = value.split("#", 1)[0].split("?", 1)[0]
+              if not path:
+                  continue
+              target = (root / path.lstrip("/")) if path.startswith("/") else (root / path)
+              if target.is_dir():
+                  target = target / "index.html"
+              if not target.exists():
+                  missing.append(f"{tag} {key}: {value}")
+          js = (root / "assets/js/main.js")
+          if js.exists():
+              source = js.read_text(encoding="utf-8")
+              for value in re.findall(r'src\s*:\s*["\\'](assets/[^"\\']+)["\\']', source):
+                  if not (root / value).is_file():
+                      missing.append(f"JavaScript asset: {value}")
+          if missing:
+              print("\\n".join(missing))
+              raise SystemExit(f"Static package validation failed: {len(missing)} missing local reference(s).")
+          print("Static website entry point and local references validated.")
+          PY
+      - name: Assemble static production package
+        shell: bash
+        run: |
+          rm -rf dist/production
+          mkdir -p dist/production
+          cp -a site/. dist/production/
+          cat > dist/production/PRODUCTION-DEPLOYMENT.txt <<'EOF'
+          IBADAN ANTHEM — STATIC PRODUCTION PACKAGE
+
+          This is a static website package. It does not require a database,
+          cloud functions, managed backend, server-side runtime, or cloud
+          storage service. No build command or package installation is needed.
+
+          DEPLOY:
+          1. Extract this ZIP.
+          2. Upload the extracted contents (including index.html and assets/)
+             into the public web root of a standard web server or hosting
+             account (Apache, Nginx, IIS, or conventional cPanel hosting).
+          3. Open the domain and confirm index.html loads.
+          4. Keep the assets/ folder structure unchanged.
+
+          The current executive profile carousel uses public image URLs from
+          official government and published media sources. Those photographs
+          require an internet connection and may remain subject to the
+          respective publishers' image-use terms.
+
+          This package does not provision or depend on a cloud database or
+          application backend. Any external links or third-party embeds
+          already present in the website remain external website features.
+          EOF
+          cd dist/production
+          zip -r ../ibadan-anthem-production.zip . -x "*/.DS_Store" "__MACOSX/*"
+      - name: Upload production ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: ibadan-anthem-comprehensive
-          path: dist/ibadan-anthem-comprehensive.zip
+          name: ibadan-anthem-production
+          path: dist/ibadan-anthem-production.zip
           if-no-files-found: error
           retention-days: 30
