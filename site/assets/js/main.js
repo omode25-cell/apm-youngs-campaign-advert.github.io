@@ -421,7 +421,13 @@
   // Official INEC provenance is retained with the candidate data. Register links
   // are exposed in each legislative/local/ward seat detail for public verification.
   electionDirectory.presidential.candidateSource = "https://inecnigeria.org/elections/2027-general-elections-update";
-  electionDirectory.governorship.candidateSource = "https://inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf";
+  electionDirectory.presidential.registerUrl = "https://www.inecnigeria.org/documents/uploads/2026/10/b5af9099-864c-4d5e-924d-e1a2c771c529-final-list-presidential.pdf";
+  electionDirectory.presidential.registerLabel = "Open official INEC 2027 presidential register ↗";
+  electionDirectory.presidential.candidateNote = "Only the APM presidential ticket and its vice-presidential candidate are displayed, as listed in INEC’s final 2027 register.";
+  electionDirectory.governorship.candidateSource = "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf";
+  electionDirectory.governorship.registerUrl = electionDirectory.governorship.candidateSource;
+  electionDirectory.governorship.registerLabel = "Open official INEC 2027 Oyo governorship register ↗";
+  electionDirectory.governorship.candidateNote = "Only the APM governorship ticket and deputy-governorship candidate are displayed, as listed in INEC’s final 2027 Oyo register.";
 
   const subjectCarouselImages = [
     {src:"assets/images/subjects/images%20(1).jpeg",alt:"Subject photograph from the existing project image collection"},
