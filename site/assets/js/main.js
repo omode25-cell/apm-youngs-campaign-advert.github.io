@@ -565,8 +565,20 @@
       next.setAttribute("aria-label", "Next leadership photograph");
       next.textContent = "→";
       controls.append(prev, count, next);
+      const thumbnails = document.createElement("div");
+      thumbnails.className = "election-gallery-thumbnails";
+      thumbnails.setAttribute("role", "group");
+      thumbnails.setAttribute("aria-label", "Choose a photograph");
       let imageIndex = 0;
       const setImage = index => {
+        if (!galleryImages.length) {
+          image.hidden = true;
+          thumbnails.replaceChildren();
+          controls.hidden = true;
+          count.textContent = "No photographs";
+          imageCaption.textContent = "No verified photographs are available for this subject.";
+          return;
+        }
         imageIndex = (index + galleryImages.length) % galleryImages.length;
         const photo = galleryImages[imageIndex];
         image.hidden = false;
@@ -575,6 +587,23 @@
         imageCaption.textContent = photo.alt;
         count.textContent = String(imageIndex + 1).padStart(2, "0") + " / " + String(galleryImages.length).padStart(2, "0");
         controls.hidden = galleryImages.length < 2;
+        thumbnails.replaceChildren();
+        galleryImages.forEach((entry, entryIndex) => {
+          const thumb = document.createElement("button");
+          thumb.type = "button";
+          thumb.className = "election-gallery-thumbnail";
+          thumb.setAttribute("aria-label", "Show photograph " + (entryIndex + 1) + ": " + entry.alt);
+          thumb.setAttribute("aria-pressed", String(entryIndex === imageIndex));
+          const preview = document.createElement("img");
+          preview.src = entry.src;
+          preview.alt = "";
+          preview.loading = "lazy";
+          preview.decoding = "async";
+          thumb.append(preview);
+          thumb.addEventListener("click", () => setImage(entryIndex));
+          thumbnails.append(thumb);
+        });
+        thumbnails.hidden = galleryImages.length < 2;
       };
       image.addEventListener("error", () => {
         image.hidden = true;
@@ -583,7 +612,7 @@
       prev.addEventListener("click", () => setImage(imageIndex - 1));
       next.addEventListener("click", () => setImage(imageIndex + 1));
       track.append(imageFrame);
-      gallery.append(galleryHeading, track, imageCaption, controls);
+      gallery.append(galleryHeading, track, imageCaption, thumbnails, controls);
       if (galleryImages.length < 2) controls.hidden = true;
       setImage(0);
 
