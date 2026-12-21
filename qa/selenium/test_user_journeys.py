@@ -188,7 +188,7 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     driver.execute_script("arguments[0].click();", view_candidate)
     candidate_details = candidate_card.find_element(By.CSS_SELECTOR, ".election-candidate-details")
     assert candidate_details.is_displayed()
-    assert "Bola Ahmed Tinubu" in candidate_details.text
+    assert "Oluseyi Abiodun Makinde" in candidate_details.text
     assert "APM" in candidate_details.text
     assert "President of the Federal Republic of Nigeria" in candidate_details.text
     assert view_candidate.get_attribute("aria-expanded") == "true"
