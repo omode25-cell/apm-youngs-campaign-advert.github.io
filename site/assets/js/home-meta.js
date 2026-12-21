@@ -5,6 +5,31 @@
   const number = value => Number(value || 0).toLocaleString();
   const when = value => value ? new Date(value).toLocaleString() : "not available";
   const tags = ["#OyoYouthforContinuity", "#OyoYouthAppreciationWalk"];
+  const relatedList = byId("home-related-hashtags");
+  const relatedState = byId("home-related-hashtag-state");
+  function renderRelated(data) {
+    if (!relatedList) return;
+    relatedList.replaceChildren();
+    const items = Object.entries(data.related_hashtags || {}).sort((a,b) => Number(b[1]?.matched_posts || 0) - Number(a[1]?.matched_posts || 0)).slice(0,24);
+    const newly = new Set((data.related_hashtags_new || []).map(x => String(x).toLowerCase()));
+    if (!items.length) {
+      const empty = document.createElement("p"); empty.className = "related-hashtag-empty";
+      empty.textContent = "No related hashtags discovered yet. They will appear after matching posts are collected from connected Meta sources.";
+      relatedList.append(empty);
+      if (relatedState) relatedState.textContent = "Waiting for matching public posts";
+      return;
+    }
+    items.forEach(([tag, metrics]) => {
+      const chip = document.createElement("span"); chip.className = "related-hashtag-chip";
+      if (newly.has(String(tag).toLowerCase())) chip.classList.add("is-new");
+      const label = document.createElement("strong"); label.textContent = tag;
+      const count = document.createElement("small"); count.textContent = number(metrics.matched_posts || 0) + " posts";
+      chip.append(label, count);
+      if (newly.has(String(tag).toLowerCase())) { const fresh = document.createElement("small"); fresh.textContent = "NEW"; chip.append(fresh); }
+      relatedList.append(chip);
+    });
+    if (relatedState) relatedState.textContent = items.length + " related hashtags found in posts containing either official march hashtag.";
+  }
   async function refresh() {
     const status = byId("home-meta-freshness");
     if (!apiBase) {
@@ -20,6 +45,7 @@
         return;
       }
       const data = result.data;
+      renderRelated(data);
       const fbTags = data.facebook?.hashtags || data.hashtags || {};
       const igTags = data.instagram?.hashtags || {};
       let fbPosts = 0, igPosts = 0, newPosts = 0;
