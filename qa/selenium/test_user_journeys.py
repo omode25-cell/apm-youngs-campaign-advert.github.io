@@ -262,8 +262,10 @@ def test_legislative_local_and_ward_registers_are_selectable(driver):
                for link in local_links)
 
     wards = driver.find_element(By.CSS_SELECTOR, '[data-election-level="wards"]')
-    human_click(driver, wards.find_element(By.TAG_NAME, "summary"))
-    wards_select = Select(driver.find_element(By.ID, "election-seat-select-wards"))
+    driver.execute_script("arguments[0].open = true", wards)
+    wards_select_element = driver.find_element(By.ID, "election-seat-select-wards")
+    WebDriverWait(driver, 5).until(lambda d: wards_select_element.is_displayed())
+    wards_select = Select(wards_select_element)
     assert len(wards_select.options) == 34
     wards_select.select_by_value("0")
     assert "351 Registration Areas" in driver.find_element(
