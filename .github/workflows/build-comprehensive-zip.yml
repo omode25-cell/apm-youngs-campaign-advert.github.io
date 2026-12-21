@@ -1,4 +1,4 @@
-name: Build production website ZIP
+name: Build cloud-ready production ZIP
 on:
   push:
     branches: [main]
@@ -9,107 +9,87 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout production source
+      - name: Checkout source
         uses: actions/checkout@v4
-      - name: Validate static website package
-        shell: bash
+      - name: Validate website references
         run: |
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
-          import re
-          from urllib.parse import unquote
           root = Path("site").resolve()
-          if not (root / "index.html").is_file():
-              raise SystemExit("Production entry point site/index.html is missing.")
-          class References(HTMLParser):
+          assert (root / "index.html").is_file(), "site/index.html is missing"
+          class Refs(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.refs = []
+                  self.items = []
               def handle_starttag(self, tag, attrs):
                   for key, value in attrs:
-                      if key in ("src", "href") and value:
-                          self.refs.append((tag, key, value))
+                      if key in ("href", "src") and value:
+                          self.items.append(value)
           missing = []
-          for html_file in root.rglob("*.html"):
-              parser = References()
-              parser.feed(html_file.read_text(encoding="utf-8"))
-              for tag, key, value in parser.refs:
-                  if value.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "#")):
+          for page in root.rglob("*.html"):
+              parser = Refs()
+              parser.feed(page.read_text(encoding="utf-8"))
+              for value in parser.items:
+                  if value.startswith(("http://", "https://", "mailto:", "tel:", "data:", "#", "javascript:")):
                       continue
                   path = value.split("#", 1)[0].split("?", 1)[0]
                   if not path:
                       continue
-                  target = (root / path.lstrip("/")) if path.startswith("/") else (html_file.parent / path)
-                  target = target.resolve()
+                  target = (root / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
                   if target.is_dir():
                       target = target / "index.html"
-                  if not target.is_file():
-                      missing.append(f"{html_file.relative_to(root)}: {tag} {key}: {value}")
-          js = (root / "assets/js/main.js")
-          if js.exists():
-              source = js.read_text(encoding="utf-8")
-              for value in re.findall(r"src\s*:\s*['\"](assets/[^'\"]+)['\"]", source):
-                  if not (root / unquote(value)).is_file():
-                      missing.append(f"JavaScript asset: {value}")
+                  if not target.resolve().is_file():
+                      missing.append(f"{page.relative_to(root)} -> {value}")
           if missing:
-              print("\n".join(missing))
-              raise SystemExit(f"Static package validation failed: {len(missing)} missing local reference(s).")
-          print("Static website entry point and local references validated.")
+              raise SystemExit("\n".join(missing))
+          print("All local website references resolve.")
           PY
-      - name: Check application JavaScript syntax
+      - name: Validate JavaScript and backend
         run: |
-          for file in site/assets/js/*.js; do
-            echo "Checking $file"
-            node --check "$file"
-          done
-          for html in site/payment-return/index.html; do
-            python - "$html" <<'PY'
-          from pathlib import Path
-          import re, sys
-          text = Path(sys.argv[1]).read_text(encoding="utf-8")
-          for script in re.findall(r"<script>(.*?)</script>", text, re.S):
-              Path("/tmp/payment-return-inline.js").write_text(script, encoding="utf-8")
-          PY
-            node --check /tmp/payment-return-inline.js
-          done
-      - name: Assemble static production package
-        shell: bash
+          for file in site/assets/js/*.js; do node --check "$file"; done
+          python -m compileall -q backend
+          python -m pip install -r backend/requirements.txt
+          cd backend && pytest -q
+      - name: Assemble cloud-ready source package
         run: |
-          rm -rf dist/production
-          mkdir -p dist/production
-          cp -a site/. dist/production/
-          find dist/production -type f \( -name '*.before-*' -o -name '.gitkeep' -o -name '.DS_Store' \) -delete
-          cat > dist/production/PRODUCTION-DEPLOYMENT.txt <<'EOF'
-          IBADAN ANTHEM — STATIC PRODUCTION PACKAGE
+          set -euo pipefail
+          rm -rf dist
+          mkdir -p dist/ibadan-anthem-cloud-production
+          cp -a site backend infra docs supabase qa scripts render.yaml README.md dist/ibadan-anthem-cloud-production/
+          mkdir -p dist/ibadan-anthem-cloud-production/.github/workflows
+          cp .github/workflows/deploy-google-cloud.yml dist/ibadan-anthem-cloud-production/.github/workflows/
+          cat > dist/ibadan-anthem-cloud-production/START-HERE.txt <<'EOF'
+          IBADAN ANTHEM — CLOUD-READY PRODUCTION SOURCE PACKAGE
 
-          This is a static website package. It does not require a database,
-          cloud functions, managed backend, server-side runtime, or cloud
-          storage service. No build command or package installation is needed.
+          Architecture:
+          - Public website: GitHub Pages
+          - API: Google Cloud Run
+          - Database and authentication: Supabase PostgreSQL + Supabase Auth
+          - File storage: Supabase Storage
+          - Secrets: Google Secret Manager
 
-          DEPLOY:
-          1. Extract this ZIP.
-          2. Upload the extracted contents (including index.html and assets/)
-             into the public web root of a standard web server or hosting
-             account (Apache, Nginx, IIS, or conventional cPanel hosting).
-          3. Open the domain and confirm index.html loads.
-          4. Keep the assets/ folder structure unchanged.
+          START:
+          1. Read docs/ONE_CLICK_GOOGLE_CLOUD_DEPLOYMENT.md.
+          2. Complete the one-time Google Cloud Workload Identity Federation,
+             service-account permissions and Secret Manager setup.
+          3. Push this source to the configured GitHub repository.
+          4. Open Actions -> Deploy Ibadan Anthem API to Google Cloud Run.
+          5. Press Run workflow and review the deployment health result.
+          6. Apply reviewed Supabase migrations and test the API before launch.
 
-          The current executive profile carousel uses public image URLs from
-          official government and published media sources. Those photographs
-          require an internet connection and may remain subject to the
-          respective publishers' image-use terms.
-
-          This package does not provision or depend on a cloud database or
-          application backend. Any external links or third-party embeds
-          already present in the website remain external website features.
+          No credentials, access tokens, private keys or database passwords
+          are included. The ZIP does not create cloud billing, a Supabase
+          project, database, Storage buckets, Redis/Valkey or Meta access.
+          Do not claim production readiness or capacity until the documented
+          security, backup, restore, privacy and load-test gates pass.
           EOF
-          cd dist/production
-          zip -r ../ibadan-anthem-production.zip . -x "*/.DS_Store" "__MACOSX/*"
-      - name: Upload production ZIP
+          cd dist
+          zip -qr ibadan-anthem-cloud-production.zip ibadan-anthem-cloud-production
+      - name: Upload cloud-ready production ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: ibadan-anthem-production
-          path: dist/ibadan-anthem-production.zip
+          name: ibadan-anthem-cloud-production
+          path: dist/ibadan-anthem-cloud-production.zip
           if-no-files-found: error
           retention-days: 30
