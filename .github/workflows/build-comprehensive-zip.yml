@@ -30,20 +30,22 @@ jobs:
                   for key, value in attrs:
                       if key in ("src", "href") and value:
                           self.refs.append((tag, key, value))
-          parser = References()
-          parser.feed((root / "index.html").read_text(encoding="utf-8"))
           missing = []
-          for tag, key, value in parser.refs:
-              if value.startswith(("#", "http://", "https://", "mailto:", "tel:", "data:", "javascript:")):
-                  continue
-              path = value.split("#", 1)[0].split("?", 1)[0]
-              if not path:
-                  continue
-              target = (root / path.lstrip("/")) if path.startswith("/") else (root / path)
-              if target.is_dir():
-                  target = target / "index.html"
-              if not target.exists():
-                  missing.append(f"{tag} {key}: {value}")
+          for html_file in root.rglob("*.html"):
+              parser = References()
+              parser.feed(html_file.read_text(encoding="utf-8"))
+              for tag, key, value in parser.refs:
+                  if value.startswith(("http://", "https://", "mailto:", "tel:", "data:", "javascript:", "#")):
+                      continue
+                  path = value.split("#", 1)[0].split("?", 1)[0]
+                  if not path:
+                      continue
+                  target = (root / path.lstrip("/")) if path.startswith("/") else (html_file.parent / path)
+                  target = target.resolve()
+                  if target.is_dir():
+                      target = target / "index.html"
+                  if not target.is_file():
+                      missing.append(f"{html_file.relative_to(root)}: {tag} {key}: {value}")
           js = (root / "assets/js/main.js")
           if js.exists():
               source = js.read_text(encoding="utf-8")
@@ -60,6 +62,16 @@ jobs:
           for file in site/assets/js/*.js; do
             echo "Checking $file"
             node --check "$file"
+          done
+          for html in site/payment-return/index.html; do
+            python - "$html" <<'PY'
+          from pathlib import Path
+          import re, sys
+          text = Path(sys.argv[1]).read_text(encoding="utf-8")
+          for script in re.findall(r"<script>(.*?)</script>", text, re.S):
+              Path("/tmp/payment-return-inline.js").write_text(script, encoding="utf-8")
+          PY
+            node --check /tmp/payment-return-inline.js
           done
       - name: Assemble static production package
         shell: bash
