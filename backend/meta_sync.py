@@ -57,10 +57,10 @@ def related_hashtag_counts(posts, platform):
         if post_id:
             seen_ids.add(post_id)
         caption = str(post.get("message") or post.get("caption") or "")
-        lowered = caption.casefold()
-        if not any(tag.casefold() in lowered for tag in TAGS):
+        caption_tags = {"#" + value.casefold() for value in HASHTAG_RE.findall(caption)}
+        if not official.intersection(caption_tags):
             continue
-        for match in HASHTAG_RE.findall(caption):
+        for match in sorted({value.casefold() for value in HASHTAG_RE.findall(caption)}):
             tag = "#" + match
             if tag.casefold() in official:
                 continue
