@@ -110,6 +110,7 @@ def test_registration_consent_and_demo_confirmation(driver):
 def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
+    print("Initial feedback form DOM:", driver.execute_script("return arguments[0].innerHTML", form))
     discussion_input = driver.find_element(By.ID, "discussionText")
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
     driver.execute_script(
@@ -117,6 +118,7 @@ def test_feedback_consent_and_demo_confirmation(driver):
         discussion_input,
         "Synthetic cohort feedback: make the community calendar easier to find."
     )
+    print("After feedback input DOM:", driver.execute_script("return arguments[0].innerHTML", form))
     assert not driver.execute_script("return arguments[0].checkValidity()", form)
     discussion_consent = driver.find_element(By.ID, "discussionConsent")
     driver.execute_script(
@@ -124,6 +126,7 @@ def test_feedback_consent_and_demo_confirmation(driver):
         discussion_consent
     )
     assert discussion_consent.is_selected()
+    print("After feedback consent DOM:", driver.execute_script("return arguments[0].innerHTML", form))
     assert driver.execute_script("return arguments[0].checkValidity()", form)
     debug_form = driver.execute_script(
         "return {tag: arguments[0].tagName, buttons: arguments[0].querySelectorAll('button').length, html: arguments[0].innerHTML}",
