@@ -111,6 +111,9 @@ def test_feedback_consent_and_demo_confirmation(driver):
     driver.get(BASE_URL)
     form = driver.find_element(By.ID, "discussionForm")
     print("Initial feedback form DOM:", driver.execute_script("return arguments[0].innerHTML", form))
+    source = driver.page_source
+    source_index = source.find('id="discussionForm"')
+    print("Served feedback HTML:", source[source_index:source_index + 1200])
     discussion_input = driver.find_element(By.ID, "discussionText")
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", discussion_input)
     driver.execute_script(
