@@ -742,20 +742,43 @@
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.addEventListener("click", () => {
             const stableScrollTop = window.scrollY;
+            const rootStyle = document.documentElement.style;
+            const bodyStyle = document.body.style;
+            const previousScrollBehavior = rootStyle.scrollBehavior;
+            const previousRootAnchor = rootStyle.getPropertyValue("overflow-anchor");
+            const previousRootPriority = rootStyle.getPropertyPriority("overflow-anchor");
+            const previousBodyAnchor = bodyStyle.getPropertyValue("overflow-anchor");
+            const previousBodyPriority = bodyStyle.getPropertyPriority("overflow-anchor");
+
+            // Lock the document scrollport before changing the card height.
+            // !important prevents other page rules from re-enabling anchoring.
+            rootStyle.scrollBehavior = "auto";
+            rootStyle.setProperty("overflow-anchor", "none", "important");
+            bodyStyle.setProperty("overflow-anchor", "none", "important");
             const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
-            // Expanding content can trigger browser scroll anchoring. Restore the
-            // exact reading position after layout so the candidate stays in view.
-            const rootStyle = document.documentElement.style;
-            const previousScrollBehavior = rootStyle.scrollBehavior;
-            rootStyle.scrollBehavior = "auto";
-            window.scrollTo(0, stableScrollTop);
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-              window.scrollTo(0, stableScrollTop);
-              rootStyle.scrollBehavior = previousScrollBehavior;
-            }));
+
+            // Force the changed layout to commit, then restore scroll instantly.
+            void candidateDetails.getBoundingClientRect().height;
+            view.focus({ preventScroll: true });
+            document.documentElement.scrollTop = stableScrollTop;
+            document.body.scrollTop = stableScrollTop;
+            window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
+
+            requestAnimationFrame(() => {
+              void document.documentElement.offsetHeight;
+              window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
+              requestAnimationFrame(() => {
+                window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
+                rootStyle.scrollBehavior = previousScrollBehavior;
+                if (previousRootAnchor) rootStyle.setProperty("overflow-anchor", previousRootAnchor, previousRootPriority);
+                else rootStyle.removeProperty("overflow-anchor");
+                if (previousBodyAnchor) bodyStyle.setProperty("overflow-anchor", previousBodyAnchor, previousBodyPriority);
+                else bodyStyle.removeProperty("overflow-anchor");
+              });
+            });
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
