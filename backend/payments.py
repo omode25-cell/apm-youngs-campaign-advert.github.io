@@ -24,28 +24,28 @@ PROVIDERS = {
         "env": "PAYSTACK_SECRET_KEY",
         "checkout": True,
         "channels": ["card", "bank_transfer", "ussd", "bank"],
-        "capabilities": ["checkout", "webhook_verification", "transaction_verification", "refund_api", "transfer_api", "dedicated_virtual_accounts"],
+        "capabilities": ["hosted_checkout", "signed_webhooks", "server_side_transaction_verification"],
     },
     "flutterwave": {
         "name": "Flutterwave",
         "env": "FLUTTERWAVE_SECRET_KEY",
         "checkout": True,
         "channels": ["card", "bank_transfer", "ussd", "bank", "qr"],
-        "capabilities": ["checkout", "webhook_verification", "transaction_verification", "refund_api", "payout_api", "virtual_accounts"],
+        "capabilities": ["hosted_checkout", "signed_webhooks", "server_side_transaction_verification"],
     },
     "monnify": {
         "name": "Monnify",
         "env": "MONNIFY_API_KEY",
         "checkout": False,
         "channels": ["bank_transfer", "virtual_account"],
-        "capabilities": ["reserved_virtual_accounts", "transaction_verification", "webhook_verification", "disbursements"],
+        "capabilities": ["planned_virtual_accounts", "planned_transaction_verification", "planned_webhook_verification"],
     },
     "interswitch": {
         "name": "Interswitch",
         "env": "INTERSWITCH_CLIENT_ID",
         "checkout": False,
         "channels": ["card", "bank_transfer", "ussd"],
-        "capabilities": ["checkout", "transaction_verification", "webhook_verification", "refund_api"],
+        "capabilities": ["planned_checkout", "planned_transaction_verification", "planned_webhook_verification"],
     },
 }
 
@@ -69,7 +69,8 @@ def provider_readiness():
             extra_present = bool(os.getenv("PAYSTACK_SECRET_KEY", "").strip())
         result[key] = {
             "name": item["name"],
-            "configured": credential_present and extra_present,
+            "configured": bool(item["checkout"] and credential_present and extra_present),
+            "adapter_status": "checkout_api_ready_credentials_required" if item["checkout"] else "provider_profile_only_adapter_pending",
             "merchant_activation_required": True,
             "checkout_api_enabled": bool(item["checkout"] and credential_present),
             "channels": item["channels"],
@@ -91,6 +92,20 @@ def create_payment_intent(payload: PaymentIntentIn, request: Request,
         raise HTTPException(status_code=503, detail=f"{payload.provider.title()} is not configured for live checkout. Add its server-side credentials and webhook secret.")
     if not idempotency_key or len(idempotency_key) < 12 or len(idempotency_key) > 128:
         raise HTTPException(status_code=400, detail="A unique Idempotency-Key header (12–128 characters) is required.")
+    try:
+        with request.app.state.payment_db() as conn:
+            existing = conn.execute("""SELECT reference,provider,amount_minor,currency,status,checkout_url
+                FROM payment_transactions WHERE idempotency_key=%s""", (idempotency_key,)).fetchone()
+        if existing:
+            if existing[1] != payload.provider or int(existing[2]) != payload.amount_minor:
+                raise HTTPException(status_code=409, detail="This Idempotency-Key was already used for a different payment.")
+            return {"provider": existing[1], "reference": existing[0], "amount_minor": existing[2],
+                    "currency": existing[3], "status": existing[4], "checkout_url": existing[5],
+                    "idempotent_replay": True}
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Payment database is not available.") from exc
     reference = payload.reference or ("IAC-" + uuid.uuid4().hex.upper())
     amount = payload.amount_minor / 100
     try:
@@ -166,7 +181,7 @@ async def payment_webhook(provider: str, request: Request,
     reference = data.get("reference") or data.get("tx_ref")
     if provider == "paystack" and event.get("event") != "charge.success":
         return {"received": True, "ignored": True}
-    if provider == "flutterwave" and event.get("event") not in {"charge.completed", "transfer.completed"}:
+    if provider == "flutterwave" and event.get("event") != "charge.completed":
         return {"received": True, "ignored": True}
     if not reference:
         raise HTTPException(status_code=400, detail="Webhook is missing a payment reference.")
