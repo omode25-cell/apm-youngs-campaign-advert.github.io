@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b25">
+<title>Live March & Community Media | IBADAN ANTHEM</title>
+<meta name="description" content="Watch the Oyo Youth Gratitude March and share photographs, videos and community updates.">
+<meta property="og:type" content="website"><meta property="og:title" content="Oyo Youth Gratitude March — Live & Community Media"><meta property="og:description" content="Watch the march, share event moments and follow the community media feed."><meta property="og:image" content="https://omode25-cell.github.io/apm-youngs-campaign-advert.github.io/Oyo%20Youth%20Creative%20Hub%20Poster.png">
+<link rel="stylesheet" href="../assets/css/global.css"><link rel="stylesheet" href="../assets/css/live-march.css">
+<script src="../assets/js/config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script><script src="../assets/js/live-march.js" defer></script>
+</head>
+<body class="live-march-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="../index.html">IBADAN <span>ANTHEM</span></a>
+<nav class="nav-links" id="primary-navigation" aria-label="Main navigation"><a href="../index.html">Home</a><a href="../index.html#gratitude-walk">About the March</a><a href="#live">Live broadcast</a><a href="#community-feed">Community feed</a><a href="#member-dashboard">My dashboard</a></nav>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+</div></header>
+<main id="main" class="container lm-shell">
+<section class="lm-hero"><div><p class="eyebrow">OYO STATE · GRATITUDE MARCH · COMMUNITY MEDIA</p><h1>Be there.<br><em>Share the moment.</em></h1><p>Watch the march as it happens, then add your photographs, videos and stories to the community record. New posts appear without taking you away from the place you are reading.</p><div class="lm-hero-links"><a class="button button-lime" href="#live">Watch live ↓</a><a class="button button-outline" href="#community-feed">Explore updates</a></div></div><aside class="lm-hero-card"><span>THE COMMUNITY RECORD</span><strong>One march.<br>Many voices.</strong><small>#OyoYouthAppreciationWalk<br>#OyoYouthforContinuity</small></aside></section>
+<section id="live" class="lm-section lm-live"><div class="lm-section-heading"><div><p class="eyebrow eyebrow-dark">LIVE MARCH BROADCAST</p><h2>Watch the march.</h2></div><span class="lm-status" id="stream-status">STREAM LINK NOT SET</span></div>
+<div class="lm-player-wrap"><div id="stream-player" class="lm-player"><div class="lm-player-empty"><span>▶</span><strong>The live broadcast will appear here.</strong><p>The organiser only needs to add the YouTube, Vimeo or Facebook Live link when the broadcast is ready.</p></div></div></div>
+<div class="lm-stream-admin" id="stream-admin" hidden><label for="stream-url">Live broadcast link</label><div><input id="stream-url" type="url" placeholder="Paste YouTube, Vimeo or Facebook Live URL"><button class="button button-dark" id="save-stream" type="button">Save live link</button></div><small>Only authorised coordinators and administrators can publish the stream link.</small><p class="lm-inline-status" id="stream-admin-status" aria-live="polite"></p></div>
+</section>
+<section class="lm-section lm-feed-section" id="community-feed"><div class="lm-section-heading"><div><p class="eyebrow eyebrow-dark">COMMUNITY MEDIA LIBRARY</p><h2>Moments from the march.</h2><p class="lm-subheading">Photos, videos and updates shared by the community.</p></div><button class="button button-dark" id="jump-to-share" type="button">Share an event moment ↓</button></div>
+<div class="lm-feed-tools"><span id="feed-count">Latest community updates</span><button id="new-updates" class="lm-new-updates" type="button" hidden>New updates available · Show</button></div>
+<div id="upload-queue" class="lm-upload-queue" aria-live="polite"></div>
+<div id="media-feed" class="lm-media-feed" aria-live="polite"><div class="lm-loading">Loading community updates…</div></div>
+<div class="lm-feed-footer"><button class="button button-outline-dark" id="load-older" type="button">Load previous updates</button><span id="feed-end-note"></span></div>
+</section>
+<section class="lm-section lm-member-section" id="member-dashboard"><div class="lm-section-heading"><div><p class="eyebrow eyebrow-dark">YOUR PERSONAL WORKSPACE</p><h2>Member media dashboard.</h2><p class="lm-subheading">Sign in to upload, edit and manage your event contributions.</p></div><span class="lm-status" id="auth-status">NOT SIGNED IN</span></div>
+<div class="lm-auth-card" id="auth-panel"><div class="lm-auth-copy"><h3>Your account. Your contributions.</h3><p>Create an account or sign in to upload media and manage the content you have shared. Your private dashboard is only visible to you.</p></div><form id="auth-form"><label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"><div class="lm-auth-actions"><button class="button button-dark" id="sign-in" type="submit">Sign in</button><button class="button button-outline-dark" id="sign-up" type="button">Create account</button></div><p class="lm-inline-status" id="auth-message" aria-live="polite"></p></form></div>
+<div id="member-workspace" hidden>
+<div class="lm-account-bar"><span id="member-email"></span><button id="sign-out" class="button button-outline-dark" type="button">Sign out</button></div>
+<form id="media-upload-form" class="lm-upload-form"><div><p class="eyebrow eyebrow-dark">ADD TO THE MARCH STORY</p><h3>Upload photographs or video.</h3><p>Choose one file at a time. Your upload appears in the progress area immediately and the page stays at your current position.</p></div><label for="media-file">Choose a photo or video</label><input id="media-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" required><label for="media-caption">Caption or event story</label><textarea id="media-caption" maxlength="1200" rows="3" placeholder="Tell the community what is happening…"></textarea><label class="lm-consent"><input id="media-consent" type="checkbox" required><span>I have the right to share this content and understand it may be published after moderation.</span></label><button class="button button-dark" id="upload-submit" type="submit">Upload to the community</button><p class="lm-inline-status" id="upload-status" aria-live="polite"></p><div class="lm-progress" id="upload-progress" hidden><div><span id="upload-progress-fill"></span></div><small id="upload-progress-label">Preparing upload…</small></div></form>
+<div class="lm-my-media-heading"><h3>My contributions</h3><span id="my-media-count">0 items</span></div><div id="my-media-list" class="lm-my-media-list"></div>
+</div>
+</section>
+<section class="lm-guidelines"><strong>Community sharing guidelines</strong><p>Share genuine event moments, respect people’s privacy, obtain permission before posting identifiable close-ups of others, and do not upload content you do not own or have permission to use. Posts may be reviewed before appearing in the public feed. Do not publish private contact details, harassment, threats or misleading material.</p></section>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><div><a class="brand brand-footer" href="../index.html">IBADAN <span>ANTHEM</span></a><p>Culture · Creativity · Technology · Civic participation</p></div><div class="footer-meta"><span>Oyo State, Nigeria</span><span>© 2026 IBADAN ANTHEM</span></div></div></footer>
+</body></html>
