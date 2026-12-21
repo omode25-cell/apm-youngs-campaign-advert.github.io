@@ -287,6 +287,45 @@
         {seat:"Deputy Governor of Oyo State",name:"Barrister Bayo Lawal",role:"Deputy Governor of Oyo State",party:"People’s Democratic Party (PDP) · current Oyo State executive ticket",photos:[{src:"https://officeofthegovernor.oyostate.gov.ng/wp-content/uploads/2020/10/Barrister-Bayo-Lawal-1000x960.jpg",alt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal"},{src:"https://cdn.businessday.ng/2022/07/Bayo-Lawal.jpg",alt:"Deputy Governor Bayo Lawal at his 2022 swearing-in ceremony"},{src:"https://i0.wp.com/www.westernpost.ng/wp-content/uploads/2022/07/seyi_amakinde_2885276325741827000_4257372073_6_1440x959.jpg?resize=780%2C519&ssl=1",alt:"Deputy Governor Bayo Lawal with Governor Seyi Makinde at the 2022 swearing-in"}],photoAlt:"Official Office of the Governor portrait of Deputy Governor Bayo Lawal",bio:"Barrister Bayo Lawal is a Nigerian lawyer and public administrator. He previously served as Attorney-General of Oyo State and was sworn in as Deputy Governor in July 2022. Radio Nigeria reports that he holds degrees in Economics and Law from the University of Ibadan.",achievements:["Served as Attorney-General of Oyo State before becoming Deputy Governor.","Has served as Deputy Governor since July 2022."],partner:"Current Governor: Engr. Oluseyi Abiodun Makinde.",source:"https://officeofthegovernor.oyostate.gov.ng/team/barrister-bayo-lawal/"}
       ]
     },
+    presidential.upcomingCandidates = [
+      {name:"Bola Ahmed Tinubu",role:"Presidential candidate",party:"APC",runningMate:"Vice-presidential candidate: Kashim Shettima · APC",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Rufai Adekunle Omo-Aje",role:"Presidential candidate",party:"AA",runningMate:"Vice-presidential candidate: Shehu Hussaini · AA",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Omoyele Sowore",role:"Presidential candidate",party:"AAC",runningMate:"Vice-presidential candidate: Haruna Garba Magashi · AAC",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Abubakar Atiku",role:"Presidential candidate",party:"ADC",runningMate:"Vice-presidential candidate: Chibuike Rotimi Amaechi · ADC",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Abbas-bin Aliyu",role:"Presidential candidate",party:"ADP",runningMate:"Vice-presidential candidate: Chinazam Ike · ADP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Oluseyi Abiodun Makinde",role:"Presidential candidate",party:"APM",runningMate:"Vice-presidential candidate: Musa Lawal Daura · APM",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Yusuf Kabiru",role:"Presidential candidate",party:"APP",runningMate:"Vice-presidential candidate: Peace Egobia OfoRdile · APP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Sunday Adenuga",role:"Presidential candidate",party:"BP",runningMate:"Vice-presidential candidate: Usman Turaki Mustapha · BP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Moses Olusoji Adebisi",role:"Presidential candidate",party:"DLA",runningMate:"Vice-presidential candidate: Nafisat Usaku Abubakar · DLA",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Sunday Chibuzo Okereke",role:"Presidential candidate",party:"LP",runningMate:"Vice-presidential candidate: Hajja Bintu Konto · LP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Peter Gregory Obi",role:"Presidential candidate",party:"NDC",runningMate:"Vice-presidential candidate: Mohammed Rabiu Kwankwaso Musa · NDC",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Ada Elizabeth Fredrick Okwori",role:"Presidential candidate",party:"NDP",runningMate:"Vice-presidential candidate: Uchenna Anthony Chukwuemeka · NDP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Nkem Esther Okereke",role:"Presidential candidate",party:"NRM",runningMate:"Vice-presidential candidate: Nasir Muhammed Sulaiman · NRM",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Sandy Ojang Onor",role:"Presidential candidate",party:"PDP",runningMate:"Vice-presidential candidate: Babangida Umaru · PDP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Donald Duke",role:"Presidential candidate",party:"PRP",runningMate:"Vice-presidential candidate: Sule Mohammed · PRP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Adewole Ebenezer Adebayo",role:"Presidential candidate",party:"SDP",runningMate:"Vice-presidential candidate: Usman Muhammed Bugaje · SDP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Peter Ada Agada",role:"Presidential candidate",party:"YPP",runningMate:"Vice-presidential candidate: Patience Ndidi Key · YPP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]},
+      {name:"Daniel Daberechukwu Nwanyanwu",role:"Presidential candidate",party:"ZLP",runningMate:"Vice-presidential candidate: Khalid Hassan · ZLP",seats:["President of the Federal Republic of Nigeria","Vice-President of the Federal Republic of Nigeria"]}
+    ];
+    governorship.upcomingCandidates = [
+      {name:"Oriyomi Hamzat Abdulrahman",role:"Oyo State governorship candidate",party:"A",runningMate:"Deputy-governorship candidate: Adesokan Taiwo Bimpe · A",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Saheed Oladele",role:"Oyo State governorship candidate",party:"AAC",runningMate:"Deputy-governorship candidate: Jaye Damola Tunrayo · AAC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Taofeek Adegboyega Adegoke",role:"Oyo State governorship candidate",party:"ADC",runningMate:"Deputy-governorship candidate: Salako Aderoju Oladayo · ADC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Kunle James Olatunji",role:"Oyo State governorship candidate",party:"ADP",runningMate:"Deputy-governorship candidate: Olanrewaju Taofeek · ADP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Sharafadeen Abiodun Alli",role:"Oyo State governorship candidate",party:"APC",runningMate:"Deputy-governorship candidate: Adedeji Adesoji Michael · APC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Gbolagade Tajudeen Salami",role:"Oyo State governorship candidate",party:"APGA",runningMate:"Deputy-governorship candidate: Oyewole Emmanuel Oyetayo · APGA",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Abimbola Adekanmbi",role:"Oyo State governorship candidate",party:"APM",runningMate:"Deputy-governorship candidate: Salawu Muftau Open · APM",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Ismaila Akinboye Tijani",role:"Oyo State governorship candidate",party:"APP",runningMate:"Deputy-governorship candidate: Faneye Yemisi · APP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Thompson Sola Kareem",role:"Oyo State governorship candidate",party:"LP",runningMate:"Deputy-governorship candidate: Olabode Simeon Bolaji · LP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Akim Adebola Yusuf",role:"Oyo State governorship candidate",party:"NDC",runningMate:"Deputy-governorship candidate: Monsurat Ayoade Olowookere · NDC",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Ibiyemi Otegbeye Taiwo",role:"Oyo State governorship candidate",party:"NDP",runningMate:"Deputy-governorship candidate: Adeniji Seliat Olajumoke · NDP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Adewumi Joseph Ogunjimi",role:"Oyo State governorship candidate",party:"NNPP",runningMate:"Deputy-governorship candidate: Folawiyo Moshood Oladipupo · NNPP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Taofeek Ademola Afolabi",role:"Oyo State governorship candidate",party:"NRM",runningMate:"Deputy-governorship candidate: Oyinola Oluwakemi Toyin · NRM",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Hazeem Ola Gbolarumi",role:"Oyo State governorship candidate",party:"PDP",runningMate:"Deputy-governorship candidate: Aderoju Ademola Emmanuel · PDP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Kazeem Ayandoye Yinusa",role:"Oyo State governorship candidate",party:"PRP",runningMate:"Deputy-governorship candidate: Olaifa Sola Otolola · PRP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Idowu Adedeji Adeyemi",role:"Oyo State governorship candidate",party:"YPP",runningMate:"Deputy-governorship candidate: Adetunji Adeniyi Temitope · YPP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]},
+      {name:"Waheed Olanrewaju Azzan",role:"Oyo State governorship candidate",party:"ZLP",runningMate:"Deputy-governorship candidate: Oladokun Ajibola Johnson · ZLP",seats:["Governor of Oyo State","Deputy Governor of Oyo State"]}
+    ];
     senate:{kicker:"LEVEL 03 · NATIONAL ASSEMBLY",title:"Oyo State senatorial representation",copy:"Oyo State returns three senators to the Senate of the National Assembly, representing its three senatorial districts.",scope:"Three senatorial seats, organised by district.",seats:["Oyo Central Senatorial District","Oyo North Senatorial District","Oyo South Senatorial District"],candidateNote:"Each district will have its own candidate profile, party, portrait and verified source when official nominations are available."},
     reps:{kicker:"LEVEL 04 · NATIONAL ASSEMBLY",title:"Federal constituency representation",copy:"Members of the House of Representatives represent federal constituencies and participate in national law-making, oversight and constituency representation.",scope:"Federal constituency seats across Oyo State. The constituency names and boundaries will be loaded from the verified INEC directory.",seats:["Federal constituency records — official names pending verification"],candidateNote:"Each verified constituency record will expand to show its candidates, party affiliations, subject photographs and source references."},
     assembly:{kicker:"LEVEL 05 · OYO STATE LEGISLATURE",title:"Oyo State House of Assembly",copy:"Members of the Oyo State House of Assembly represent state constituencies, make laws for the state and perform oversight of the state executive.",scope:"State Assembly constituency seats. The official constituency register will be used to avoid publishing incorrect or outdated seat names.",seats:["Oyo State Assembly constituency records — official names pending verification"],candidateNote:"Candidate profiles will be grouped by constituency after verification against official nomination records."},
@@ -352,7 +391,20 @@
 
       const candidate = document.createElement("p");
       candidate.className = "election-candidate-note";
-      candidate.textContent = item.candidateNote;
+      candidate.textContent = item.candidateNote || "Candidate records for this seat are not yet loaded.";
+
+      const upcomingSection = document.createElement("section");
+      upcomingSection.className = "election-upcoming-candidates";
+      const upcomingHeading = document.createElement("div");
+      upcomingHeading.className = "election-upcoming-heading";
+      const upcomingTitle = document.createElement("h4");
+      upcomingTitle.textContent = "UPCOMING ELECTION · 2027 CANDIDACY";
+      const upcomingNote = document.createElement("p");
+      upcomingNote.textContent = "Published candidate list · INEC · 31 October 2026. This is separate from the current office-holder and their present party.";
+      upcomingHeading.append(upcomingTitle, upcomingNote);
+      const upcomingList = document.createElement("div");
+      upcomingList.className = "election-upcoming-list";
+      upcomingSection.append(upcomingHeading, upcomingList);
 
       const gallery = document.createElement("section");
       gallery.className = "election-subject-gallery";
@@ -402,7 +454,7 @@
       };
       image.addEventListener("error", () => {
         image.hidden = true;
-        imageCaption.textContent = "This official portrait could not be loaded. Open the source profile below to view the verified record.";
+        imageCaption.textContent = "This photograph could not be loaded. The subject profile remains available below.";
       });
       prev.addEventListener("click", () => setImage(imageIndex - 1));
       next.addEventListener("click", () => setImage(imageIndex + 1));
@@ -423,6 +475,33 @@
         section.append(heading, body);
         profileInformation.append(section);
       };
+      const renderUpcoming = (seat, profile) => {
+        upcomingList.replaceChildren();
+        const records = (item.upcomingCandidates || []).filter(record =>
+          record.seats.includes(seat)
+        );
+        upcomingSection.hidden = records.length === 0;
+        if (!records.length) return;
+        records.forEach(record => {
+          const card = document.createElement("article");
+          card.className = "election-upcoming-card";
+          const party = document.createElement("span");
+          party.className = "election-upcoming-party";
+          party.textContent = record.party;
+          const name = document.createElement("h5");
+          name.textContent = record.name;
+          const role = document.createElement("p");
+          role.textContent = record.role;
+          card.append(party, name, role);
+          if (record.runningMate) {
+            const mate = document.createElement("p");
+            mate.className = "election-upcoming-running-mate";
+            mate.textContent = record.runningMate;
+            card.append(mate);
+          }
+          upcomingList.append(card);
+        });
+      };
       const renderProfile = profile => {
         profileInformation.replaceChildren();
         if (!profile) {
@@ -442,15 +521,9 @@
         addProfileSection("Documented public record and achievements", profile.achievements.join(" "));
         const partnerHeading = key === "presidential" ? (profile.role.startsWith("President") ? "Current running mate / vice-presidential partner" : "Current presidential ticket partner") : (profile.role.startsWith("Deputy") ? "Current Governor" : "Current Deputy Governor");
         addProfileSection(partnerHeading, profile.partner);
-        const source = document.createElement("a");
-        source.className = "election-profile-source";
-        source.href = profile.source;
-        source.target = "_blank";
-        source.rel = "noopener noreferrer";
-        source.textContent = "View official profile and source ↗";
-        profileInformation.append(source);
+
       };
-      const back = document.createElement("button");
+            const back = document.createElement("button");
       back.type = "button";
       back.className = "election-seat-back";
       back.textContent = "← Back to seat list";
@@ -460,7 +533,7 @@
         const active = seats.querySelector(".election-seat-card[aria-pressed='true']");
         if (active) active.focus();
       });
-      detail.append(back, gallery, intro, profileInformation, candidate);
+      detail.append(back, gallery, intro, profileInformation, upcomingSection, candidate);
 
       item.seats.forEach((seat, index) => {
         const option = document.createElement("option");
@@ -487,6 +560,7 @@
           scope.textContent = item.scope;
         }
         renderProfile(profile);
+        renderUpcoming(seat, profile);
       });
       seatLabel.htmlFor = "election-seat-select-" + key;
       seatSelector.id = "election-seat-select-" + key;
