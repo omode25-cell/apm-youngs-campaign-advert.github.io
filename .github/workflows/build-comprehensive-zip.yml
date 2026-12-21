@@ -63,7 +63,7 @@ jobs:
           rm -rf dist/production
           mkdir -p dist/production
           cp -a site/. dist/production/
-          find dist/production -type f \\( -name '*.before-*' -o -name '.gitkeep' -o -name '.DS_Store' \\) -delete
+          find dist/production -type f \( -name '*.before-*' -o -name '.gitkeep' -o -name '.DS_Store' \) -delete
           cat > dist/production/PRODUCTION-DEPLOYMENT.txt <<'EOF'
           IBADAN ANTHEM — STATIC PRODUCTION PACKAGE
 
