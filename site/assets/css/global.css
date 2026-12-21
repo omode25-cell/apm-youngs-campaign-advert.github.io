@@ -1970,3 +1970,46 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 .related-hashtag-empty{padding:12px 14px;border-radius:10px;background:#f5f6f0;color:#78847a;font-size:11px}
 .election-upcoming-party{background:#164f3d}
 .election-upcoming-card h5{overflow-wrap:anywhere}
+
+
+/* Candidate details stay inline so opening a profile never sends the page
+   jumping to another location. Stable dimensions and explicit hidden states
+   reduce layout shifts while the user reads the selected candidate. */
+.election-upcoming-card { min-width: 0; }
+.election-candidate-view {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; margin-top: 12px; padding: 10px 15px;
+  border: 1px solid var(--color-border, #c9ced8); border-radius: 9px;
+  background: transparent; color: inherit; font: inherit; font-weight: 650;
+  cursor: pointer; touch-action: manipulation;
+}
+.election-candidate-view:hover,
+.election-candidate-view:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+.election-candidate-details[hidden] { display: none !important; }
+.election-candidate-details {
+  display: block; width: 100%; margin-top: 14px; padding: 16px;
+  border: 1px solid var(--color-border, #c9ced8); border-radius: 12px;
+  background: var(--surface, rgba(127,127,127,.06));
+  overflow-wrap: anywhere; contain: layout style;
+}
+.election-candidate-details h6 { margin: 0 0 12px; font-size: 1rem; }
+.election-candidate-facts {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px;
+  margin: 0;
+}
+.election-candidate-facts > div {
+  min-width: 0; padding: 10px; border-radius: 8px;
+  background: rgba(127,127,127,.07);
+}
+.election-candidate-facts dt {
+  margin-bottom: 4px; font-size: .76rem; letter-spacing: .04em;
+  text-transform: uppercase; opacity: .72;
+}
+.election-candidate-facts dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.election-candidate-source-note { margin: 12px 0 0; font-size: .86rem; line-height: 1.5; opacity: .78; }
+@media (max-width: 600px) {
+  .election-candidate-details { padding: 12px; }
+  .election-candidate-facts { grid-template-columns: minmax(0,1fr); }
+}
