@@ -657,10 +657,17 @@
           sourceNote.textContent = "Candidate name, party and seat are shown from the recorded INEC register entry. A biography, personal photograph and additional claims are not displayed unless independently verified and supplied.";
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.addEventListener("click", () => {
+            const stableScrollTop = window.scrollY;
             const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
+            // Expanding content can trigger browser scroll anchoring. Restore the
+            // exact reading position after layout so the candidate stays in view.
+            requestAnimationFrame(() => {
+              window.scrollTo(0, stableScrollTop);
+              requestAnimationFrame(() => window.scrollTo(0, stableScrollTop));
+            });
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
