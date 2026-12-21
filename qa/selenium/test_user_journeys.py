@@ -168,6 +168,13 @@ def test_election_directory_separates_incumbent_from_upcoming_candidate(driver):
     assert count.text == "01 / 03"
     human_click(driver, driver.find_element(By.CSS_SELECTOR, ".election-gallery-next"))
     assert count.text == "02 / 03"
+    selector.select_by_value("1")
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-officeholder-party"), "All Progressives Congress")
+    )
+    vice_presidential_cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
+    assert any("Kashim Shettima" in card.text and "Vice-presidential candidate" in card.text
+               for card in vice_presidential_cards)
 
 
 def test_community_dashboard_script_and_filters(driver):
@@ -182,3 +189,20 @@ def test_community_dashboard_script_and_filters(driver):
     assert driver.find_element(By.CSS_SELECTOR, ".demo-banner").is_displayed()
     errors = driver.execute_script("return window.__qaRuntimeErrors || []")
     assert not errors, errors
+
+
+def test_oyo_deputy_governor_selector_shows_deputy_candidates(driver):
+    driver.get(BASE_URL)
+    human_click(driver, driver.find_element(By.CSS_SELECTOR, "#election-seats > details > summary"))
+    governor_level = driver.find_element(By.CSS_SELECTOR, '[data-election-level="governorship"]')
+    human_click(driver, governor_level.find_element(By.TAG_NAME, "summary"))
+    selector = Select(driver.find_element(By.ID, "election-seat-select-governorship"))
+    selector.select_by_value("1")
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".election-officeholder-party"), "People’s Democratic Party")
+    )
+    cards = driver.find_elements(By.CSS_SELECTOR, ".election-upcoming-card")
+    assert len(cards) >= 15
+    assert any("ADEDEJI ADESOJI MICHAEL" in card.text or "Adesoji Michael" in card.text
+               for card in cards)
+    assert all("Deputy-governorship candidate" in card.text for card in cards)
