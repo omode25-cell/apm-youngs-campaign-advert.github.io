@@ -740,45 +740,15 @@
           sourceNote.className = "election-candidate-source-note";
           sourceNote.textContent = "Candidate name, party and seat are shown from the recorded INEC register entry. A biography, personal photograph and additional claims are not displayed unless independently verified and supplied.";
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
+          view.setAttribute("aria-expanded", "false");
           view.addEventListener("click", () => {
-            const stableScrollTop = window.scrollY;
-            const rootStyle = document.documentElement.style;
-            const bodyStyle = document.body.style;
-            const previousScrollBehavior = rootStyle.scrollBehavior;
-            const previousRootAnchor = rootStyle.getPropertyValue("overflow-anchor");
-            const previousRootPriority = rootStyle.getPropertyPriority("overflow-anchor");
-            const previousBodyAnchor = bodyStyle.getPropertyValue("overflow-anchor");
-            const previousBodyPriority = bodyStyle.getPropertyPriority("overflow-anchor");
-
-            // Lock the document scrollport before changing the card height.
-            // !important prevents other page rules from re-enabling anchoring.
-            rootStyle.scrollBehavior = "auto";
-            rootStyle.setProperty("overflow-anchor", "none", "important");
-            bodyStyle.setProperty("overflow-anchor", "none", "important");
+            // Expand the selected record directly below its trigger. Do not
+            // force the document scroll position: competing scrollTo calls,
+            // CSS smooth-scroll rules and scroll anchoring caused visible jumps.
             const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
-
-            // Force the changed layout to commit, then restore scroll instantly.
-            void candidateDetails.getBoundingClientRect().height;
-            view.focus({ preventScroll: true });
-            document.documentElement.scrollTop = stableScrollTop;
-            document.body.scrollTop = stableScrollTop;
-            window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
-
-            requestAnimationFrame(() => {
-              void document.documentElement.offsetHeight;
-              window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
-              requestAnimationFrame(() => {
-                window.scrollTo({ top: stableScrollTop, left: 0, behavior: "instant" });
-                rootStyle.scrollBehavior = previousScrollBehavior;
-                if (previousRootAnchor) rootStyle.setProperty("overflow-anchor", previousRootAnchor, previousRootPriority);
-                else rootStyle.removeProperty("overflow-anchor");
-                if (previousBodyAnchor) bodyStyle.setProperty("overflow-anchor", previousBodyAnchor, previousBodyPriority);
-                else bodyStyle.removeProperty("overflow-anchor");
-              });
-            });
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
