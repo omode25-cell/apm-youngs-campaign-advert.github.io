@@ -738,7 +738,15 @@
           if (record.runningMate) addFact("Ticket information", record.runningMate);
           const sourceNote = document.createElement("p");
           sourceNote.className = "election-candidate-source-note";
-          sourceNote.textContent = "Candidate name, party and seat are shown from the recorded INEC register entry. A biography, personal photograph and additional claims are not displayed unless independently verified and supplied.";
+          sourceNote.append(document.createTextNode("Candidate name, party and constituency are taken from the official INEC final candidate register. INEC's register does not provide a biography or portrait in this profile. "));
+          if (item.registerUrl) {
+            const sourceLink = document.createElement("a");
+            sourceLink.href = item.registerUrl;
+            sourceLink.target = "_blank";
+            sourceLink.rel = "noopener noreferrer";
+            sourceLink.textContent = "Verify this candidate in the official register ↗";
+            sourceNote.append(sourceLink);
+          }
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.setAttribute("aria-expanded", "false");
           view.addEventListener("click", () => {
@@ -781,9 +789,7 @@
       back.textContent = "← Back to seat list";
       back.addEventListener("click", () => {
         detail.hidden = true;
-        seatMenu.hidden = false;
-        const active = seats.querySelector(".election-seat-card[aria-pressed='true']");
-        if (active) active.focus();
+        seatSelector.focus();
       });
       detail.append(back, gallery, intro, profileInformation, upcomingSection, candidate);
 
