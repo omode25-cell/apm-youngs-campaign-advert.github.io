@@ -1,0 +1,84 @@
+/* Oyo Youth Creative Hub — Fiverr-inspired marketplace clarity, adapted to the campaign identity.
+   This is an original theme layer: no Fiverr logo, assets, copy, or proprietary components. */
+:root{
+  --ink:#222325;--muted:#62646a;--paper:#f7f8f7;--white:#fff;
+  --green:#1dbf73;--deep:#003912;--lime:#1dbf73;--orange:#e6a16f;
+  --line:#dadbdd;--soft:#f0f2f1;--shadow:0 10px 30px rgba(34,35,37,.08);
+}
+html{scroll-padding-top:88px}
+body{background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{width:min(1240px,calc(100% - 48px))}
+.site-header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(34,35,37,.025)}
+.header-inner{height:72px}
+.brand{letter-spacing:-.025em;color:var(--ink)}
+.brand-mark{color:var(--ink)!important}
+.brand-mark span,.brand-wordmark i{color:var(--green)!important}
+.brand-wordmark small{color:var(--muted)}
+.nav-links{gap:clamp(10px,1.5vw,22px)}
+.nav-links a{font-size:11px;color:#51545a;font-weight:700}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--green)}
+.button{border-radius:9px;font-weight:750;letter-spacing:0;box-shadow:none}
+.button-lime{background:var(--green);color:#082b19}
+.button-dark{background:var(--ink);color:#fff}
+.button-outline{border-color:rgba(255,255,255,.52);color:#fff;background:transparent}
+.button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+/* Opening: retain the campaign artwork and wording, but use a cleaner marketplace-style frame. */
+.appreciation-opening{border-radius:22px;overflow:hidden;background:linear-gradient(112deg,#222325 0%,#183b2b 100%);box-shadow:0 18px 45px rgba(34,35,37,.12)}
+.appreciation-opening .eyebrow{color:#8de3b4}
+.appreciation-opening h1,.appreciation-opening .appreciation-copy h1{letter-spacing:-.065em}
+.appreciation-opening h1 em{color:#8de3b4}
+.appreciation-opening .appreciation-lead,.appreciation-opening .appreciation-disclaimer{color:#e1e7e3}
+.appreciation-opening .button-lime{background:var(--green);color:#092b1b}
+.appreciation-art{border-radius:18px}
+.gratitude-walk-section{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,60px);margin:24px 0;box-shadow:var(--shadow)}
+.gratitude-heading h2,.section h2,.square-heading h2,.creative-top h2{color:var(--ink);letter-spacing:-.06em}
+.gratitude-heading>p,.section-lead{color:var(--muted)}
+.march-hashtag-banner{border:1px solid #dce8df;border-radius:16px;background:#f5faf7}
+.march-hashtag-list span{background:#e4f7ec;border:1px solid #bce8ce;color:#075b31;border-radius:8px}
+.gratitude-steps article{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 14px rgba(34,35,37,.035)}
+.gratitude-steps article>span{color:var(--green)}
+.gratitude-quote{background:#222325;border-radius:16px}
+.gratitude-quote>span{color:#8de3b4}
+.hero{background:radial-gradient(ellipse at 76% 26%,rgba(29,191,115,.2),transparent 30%),linear-gradient(120deg,#222325 0%,#183b2b 100%);border-radius:22px}
+.hero h1 em,.join-copy h2 em{color:#8de3b4}
+.live-dot{background:var(--green);box-shadow:0 0 0 5px rgba(29,191,115,.13)}
+.phone{box-shadow:0 28px 70px rgba(0,0,0,.3)}
+.section{padding-block:clamp(64px,7vw,94px)}
+.section-soft{background:#eef1ef;border:1px solid #e5e8e6;border-radius:22px}
+.pillar-card,.discussion-board,.interest-form,.related-hashtag-panel{border-radius:15px;box-shadow:var(--shadow)}
+.pillar-card{border-color:var(--line)}
+.pillar-dark{background:var(--deep);border-color:var(--deep)}
+.pillar-no,.card-index{color:#178650}
+.pillar-dark .pillar-no{color:#8de3b4}
+.community-card{border:1px solid rgba(34,35,37,.06);border-radius:15px;box-shadow:0 4px 14px rgba(34,35,37,.035)}
+.community-card:after{opacity:.55}
+.community-card a,.text-link,.pillar-card a{color:#087a43}
+.public-square{background:#222325;border-radius:22px}
+.discussion-board{background:#fff}
+.discussion-board .button{background:var(--ink);color:#fff}
+.topic-chip:hover{border-color:var(--green)}
+.creative-feature{border-radius:20px;box-shadow:var(--shadow)}
+.creative-art{background:radial-gradient(circle at 48% 45%,#bcebd0 0 13%,transparent 13.5%),linear-gradient(140deg,#e6f4eb,#d4e9df 58%,#f2e7dd)}
+.art-word{color:#064c2b}
+.art-word i{color:#1dbf73}
+.programme-list{border-color:var(--line)}
+.programme-list article{border-color:var(--line)}
+.programme-list article>span{color:#16864f}
+.join-panel{background:#edf4ef;border:1px solid #dce8df;border-radius:22px}
+.interest-form{border:1px solid var(--line)}
+.interest-form input,.interest-form select,.interest-form textarea,.discussion-form textarea{border-radius:9px;border-color:#cfd4d1}
+.site-footer{background:#222325}
+.footer-language-control select{border-radius:8px;border-color:#6b706e;background:#303235;color:#fff}
+.election-explore-summary,.makinde-record-summary{border-radius:15px}
+.election-level-item,.election-upcoming-card,.election-officeholder-profile{border-radius:14px;border-color:var(--line)}
+.election-level-number,.election-gallery-count{color:#16864f}
+.related-hashtag-chip{border-radius:8px}
+::selection{background:#bcebd0;color:#123321}
+@media(max-width:680px){
+ .container{width:calc(100% - 32px)}
+ .header-inner{height:66px}
+ .nav-links{background:#fff;border-color:var(--line);border-radius:13px}
+ .appreciation-opening,.hero{border-radius:17px}
+ .gratitude-walk-section{padding:25px 18px;border-radius:17px}
+ .section-soft,.public-square,.join-panel{border-radius:17px}
+}
