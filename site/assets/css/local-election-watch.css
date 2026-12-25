@@ -1,0 +1,49 @@
+/* Local Government Election Watch — editorial, text-first horizontal briefing rail. */
+.local-election-watch{margin:54px 0 30px;padding:clamp(24px,4vw,52px);background:#f0f3ef;border:1px solid #dce4dc;border-radius:26px;color:#202722;overflow:hidden}
+.lew-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:30px;align-items:end}
+.lew-eyebrow{margin:0 0 12px;color:#28734a;font-size:10px;font-weight:850;letter-spacing:.16em}
+.lew-head h2{margin:0;font-size:clamp(34px,5vw,58px);line-height:.98;letter-spacing:-.055em;color:#17251c}
+.lew-head h2 em{font-style:normal;color:#16834e}
+.lew-intro{max-width:680px;margin:17px 0 0;color:#59645d;font-size:15px;line-height:1.7}
+.lew-countdown{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:18px;background:#173d2b;color:white}
+.lew-count-label{font-size:9px;letter-spacing:.16em;font-weight:800;color:#a9e6c0}
+.lew-countdown strong{font-size:38px;line-height:1;font-weight:850;letter-spacing:-.04em}
+.lew-countdown small{color:#e0eee5;font-size:12px}
+.lew-countdown a{margin-top:7px;color:#baf1ce;font-size:12px;font-weight:750;text-decoration:none}
+.lew-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:25px 0 36px}
+.lew-facts>div{display:flex;flex-direction:column;gap:5px;padding:17px 18px;border:1px solid #dce4dc;border-radius:14px;background:#fff}
+.lew-facts strong{font-size:24px;line-height:1.1;letter-spacing:-.04em;color:#1c3c2a}
+.lew-facts span{font-size:11px;color:#68736b}
+.lew-rail-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:15px}
+.lew-rail-heading h3{margin:0;color:#1b2a20;font-size:clamp(22px,3vw,30px);letter-spacing:-.035em}
+.lew-controls{display:flex;gap:8px}
+.lew-controls button{width:42px;height:42px;border:1px solid #cbd7cd;border-radius:50%;background:#fff;color:#1c5132;font-size:22px;cursor:pointer}
+.lew-controls button:hover{background:#1d7446;color:white}
+.lew-rail{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:2px 2px 18px;scrollbar-width:thin;scrollbar-color:#9cb7a3 #e0e8e1}
+.lew-card{flex:0 0 clamp(280px,32vw,355px);min-height:300px;display:flex;flex-direction:column;align-items:flex-start;padding:22px;border:1px solid #dce4dc;border-radius:17px;background:#fff;scroll-snap-align:start}
+.lew-card-feature{background:#e3f1e7;border-color:#c6ddcc}
+.lew-card-apm{background:#202b25;color:#fff;border-color:#202b25}
+.lew-tag{display:inline-flex;align-items:center;min-height:24px;padding:5px 9px;border-radius:5px;background:#e8f2ea;color:#25633d;font-size:9px;font-weight:850;letter-spacing:.09em}
+.lew-card-apm .lew-tag{background:#315541;color:#d8f4e1}
+.lew-card>small{margin:16px 0 8px;color:#7b857d;font-size:10px;font-weight:700}
+.lew-card h4{margin:0 0 10px;font-size:21px;line-height:1.15;letter-spacing:-.035em;color:#1d2d22}
+.lew-card-apm h4{color:white}
+.lew-card p{margin:0 0 14px;color:#5e6a61;font-size:12px;line-height:1.65}
+.lew-card-apm p{color:#d4ded7}
+.lew-card>a{margin-top:auto;padding-top:12px;color:#187044;font-size:12px;font-weight:800;text-decoration:none}
+.lew-card>a:hover{text-decoration:underline}
+.lew-card-apm>a{color:#a8e8bf}
+.lew-ticket-line{padding:10px 12px;border-left:3px solid #6cc78d;background:#2c3d33}
+.lew-candidate-details{width:100%;margin:0 0 8px;padding:10px 0;border-top:1px solid #526158;border-bottom:1px solid #526158}
+.lew-candidate-details summary{cursor:pointer;color:#b8edc9;font-size:12px;font-weight:800}
+.lew-candidate-details dl{display:grid;grid-template-columns:105px 1fr;gap:8px;margin:12px 0}
+.lew-candidate-details dt{color:#a8b8ad;font-size:10px}
+.lew-candidate-details dd{margin:0;color:#fff;font-size:11px;line-height:1.4}
+.lew-card .lew-note{font-size:10px;color:#aab9af}
+.lew-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:14px;padding:20px 22px;border-radius:15px;background:#fff;border:1px solid #dce4dc}
+.lew-bottom strong{font-size:14px;color:#1e3426}
+.lew-bottom p{max-width:720px;margin:6px 0 0;color:#647067;font-size:11px;line-height:1.6}
+.lew-bottom>a{flex:0 0 auto;color:#187044;font-size:12px;font-weight:800;text-decoration:none}
+.lew-disclaimer{margin:16px 0 0;color:#778078;font-size:10px;line-height:1.6}
+@media(max-width:760px){.local-election-watch{margin:35px -2px 22px;padding:22px 16px;border-radius:20px}.lew-head{grid-template-columns:1fr;gap:18px}.lew-countdown{max-width:none;display:grid;grid-template-columns:1fr auto;align-items:center}.lew-countdown .lew-count-label,.lew-countdown small,.lew-countdown a{grid-column:1}.lew-countdown strong{grid-column:2;grid-row:1/4;align-self:center;font-size:34px}.lew-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 28px}.lew-facts>div{padding:14px}.lew-facts strong{font-size:21px}.lew-rail-heading{align-items:center}.lew-card{flex-basis:min(84vw,330px);min-height:320px;padding:19px}.lew-bottom{align-items:flex-start;flex-direction:column}.lew-bottom>a{padding-top:5px}}
+@media(prefers-reduced-motion:reduce){.lew-rail{scroll-behavior:auto}}
