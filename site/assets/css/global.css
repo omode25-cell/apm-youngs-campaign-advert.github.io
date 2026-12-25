@@ -2141,3 +2141,178 @@ main>section:not(.appreciation-opening) .campaign-music-copy h2{
 
 /* Keep election photo thumbnails out of the landing-page presentation while preserving carousel logic in the explorer. */
 .election-gallery-thumbnails{display:none!important}
+
+
+/* =========================================================
+   OYO HERITAGE MODERN — IBADAN ANTHEM APPLICATION THEME
+   Warm editorial surfaces, indigo depth, terracotta and brass.
+   Layout, content, navigation and application behaviour remain intact.
+   ========================================================= */
+:root{
+  --ink:#20243b;
+  --muted:#6f6b68;
+  --paper:#faf7f0;
+  --white:#fffdf9;
+  --green:#28533f;
+  --deep:#1b2038;
+  --lime:#e5bd68;
+  --orange:#bd6347;
+  --line:#e8dfd1;
+  --soft:#f1eadf;
+  --shadow:0 22px 70px rgba(34,31,49,.11);
+  --focus-ring:0 0 0 4px rgba(189,99,71,.22);
+  --shadow-card:0 12px 36px rgba(34,31,49,.075);
+  --shadow-lift:0 22px 54px rgba(34,31,49,.16);
+}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:#e5bd68;color:#1b2038}
+:focus-visible{outline-color:var(--orange)}
+.site-header{
+  background:rgba(250,247,240,.95);
+  border-bottom:1px solid rgba(32,36,59,.10);
+  box-shadow:0 5px 24px rgba(34,31,49,.035);
+}
+.brand{letter-spacing:.045em}
+.brand-mark{background:var(--deep);color:#fff;border-radius:12px}
+.brand-mark span{color:var(--lime)}
+.brand-wordmark strong{color:var(--deep)}
+.brand-wordmark strong i{color:var(--orange)}
+.nav-links a{color:#57586b}
+.nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--orange)}
+.menu-toggle span{background:var(--deep)}
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 24%,rgba(229,189,104,.19),transparent 29%),
+    repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 1px,transparent 1px 13px),
+    linear-gradient(118deg,#1b2038 0%,#27344a 54%,#28533f 100%);
+  border:1px solid rgba(229,189,104,.18);
+  box-shadow:0 24px 70px rgba(27,32,56,.16);
+}
+.hero h1 em,.join-copy h2 em{color:var(--lime)}
+.eyebrow{color:var(--lime)}
+.eyebrow-dark{color:var(--green)}
+.button{border-radius:13px;letter-spacing:.005em}
+.button-lime{background:var(--lime);color:#25233a}
+.button-dark{background:var(--deep);color:#fff}
+.button-outline{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.07)}
+.button:hover{box-shadow:0 9px 22px rgba(27,32,56,.15)}
+.appreciation-opening{
+  border:1px solid rgba(229,189,104,.25);
+  border-radius:26px;
+  box-shadow:0 20px 55px rgba(34,31,49,.10);
+}
+.appreciation-opening::after{
+  background:linear-gradient(90deg,rgba(27,32,56,.94),rgba(27,32,56,.72) 58%,rgba(27,32,56,.18))!important;
+}
+.appreciation-opening .appreciation-copy h1,
+.appreciation-opening h1{color:#fff}
+.appreciation-opening h1 em{color:var(--lime)}
+.march-hashtag-banner{
+  border:1px solid #e1d2b6;
+  background:linear-gradient(135deg,#f7f0e3,#fffaf1);
+  border-radius:20px;
+}
+.march-hashtag-list span{
+  background:var(--deep);
+  color:#fff;
+  border:1px solid rgba(229,189,104,.42);
+}
+.gratitude-walk-section{color:var(--ink)}
+.gratitude-steps article{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 9px 26px rgba(34,31,49,.045);
+}
+.gratitude-steps article>span{color:var(--orange)}
+.gratitude-quote{
+  background:linear-gradient(125deg,#1b2038,#28533f);
+  border:1px solid rgba(229,189,104,.25);
+  border-radius:22px;
+  color:#fff;
+}
+.section h2,.square-heading h2,.creative-top h2{color:var(--deep)}
+.section-soft{background:var(--soft);border:1px solid rgba(189,99,71,.09)}
+.pillar-card,.discussion-board,.interest-form,.related-hashtag-panel{
+  background:var(--white);
+  border-color:var(--line);
+  box-shadow:var(--shadow-card);
+}
+.pillar-dark,.public-square{
+  background:linear-gradient(135deg,#1b2038,#28533f);
+  border-color:rgba(229,189,104,.18);
+}
+.pillar-no,.card-index,.programme-list article>span{color:var(--orange)}
+.pillar-symbol{color:var(--orange)}
+.pillar-dark .pillar-no,.pillar-dark a,.discussion-label,
+.democracy-principles span{color:var(--lime)}
+.community-card{border:1px solid rgba(32,36,59,.07)}
+.community-card:after{border-color:rgba(32,36,59,.15)}
+.community-icon{color:var(--deep)}
+.community-tech{background:#e8edf0}
+.community-action{background:#f4e4d8}
+.community-talk{background:#ece6f0}
+.topic-chip{border-color:rgba(229,189,104,.38)}
+.topic-chip:hover{border-color:var(--lime)}
+.discussion-board{border-radius:20px}
+.discussion-board .button{background:var(--deep);color:#fff}
+.discussion-form textarea,.interest-form input,.interest-form select,
+.interest-form textarea{border-color:#ddd3c4;background:#fffdf9}
+.discussion-form textarea:focus,.interest-form input:focus,
+.interest-form select:focus,.interest-form textarea:focus{
+  outline:2px solid var(--orange);outline-offset:2px
+}
+.form-status{color:var(--green)}
+.local-notice{background:#f1eadf;color:#655f5a}
+.creative-feature{background:#f0e7d8;border:1px solid #e6d7c0}
+.creative-art{
+  background:
+    repeating-linear-gradient(45deg,rgba(27,32,56,.035) 0 2px,transparent 2px 11px),
+    radial-gradient(circle at 48% 45%,#e5bd68 0 13%,transparent 13.5%),
+    linear-gradient(140deg,#e8d7b9,#d8c2a7 58%,#e9d9d0);
+}
+.art-word{color:var(--deep)}
+.art-word i{color:var(--orange)}
+.creative-copy li{border-color:#dfd2c0}
+.join-panel{background:linear-gradient(135deg,#eee5d6,#f6efe4);border:1px solid #e5d8c5}
+.interest-form{border:1px solid var(--line)}
+.prototype-note{border-left-color:var(--orange);background:#fbf0e8;color:#6c554b}
+.site-footer{
+  background:
+    repeating-linear-gradient(132deg,rgba(255,255,255,.025) 0 1px,transparent 1px 13px),
+    linear-gradient(115deg,#171b31,#202d3d 62%,#234b3b);
+  border-top:3px solid var(--lime);
+}
+.footer-language-control select{border-color:rgba(229,189,104,.55)}
+.election-explore-summary,.makinde-record-summary{
+  background:var(--white);
+  border-color:var(--line);
+}
+.election-level-item,.election-upcoming-card,.election-officeholder-profile{
+  border-color:var(--line);
+  background:var(--white);
+}
+.election-level-number,.election-gallery-count{color:var(--orange)}
+.election-level-toggle,.election-explore-action i{
+  background:var(--deep);color:var(--lime)
+}
+.election-gallery-frame{background:#eee6d9;border-color:#dfd2c0}
+.election-gallery-controls button{border-color:#d7c8b4;color:var(--deep)}
+.election-gallery-thumbnail[aria-pressed="true"]{border-color:var(--orange);box-shadow:0 0 0 2px rgba(189,99,71,.14)}
+.election-officeholder-party{background:#f5ead8;color:#70452f}
+.election-candidate-view{border-color:#d8c6ad;color:var(--deep);background:#faf5ec}
+.election-upcoming-party{background:var(--deep)}
+.related-hashtag-chip{border-color:#dfd2c0;background:#f8f2e8;color:var(--deep)}
+.related-hashtag-chip.is-new{border-color:#d5b36c;background:#f8efd9}
+.landing-scroll-top{background:var(--deep);border-color:rgba(229,189,104,.45);color:#fff}
+.landing-scroll-top:hover{background:#2c3553}
+@media(max-width:680px){
+  .nav-links{background:var(--white);border-color:var(--line)}
+  .appreciation-opening::after{
+    background:linear-gradient(180deg,rgba(27,32,56,.96),rgba(27,32,56,.84) 48%,rgba(27,32,56,.38))!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .button,.election-gallery-frame img{transition:none!important}
+}
