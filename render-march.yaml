@@ -2,7 +2,7 @@ services:
   - type: web
     name: oyo-youth-march-api
     runtime: python
-    plan: starter
+    plan: free
     region: frankfurt
     rootDir: backend
     buildCommand: pip install -r requirements.txt
