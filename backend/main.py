@@ -503,6 +503,12 @@ def media_row(row):
             "media_type": row[3], "content_type": row[4], "caption": row[5],
             "alt_text": row[6], "status": row[7], "created_at": row[8].isoformat()}
 
+def public_media_row(row):
+    """Public feed projection: never expose internal account UUIDs or moderation state."""
+    return {"id": row[0], "object_path": row[2], "media_type": row[3],
+            "content_type": row[4], "caption": row[5], "alt_text": row[6],
+            "created_at": row[8].isoformat()}
+
 
 @app.get("/api/v1/media/live")
 def get_live_stream():
@@ -556,7 +562,7 @@ def media_feed(limit: int = 12, before_id: Optional[int] = None):
                     alt_text,status,created_at FROM media_posts
                     WHERE status='published' AND id < %s ORDER BY id DESC LIMIT %s""",
                     (before_id, limit)).fetchall()
-        items = [media_row(r) for r in rows]
+        items = [public_media_row(r) for r in rows]
         return {"items": items, "next_cursor": items[-1]["id"] if len(items) == limit else None}
     except HTTPException:
         raise
