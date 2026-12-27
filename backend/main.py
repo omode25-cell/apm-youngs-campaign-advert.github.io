@@ -137,7 +137,7 @@ app = FastAPI(title="Oyo Youth Connect API", version=APP_VERSION, lifespan=lifes
 app.include_router(payments_router)
 app.state.payment_db = db
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=False,
-                   allow_methods=["GET", "POST", "OPTIONS"],
+                   allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
                    allow_headers=["Content-Type", "Authorization", "Idempotency-Key", "X-Request-ID"])
 
 
@@ -675,7 +675,7 @@ def moderate_media(post_id: int, payload: MediaModerationIn,
 class MarchChecklistIn(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
     item_key: str = Field(min_length=2, max_length=100)
-    area: str = Field(min_length=2, max_length=40)
+    area: str = Field(pattern="^(route|central)$")
     route_id: str = Field(default="central", pattern="^(route-a|route-b|route-c|central)$")
     checked: bool
     note: str = Field(default="", max_length=500)
@@ -720,6 +720,8 @@ def march_ops_snapshot(authorization: Optional[str] = Header(default=None)):
 @app.put("/api/v1/march/ops/checklist")
 def march_update_checklist(payload: MarchChecklistIn, authorization: Optional[str] = Header(default=None)):
     user, role = require_role(authorization, {"field_agent","coordinator","reviewer","administrator"})
+    if payload.area != ("central" if payload.route_id == "central" else "route"):
+        raise HTTPException(status_code=400, detail="Checklist area does not match the selected route.")
     if role[0] == "field_agent" and payload.route_id == "central":
         raise HTTPException(status_code=403,detail="Field agents cannot change central production checks.")
     try:
