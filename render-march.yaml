@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: oyo-youth-march-api
+    name: oyo-youth-march-api-staging
     runtime: python
     plan: free
     region: frankfurt
