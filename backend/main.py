@@ -91,6 +91,24 @@ def ensure_schema():
             created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())""")
         conn.execute("CREATE INDEX IF NOT EXISTS field_updates_created_at_idx ON field_updates(created_at DESC)")
         conn.execute("CREATE INDEX IF NOT EXISTS field_updates_agent_idx ON field_updates(agent_id, created_at DESC)")
+        conn.execute("""CREATE TABLE IF NOT EXISTS march_checklist (
+            item_key TEXT NOT NULL, area TEXT NOT NULL, route_id TEXT NOT NULL DEFAULT 'central',
+            checked BOOLEAN NOT NULL DEFAULT FALSE, note TEXT NOT NULL DEFAULT '',
+            updated_by UUID NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            PRIMARY KEY(item_key, route_id))""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS march_route_status (
+            route_id TEXT PRIMARY KEY, status TEXT NOT NULL DEFAULT 'pending'
+                CHECK(status IN ('pending','staging','live','paused','complete','issue')),
+            note TEXT NOT NULL DEFAULT '', updated_by UUID NOT NULL,
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS march_incidents (
+            id BIGSERIAL PRIMARY KEY, route_id TEXT NOT NULL DEFAULT 'central',
+            category TEXT NOT NULL, severity TEXT NOT NULL CHECK(severity IN ('low','medium','high','critical')),
+            message TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'open'
+                CHECK(status IN ('open','acknowledged','resolved')),
+            created_by UUID NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())""")
+        conn.execute("CREATE INDEX IF NOT EXISTS march_incidents_created_idx ON march_incidents(created_at DESC)")
 
 
 @asynccontextmanager
@@ -114,11 +132,9 @@ async def lifespan(app: FastAPI):
 
 
 from payments import router as payments_router
-from brain_sync import router as brain_sync_router
 
 app = FastAPI(title="Oyo Youth Connect API", version=APP_VERSION, lifespan=lifespan)
 app.include_router(payments_router)
-app.include_router(brain_sync_router)
 app.state.payment_db = db
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=False,
                    allow_methods=["GET", "POST", "OPTIONS"],
@@ -653,3 +669,105 @@ def moderate_media(post_id: int, payload: MediaModerationIn,
         raise
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Could not update moderation status.") from exc
+
+
+# March-day operations: authenticated, role-gated operational coordination.
+class MarchChecklistIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    item_key: str = Field(min_length=2, max_length=100)
+    area: str = Field(min_length=2, max_length=40)
+    route_id: str = Field(default="central", pattern="^(route-a|route-b|route-c|central)$")
+    checked: bool
+    note: str = Field(default="", max_length=500)
+
+class MarchRouteStatusIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    route_id: str = Field(pattern="^(route-a|route-b|route-c)$")
+    status: str = Field(pattern="^(pending|staging|live|paused|complete|issue)$")
+    note: str = Field(default="", max_length=500)
+
+class MarchIncidentIn(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
+    route_id: str = Field(default="central", pattern="^(route-a|route-b|route-c|central)$")
+    category: str = Field(min_length=2, max_length=50)
+    severity: str = Field(pattern="^(low|medium|high|critical)$")
+    message: str = Field(min_length=5, max_length=1200)
+
+@app.get("/api/v1/march/ops")
+def march_ops_snapshot(authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"field_agent","coordinator","reviewer","administrator"})
+    try:
+        with db() as conn:
+            checks = conn.execute("""SELECT item_key,area,route_id,checked,note,updated_at
+                FROM march_checklist ORDER BY route_id,area,item_key""").fetchall()
+            routes = conn.execute("""SELECT route_id,status,note,updated_at
+                FROM march_route_status ORDER BY route_id""").fetchall()
+            if role[0] == "field_agent":
+                incidents = conn.execute("""SELECT id,route_id,category,severity,message,status,created_at
+                    FROM march_incidents WHERE created_by=%s ORDER BY created_at DESC LIMIT 30""",(user["id"],)).fetchall()
+            else:
+                incidents = conn.execute("""SELECT id,route_id,category,severity,message,status,created_at
+                    FROM march_incidents ORDER BY created_at DESC LIMIT 100""").fetchall()
+        return {
+            "checklist":[{"item_key":r[0],"area":r[1],"route_id":r[2],"checked":r[3],"note":r[4],"updated_at":r[5].isoformat()} for r in checks],
+            "routes":[{"route_id":r[0],"status":r[1],"note":r[2],"updated_at":r[3].isoformat()} for r in routes],
+            "incidents":[{"id":r[0],"route_id":r[1],"category":r[2],"severity":r[3],"message":r[4],"status":r[5],"created_at":r[6].isoformat()} for r in incidents],
+            "role":role[0],"lga":role[1]
+        }
+    except HTTPException: raise
+    except Exception as exc: raise HTTPException(status_code=503,detail="March operations are unavailable.") from exc
+
+@app.put("/api/v1/march/ops/checklist")
+def march_update_checklist(payload: MarchChecklistIn, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"field_agent","coordinator","reviewer","administrator"})
+    if role[0] == "field_agent" and payload.route_id == "central":
+        raise HTTPException(status_code=403,detail="Field agents cannot change central production checks.")
+    try:
+        with db() as conn:
+            conn.execute("""INSERT INTO march_checklist(item_key,area,route_id,checked,note,updated_by)
+                VALUES(%s,%s,%s,%s,%s,%s)
+                ON CONFLICT(item_key,route_id) DO UPDATE SET area=EXCLUDED.area,checked=EXCLUDED.checked,
+                note=EXCLUDED.note,updated_by=EXCLUDED.updated_by,updated_at=NOW()""",
+                (payload.item_key,payload.area,payload.route_id,payload.checked,payload.note,user["id"]))
+        return {"saved":True,"item_key":payload.item_key,"route_id":payload.route_id,"checked":payload.checked}
+    except HTTPException: raise
+    except Exception as exc: raise HTTPException(status_code=503,detail="Checklist update could not be saved.") from exc
+
+@app.put("/api/v1/march/ops/routes")
+def march_update_route(payload: MarchRouteStatusIn, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"coordinator","administrator"})
+    try:
+        with db() as conn:
+            conn.execute("""INSERT INTO march_route_status(route_id,status,note,updated_by)
+                VALUES(%s,%s,%s,%s) ON CONFLICT(route_id) DO UPDATE SET status=EXCLUDED.status,
+                note=EXCLUDED.note,updated_by=EXCLUDED.updated_by,updated_at=NOW()""",
+                (payload.route_id,payload.status,payload.note,user["id"]))
+        return {"saved":True,"route_id":payload.route_id,"status":payload.status}
+    except HTTPException: raise
+    except Exception as exc: raise HTTPException(status_code=503,detail="Route status could not be saved.") from exc
+
+@app.post("/api/v1/march/ops/incidents",status_code=201)
+def march_create_incident(payload: MarchIncidentIn, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"field_agent","coordinator","reviewer","administrator"})
+    try:
+        with db() as conn:
+            row=conn.execute("""INSERT INTO march_incidents(route_id,category,severity,message,created_by)
+                VALUES(%s,%s,%s,%s,%s) RETURNING id,created_at""",
+                (payload.route_id,payload.category,payload.severity,payload.message,user["id"])).fetchone()
+        return {"accepted":True,"id":row[0],"created_at":row[1].isoformat()}
+    except HTTPException: raise
+    except Exception as exc: raise HTTPException(status_code=503,detail="Incident report could not be saved.") from exc
+
+@app.patch("/api/v1/march/ops/incidents/{incident_id}")
+def march_update_incident(incident_id:int, status:str, authorization: Optional[str] = Header(default=None)):
+    user, role = require_role(authorization, {"coordinator","reviewer","administrator"})
+    if status not in {"acknowledged","resolved","open"}:
+        raise HTTPException(status_code=400,detail="Invalid incident status.")
+    try:
+        with db() as conn:
+            cur=conn.execute("""UPDATE march_incidents SET status=%s,updated_at=NOW()
+                WHERE id=%s RETURNING id""",(status,incident_id))
+            if not cur.fetchone(): raise HTTPException(status_code=404,detail="Incident not found.")
+        return {"updated":True,"id":incident_id,"status":status}
+    except HTTPException: raise
+    except Exception as exc: raise HTTPException(status_code=503,detail="Incident status could not be updated.") from exc
