@@ -189,3 +189,31 @@ def test_field_updates_require_authenticated_role(monkeypatch):
             "message": "A field visit was completed successfully."
         })
     assert response.status_code == 401
+
+def test_cors_preflight_allows_authenticated_march_updates():
+    with TestClient(main.app) as client:
+        response = client.options(
+            "/api/v1/march/ops/checklist",
+            headers={
+                "Origin": "https://omode25-cell.github.io",
+                "Access-Control-Request-Method": "PUT",
+                "Access-Control-Request-Headers": "authorization,content-type",
+            },
+        )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "https://omode25-cell.github.io"
+    assert "PUT" in response.headers.get("access-control-allow-methods", "")
+
+
+def test_cors_preflight_allows_incident_status_updates():
+    with TestClient(main.app) as client:
+        response = client.options(
+            "/api/v1/march/ops/incidents/1",
+            headers={
+                "Origin": "https://omode25-cell.github.io",
+                "Access-Control-Request-Method": "PATCH",
+                "Access-Control-Request-Headers": "authorization,content-type",
+            },
+        )
+    assert response.status_code == 200
+    assert "PATCH" in response.headers.get("access-control-allow-methods", "")
