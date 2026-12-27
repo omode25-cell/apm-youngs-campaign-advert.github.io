@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           root = Path("site")
-          required = ["index.html", "assets/css/global.css", "assets/js/main.js", "assets/js/i18n.js", "assets/js/config.js", "assets/js/home-meta.js", "assets/js/community-dashboard.js", "payment-return/index.html", "community-dashboard/index.html"]
+          required = ["index.html", "assets/css/global.css", "assets/js/main.js", "assets/js/i18n.js", "assets/js/config.js", "assets/js/home-meta.js", "assets/js/community-dashboard.js", "payment-return/index.html", "community-dashboard/index.html", "brain-sync/index.html", "march-control/index.html", "assets/css/brain-sync.css", "assets/js/brain-sync.js"]
           missing = [name for name in required if not (root / name).is_file()]
           if missing:
               raise SystemExit("Missing required site files: " + ", ".join(missing))
@@ -47,7 +47,9 @@ jobs:
               def error(self, message):
                   raise RuntimeError(message)
           parser = Check()
-          parser.feed((root / "index.html").read_text(encoding="utf-8"))
-          parser.close()
-          print("Required site files and HTML parser check passed.")
+          for page in ["index.html", "brain-sync/index.html", "march-control/index.html", "live-march/index.html"]:
+              parser = Check()
+              parser.feed((root / page).read_text(encoding="utf-8"))
+              parser.close()
+          print("Required site files and HTML parser checks passed.")
           PY
