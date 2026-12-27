@@ -114,9 +114,11 @@ async def lifespan(app: FastAPI):
 
 
 from payments import router as payments_router
+from brain_sync import router as brain_sync_router
 
 app = FastAPI(title="Oyo Youth Connect API", version=APP_VERSION, lifespan=lifespan)
 app.include_router(payments_router)
+app.include_router(brain_sync_router)
 app.state.payment_db = db
 app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_credentials=False,
                    allow_methods=["GET", "POST", "OPTIONS"],
