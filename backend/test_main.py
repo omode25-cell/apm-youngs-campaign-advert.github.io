@@ -242,3 +242,84 @@ def test_cors_preflight_allows_incident_status_updates():
         )
     assert response.status_code == 200
     assert "PATCH" in response.headers.get("access-control-allow-methods", "")
+
+
+def test_media_feed_uses_older_id_cursor(monkeypatch):
+    class CursorConnection:
+        def execute(self, query, params=None):
+            assert "id < %s" in query
+            assert params == (12, 3)
+            return FakeCursor([
+                (11, "11111111-1111-4111-8111-111111111111", "user/a.jpg",
+                 "photo", "image/jpeg", "Older one", None, "published",
+                 datetime.now(timezone.utc)),
+                (10, "11111111-1111-4111-8111-111111111111", "user/b.jpg",
+                 "photo", "image/jpeg", "Older two", None, "published",
+                 datetime.now(timezone.utc)),
+                (9, "11111111-1111-4111-8111-111111111111", "user/c.jpg",
+                 "photo", "image/jpeg", "Older three", None, "published",
+                 datetime.now(timezone.utc)),
+            ])
+
+    @contextmanager
+    def fake_db():
+        yield CursorConnection()
+
+    monkeypatch.setattr(main, "db", fake_db)
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/media/feed?limit=3&before_id=12")
+    assert response.status_code == 200
+    assert [x["id"] for x in response.json()["items"]] == [11, 10, 9]
+    assert response.json()["next_cursor"] == 9
+
+
+def test_delete_media_post_returns_storage_path_for_cleanup(monkeypatch):
+    monkeypatch.setattr(
+        main, "require_supabase_user",
+        lambda authorization: {"id": "11111111-1111-4111-8111-111111111111"},
+    )
+
+    class DeleteConnection:
+        def execute(self, query, params=None):
+            assert "DELETE FROM media_posts" in query
+            assert params == (77, "11111111-1111-4111-8111-111111111111")
+            return FakeCursor(("11111111-1111-4111-8111-111111111111/photo.jpg",))
+
+    @contextmanager
+    def fake_db():
+        yield DeleteConnection()
+
+    monkeypatch.setattr(main, "db", fake_db)
+    with TestClient(main.app) as client:
+        response = client.delete(
+            "/api/v1/media/posts/77",
+            headers={"Authorization": "Bearer test-session"},
+        )
+    assert response.status_code == 200
+    assert response.json() == {
+        "deleted": True,
+        "object_path": "11111111-1111-4111-8111-111111111111/photo.jpg",
+    }
+
+
+def test_delete_media_post_returns_not_found_for_non_owner(monkeypatch):
+    monkeypatch.setattr(
+        main, "require_supabase_user",
+        lambda authorization: {"id": "11111111-1111-4111-8111-111111111111"},
+    )
+
+    class DeleteConnection:
+        def execute(self, query, params=None):
+            return FakeCursor(None)
+
+    @contextmanager
+    def fake_db():
+        yield DeleteConnection()
+
+    monkeypatch.setattr(main, "db", fake_db)
+    with TestClient(main.app) as client:
+        response = client.delete(
+            "/api/v1/media/posts/77",
+            headers={"Authorization": "Bearer test-session"},
+        )
+    assert response.status_code == 404
