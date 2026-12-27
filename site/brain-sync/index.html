@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Two-person brain proximity and synchrony research simulator.">
+<title>Two-Person Brain Synchrony Lab | Oyo Youth Creative Hub</title>
+<style>
+:root{--ink:#142c35;--muted:#61747a;--teal:#087e72;--lime:#c8ee75;--paper:#f4f8f6;--line:#dce8e3;--white:#fff;--warn:#8a4b00}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#063e39,#087e72 60%,#8bc34a);color:white;padding:26px clamp(18px,5vw,64px)}
+header a{color:white} .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;opacity:.85}
+h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:.45rem 0}.sub{max-width:850px;color:#e6fff7}
+main{max-width:1180px;margin:auto;padding:24px 18px 64px}.notice{background:#fff7e7;border:1px solid #f0d6a4;border-left:5px solid #d68b22;padding:14px 16px;border-radius:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 28px #153f3510}.controls{grid-column:span 5}.visual{grid-column:span 7}.wide{grid-column:1/-1}
+h2{font-size:1.15rem;margin:0 0 12px}.field{margin:14px 0}.field label{display:flex;justify-content:space-between;gap:12px;font-weight:650}.field output{font-variant-numeric:tabular-nums;color:var(--teal)}input[type=range],select{width:100%;margin-top:7px}select,input[type=text]{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+input[type=range]{accent-color:var(--teal)}.viz{min-height:270px;background:radial-gradient(circle at 50% 50%,#e5f5ed,#f7faf8 70%);border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.viz svg{width:100%;max-width:700px;height:auto}.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.metric{background:#f2f8f5;padding:12px;border-radius:12px}.metric strong{display:block;font-size:1.55rem;color:var(--teal);font-variant-numeric:tabular-nums}.metric small{color:var(--muted)}
+.bar{height:9px;background:#e7efeb;border-radius:20px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#0b8274,#b1d85d);width:0}
+.domains{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.domain{padding:12px;border:1px solid var(--line);border-radius:12px}.domain b{display:block;font-size:.9rem}.domain span{color:var(--teal);font-weight:800}
+.horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.horizon{background:#f6faf8;padding:14px;border-radius:12px}.horizon h3{font-size:1rem;margin:0 0 6px}
+button{border:0;border-radius:10px;background:var(--teal);color:white;padding:12px 16px;font-weight:750;cursor:pointer}button.secondary{background:#e7f2ed;color:var(--ink)}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.muted{color:var(--muted);font-size:.9rem}.status{margin-top:10px;color:var(--teal);font-size:.9rem}.device-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.device{border:1px solid var(--line);border-radius:12px;padding:12px}.tag{display:inline-block;background:#e6f3ed;color:#08695e;padding:3px 8px;border-radius:20px;font-size:.75rem;font-weight:800}
+footer{padding:20px;text-align:center;color:var(--muted)}
+@media(max-width:800px){.controls,.visual{grid-column:1/-1}.domains{grid-template-columns:repeat(2,1fr)}.horizons{grid-template-columns:1fr}.device-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Oyo Youth Creative Hub · Research concept</div><h1>Two-Person Brain<br>Proximity & Synchrony Lab</h1><p class="sub">Explore how distance, orientation, shared attention and coordinated activity may influence an illustrative synchrony model. This is a simulation—not a brain connection device.</p></header>
+<main>
+<div class="notice"><b>Scientific and safety note:</b> Two brains do not electrically connect simply because two people stand close. This page does not measure brain activity unless approved sensors are separately integrated. The score is a teaching heuristic, not a clinical or validated scientific result. No electrical stimulation is used.</div>
+<div class="grid">
+<section class="panel controls"><h2>Session conditions</h2>
+<div class="field"><label for="distance">Head-to-head distance <output id="distanceOut">1.0 m</output></label><input id="distance" type="range" min=".1" max="5" step=".1" value="1"></div>
+<div class="field"><label for="angle">Facing / orientation difference <output id="angleOut">0°</output></label><input id="angle" type="range" min="0" max="180" step="5" value="0"></div>
+<div class="field"><label for="offset">Sideways offset <output id="offsetOut">0.0 m</output></label><input id="offset" type="range" min="0" max="3" step=".1" value="0"></div>
+<div class="field"><label for="attention">Shared task attention <output id="attentionOut">80%</output></label><input id="attention" type="range" min="0" max="100" step="1" value="80"></div>
+<div class="field"><label for="movement">Movement / motion artefact <output id="movementOut">15%</output></label><input id="movement" type="range" min="0" max="100" step="1" value="15"></div>
+<div class="field"><label for="duration">Session duration <output id="durationOut">15 min</output></label><input id="duration" type="range" min="1" max="120" step="1" value="15"></div>
+<div class="field"><label for="task">Shared activity</label><select id="task"><option value="1">Joint problem-solving</option><option value=".94">Conversation / listening</option><option value=".9">Coordinated rhythm / movement</option><option value=".82">Shared visual task</option><option value=".72">Independent activity</option></select></div>
+<div class="actions"><button id="recalc">Update simulation</button><button class="secondary" id="reset">Reset</button></div>
+<p class="muted">Distance and direction are model inputs, not proven causes of neural synchrony.</p>
+</section>
+<section class="panel visual"><h2>Two-person spatial model</h2><div class="viz">
+<svg viewBox="0 0 700 290" role="img" aria-label="Illustration of two separate heads with a dashed measurement line between them">
+<defs><radialGradient id="brainA"><stop stop-color="#b4e9d4"/><stop offset="1" stop-color="#3b9d86"/></radialGradient><radialGradient id="brainB"><stop stop-color="#d8e9a6"/><stop offset="1" stop-color="#80ad42"/></radialGradient></defs>
+<g transform="translate(85 45)"><path d="M75 160 C20 155 10 110 25 65 C38 23 85 8 125 28 C165 45 175 90 158 130 L150 166Z" fill="#f0c9a9" stroke="#a9785c" stroke-width="3"/><ellipse cx="92" cy="86" rx="58" ry="49" fill="url(#brainA)"/><path d="M48 75q20-25 38 0t38-2q18-12 28 9M55 103q20-16 35 5t35-4" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><text x="90" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#173b35">Person A</text></g>
+<g transform="translate(445 45)"><path d="M75 160 C20 155 10 110 25 65 C38 23 85 8 125 28 C165 45 175 90 158 130 L150 166Z" fill="#f0c9a9" stroke="#a9785c" stroke-width="3"/><ellipse cx="92" cy="86" rx="58" ry="49" fill="url(#brainB)"/><path d="M48 75q20-25 38 0t38-2q18-12 28 9M55 103q20-16 35 5t35-4" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/><text x="90" y="210" text-anchor="middle" font-size="18" font-weight="700" fill="#173b35">Person B</text></g>
+<path id="linkLine" d="M250 130 L445 130" stroke="#087e72" stroke-width="3" stroke-dasharray="8 8"/><text x="350" y="108" text-anchor="middle" font-size="14" fill="#087e72" font-weight="700">MEASURED SEPARATION</text>
+<text x="350" y="265" text-anchor="middle" font-size="13" fill="#61747a">Two independent nervous systems · no electrical bridge</text></svg></div>
+<div class="metricrow"><div class="metric"><strong id="score">—</strong><small>Illustrative synchrony index</small></div><div class="metric"><strong id="distanceMetric">1.0 m</strong><small>Separation</small></div><div class="metric"><strong id="quality">—</strong><small>Model confidence*</small></div></div>
+<p class="muted">*Confidence is a display-quality indicator based on missing sensor data and movement—not confidence that the model is biologically true.</p>
+</section>
+<section class="panel wide"><h2>Functional-domain comparison</h2><p class="muted">These are broad task-related domains. The bars illustrate hypothetical task coupling; they do not show anatomical areas physically getting closer or an electrical current passing between people.</p><div class="domains" id="domains"></div></section>
+<section class="panel wide"><h2>Time horizons: what can and cannot be concluded</h2><div class="horizons">
+<div class="horizon"><span class="tag">Short term · one session</span><h3>Minutes</h3><p>Compare synchronized task timing, turn-taking, movement and—if valid EEG is collected—time-aligned signal features. Do not interpret a high score as improved brain power.</p></div>
+<div class="horizon"><span class="tag">Medium term · repeated sessions</span><h3>Days to weeks</h3><p>Look for repeatability across sessions, tasks and contexts. Account for learning, familiarity, fatigue, sleep and measurement artefacts.</p></div>
+<div class="horizon"><span class="tag">Long term · longitudinal</span><h3>Weeks to months</h3><p>Only a properly designed longitudinal study can test lasting changes. This simulator cannot predict permanent brain changes, dependency or cognitive improvement.</p></div>
+</div></section>
+<section class="panel wide"><h2>Measurement devices and integration readiness</h2><div class="device-list">
+<div class="device"><b>Dual EEG headsets</b><p class="muted">Research-grade devices with synchronized timestamps and raw-data export. Signal quality must be checked independently for each person.</p></div>
+<div class="device"><b>Distance + orientation</b><p class="muted">UWB ranging or calibrated distance sensor plus IMUs / phone motion sensors.</p></div>
+<div class="device"><b>Heart-rate / HRV wearables</b><p class="muted">Optional contextual physiology. Not a direct measure of neural synchrony.</p></div>
+<div class="device"><b>Acquisition laptop + time sync</b><p class="muted">Shared clock, vendor SDKs, encrypted storage, battery backup and documented calibration.</p></div>
+</div><p class="muted">No device is currently connected on this page. Sensor readings below are not fabricated; live integrations wait for you to provide exact device models and SDK documentation.</p></section>
+<section class="panel wide"><h2>Save a consented session summary</h2>
+<div class="grid">
+<div class="field" style="grid-column:span 6"><label for="codeA">Participant A code (not a real name)</label><input id="codeA" type="text" maxlength="40" placeholder="e.g. P-A01"></div>
+<div class="field" style="grid-column:span 6"><label for="codeB">Participant B code (not a real name)</label><input id="codeB" type="text" maxlength="40" placeholder="e.g. P-B01"></div>
+<div class="field" style="grid-column:span 6"><label><input id="consentA" type="checkbox"> Person A has freely consented</label></div>
+<div class="field" style="grid-column:span 6"><label><input id="consentB" type="checkbox"> Person B has freely consented</label></div>
+</div>
+<div class="actions"><button id="save">Save summary to backend</button></div><div id="saveStatus" class="status" role="status"></div>
+<p class="muted">Only participant codes and summary values are sent. Do not enter names, phone numbers, raw EEG, audio or video. Backend requires a configured database and both consent boxes.</p></section>
+</div></main>
+<footer>Oyo Youth Creative Hub · Brain Synchrony Lab · Research prototype, not a medical device</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=["distance","angle","offset","attention","movement","duration"];
+const domains=[["Visual attention",.86],["Auditory / language",.9],["Motor coordination",.82],["Executive task control",1],["Affective regulation",.7]];
+function values(){return {distance:+$("distance").value,angle:+$("angle").value,offset:+$("offset").value,attention:+$("attention").value/100,movement:+$("movement").value/100,duration:+$("duration").value,task:+$("task").value};}
+function simulate(v){
+ // Transparent pedagogical heuristic only; coefficients are not clinical/scientific estimates.
+ const distanceFactor=Math.exp(-Math.max(0,v.distance-.3)*.18);
+ const orientationFactor=.55+.45*Math.cos(v.angle*Math.PI/360);
+ const offsetFactor=Math.exp(-v.offset*.16);
+ const attentionFactor=.25+.75*v.attention;
+ const movementFactor=1-.55*v.movement;
+ const durationFactor=.8+.2*Math.min(v.duration/20,1);
+ const score=Math.max(0,Math.min(1,distanceFactor*orientationFactor*offsetFactor*attentionFactor*movementFactor*durationFactor*v.task));
+ const confidence=Math.max(0,1-v.movement*.65);
+ return {score,confidence,parts:{distanceFactor,orientationFactor,offsetFactor,attentionFactor,movementFactor}};
+}
+function render(){
+ const v=values(),m=simulate(v);
+ $("distanceOut").textContent=v.distance.toFixed(1)+" m";$("angleOut").textContent=v.angle+"°";$("offsetOut").textContent=v.offset.toFixed(1)+" m";$("attentionOut").textContent=Math.round(v.attention*100)+"%";$("movementOut").textContent=Math.round(v.movement*100)+"%";$("durationOut").textContent=v.duration+" min";
+ $("score").textContent=Math.round(m.score*100)+"/100";$("distanceMetric").textContent=v.distance.toFixed(1)+" m";$("quality").textContent=Math.round(m.confidence*100)+"%";
+ const gap=Math.min(260,95+v.distance*28+v.offset*12);$("linkLine").setAttribute("d",`M250 130 L${250+gap} 130`);
+ $("domains").innerHTML=domains.map(([name,w])=>{const n=Math.round(m.score*w*100);return `<div class="domain"><b>${name}</b><span>${n}% illustrative</span><div class="bar"><span style="width:${n}%"></span></div></div>`;}).join("");
+ return {v,m};
+}
+fields.forEach(id=>$(id).addEventListener("input",render));$("task").addEventListener("change",render);$("recalc").addEventListener("click",render);
+$("reset").addEventListener("click",()=>{const defaults={distance:1,angle:0,offset:0,attention:80,movement:15,duration:15};Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$("task").value="1";render();});
+$("save").addEventListener("click",async()=>{
+ const {v,m}=render(),a=$("codeA").value.trim(),b=$("codeB").value.trim(),status=$("saveStatus");
+ if(!a||!b||!$("consentA").checked||!$("consentB").checked){status.textContent="Enter two participant codes and confirm consent from both people.";return;}
+ status.textContent="Saving…";
+ const payload={participant_a:a,participant_b:b,consent_a:true,consent_b:true,distance_m:v.distance,orientation_degrees:v.angle,lateral_offset_m:v.offset,duration_minutes:v.duration,shared_task:$("task").selectedOptions[0].text,attention_score:v.attention,movement_score:v.movement,synchrony_index:m.score,model_version:"proximity-sim-0.1"};
+ try{const res=await fetch("/api/brain-sync/sessions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.detail||"Backend request failed");status.textContent="Session summary saved. Record ID: "+data.id;}
+ catch(e){status.textContent="Not saved: "+e.message+". Confirm the API is deployed and database configured.";}
+});
+render();
+</script></body></html>
