@@ -164,6 +164,31 @@ def test_readiness_fails_without_database(monkeypatch):
 
 
 
+def test_public_media_feed_does_not_expose_account_identifiers(monkeypatch):
+    class MediaConnection:
+        def execute(self, query, params=None):
+            assert "WHERE status='published'" in query
+            return FakeCursor([
+                (7, "11111111-1111-4111-8111-111111111111", "user/file.jpg",
+                 "photo", "image/jpeg", "A march moment", None, "published",
+                 datetime.now(timezone.utc))
+            ])
+
+    @contextmanager
+    def fake_db():
+        yield MediaConnection()
+
+    monkeypatch.setattr(main, "db", fake_db)
+    with TestClient(main.app) as client:
+        response = client.get("/api/v1/media/feed")
+    assert response.status_code == 200
+    item = response.json()["items"][0]
+    assert item["id"] == 7
+    assert item["caption"] == "A march moment"
+    assert "user_id" not in item
+    assert "status" not in item
+
+
 def test_supabase_auth_fails_closed_when_not_configured(monkeypatch):
     monkeypatch.setattr(main, "SUPABASE_URL", "")
     monkeypatch.setattr(main, "SUPABASE_ANON_KEY", "")
