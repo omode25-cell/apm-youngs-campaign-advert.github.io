@@ -750,13 +750,16 @@
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.setAttribute("aria-expanded", "false");
           view.addEventListener("click", () => {
-            // Expand the selected record directly below its trigger. Do not
-            // force the document scroll position: competing scrollTo calls,
-            // CSS smooth-scroll rules and scroll anchoring caused visible jumps.
+            // Expanding content can trigger browser scroll anchoring. Preserve
+            // the reader's exact viewport position while the details panel opens.
             const opening = candidateDetails.hidden;
+            const scrollY = window.scrollY;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
+            requestAnimationFrame(() => {
+              window.scrollTo({ top: scrollY, left: window.scrollX, behavior: "instant" });
+            });
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
