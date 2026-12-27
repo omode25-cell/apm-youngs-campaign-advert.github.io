@@ -750,16 +750,23 @@
           candidateDetails.append(detailsHeading, detailsGrid, sourceNote);
           view.setAttribute("aria-expanded", "false");
           view.addEventListener("click", () => {
-            // Expanding content can trigger browser scroll anchoring. Preserve
-            // the reader's exact viewport position while the details panel opens.
-            const opening = candidateDetails.hidden;
+            // Prevent browser scroll anchoring from moving the reader when the
+            // details panel changes the page height. Restore the exact position
+            // synchronously, then re-enable normal anchoring after layout settles.
+            const root = document.documentElement;
+            const previousAnchor = root.style.overflowAnchor;
+            root.style.overflowAnchor = "none";
             const scrollY = window.scrollY;
+            const scrollX = window.scrollX;
+            const opening = candidateDetails.hidden;
             candidateDetails.hidden = !opening;
             view.setAttribute("aria-expanded", String(opening));
             view.textContent = opening ? "Close candidate details" : "View candidate details";
-            requestAnimationFrame(() => {
-              window.scrollTo({ top: scrollY, left: window.scrollX, behavior: "instant" });
-            });
+            window.scrollTo({ top: scrollY, left: scrollX, behavior: "auto" });
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              window.scrollTo({ top: scrollY, left: scrollX, behavior: "auto" });
+              root.style.overflowAnchor = previousAnchor;
+            }));
           });
           card.append(view, candidateDetails);
           upcomingList.append(card);
