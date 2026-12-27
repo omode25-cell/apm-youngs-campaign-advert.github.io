@@ -62,7 +62,7 @@ footer{padding:20px;text-align:center;color:var(--muted)}
 <div class="device"><b>Heart-rate / HRV wearables</b><p class="muted">Optional contextual physiology. Not a direct measure of neural synchrony.</p></div>
 <div class="device"><b>Acquisition laptop + time sync</b><p class="muted">Shared clock, vendor SDKs, encrypted storage, battery backup and documented calibration.</p></div>
 </div><p class="muted">No device is currently connected on this page. Sensor readings below are not fabricated; live integrations wait for you to provide exact device models and SDK documentation.</p></section>
-<section class="panel wide"><h2>Save a consented session summary</h2>
+<section class="panel wide"><h2>Connect the backend</h2><div class="field"><label for="apiBase">Backend API base URL</label><input id="apiBase" type="text" placeholder="https://your-render-service.onrender.com" style="width:100%"></div><p class="muted">Enter the HTTPS URL of your deployed FastAPI service. It is kept only in this browser. Leave blank only if the API is served from the same domain.</p><div class="actions"><button class="secondary" id="checkApi">Check API connection</button></div><div id="apiStatus" class="status" role="status"></div></section>\n<section class="panel wide"><h2>Save a consented session summary</h2>
 <div class="grid">
 <div class="field" style="grid-column:span 6"><label for="codeA">Participant A code (not a real name)</label><input id="codeA" type="text" maxlength="40" placeholder="e.g. P-A01"></div>
 <div class="field" style="grid-column:span 6"><label for="codeB">Participant B code (not a real name)</label><input id="codeB" type="text" maxlength="40" placeholder="e.g. P-B01"></div>
@@ -74,7 +74,7 @@ footer{padding:20px;text-align:center;color:var(--muted)}
 </div></main>
 <footer>Oyo Youth Creative Hub · Brain Synchrony Lab · Research prototype, not a medical device</footer>
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);\nconst apiBaseInput=$("apiBase");apiBaseInput.value=localStorage.getItem("brainSyncApiBase")||"";apiBaseInput.addEventListener("change",()=>localStorage.setItem("brainSyncApiBase",apiBaseInput.value.trim().replace(/\\/$/, "")));\nfunction apiUrl(path){const base=apiBaseInput.value.trim().replace(/\\/$/,"");return (base||"")+path;}\n$("checkApi").addEventListener("click",async()=>{const s=$("apiStatus");s.textContent="Checking…";try{const r=await fetch(apiUrl("/api/brain-sync/health"));const d=await r.json();if(!r.ok)throw new Error("HTTP "+r.status);s.textContent="API reachable · "+d.mode+" · raw EEG storage: "+d.raw_eeg_storage;}catch(e){s.textContent="Could not reach API: "+e.message;}});
 const fields=["distance","angle","offset","attention","movement","duration"];
 const domains=[["Visual attention",.86],["Auditory / language",.9],["Motor coordination",.82],["Executive task control",1],["Affective regulation",.7]];
 function values(){return {distance:+$("distance").value,angle:+$("angle").value,offset:+$("offset").value,attention:+$("attention").value/100,movement:+$("movement").value/100,duration:+$("duration").value,task:+$("task").value};}
@@ -105,7 +105,7 @@ $("save").addEventListener("click",async()=>{
  if(!a||!b||!$("consentA").checked||!$("consentB").checked){status.textContent="Enter two participant codes and confirm consent from both people.";return;}
  status.textContent="Saving…";
  const payload={participant_a:a,participant_b:b,consent_a:true,consent_b:true,distance_m:v.distance,orientation_degrees:v.angle,lateral_offset_m:v.offset,duration_minutes:v.duration,shared_task:$("task").selectedOptions[0].text,attention_score:v.attention,movement_score:v.movement,synchrony_index:m.score,model_version:"proximity-sim-0.1"};
- try{const res=await fetch("/api/brain-sync/sessions",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.detail||"Backend request failed");status.textContent="Session summary saved. Record ID: "+data.id;}
+ try{const res=await fetch(apiUrl("/api/brain-sync/sessions"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.detail||"Backend request failed");status.textContent="Session summary saved. Record ID: "+data.id;}
  catch(e){status.textContent="Not saved: "+e.message+". Confirm the API is deployed and database configured.";}
 });
 render();
